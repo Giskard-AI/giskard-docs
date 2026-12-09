@@ -1,3 +1,6 @@
+# Silence the Giskard welcome banner in notebooks, tests and builds.
+export GISKARD_QUIET := 1
+
 setup: install pre-commit-install ## Complete development setup
 
 pre-commit-install: ## Setup pre-commit hooks

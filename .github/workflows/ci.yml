@@ -9,6 +9,9 @@ on:
 
 permissions: {}
 
+env:
+  GISKARD_QUIET: "1" # silence the Giskard welcome banner in notebook outputs
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
