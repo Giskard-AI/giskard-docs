@@ -4,9 +4,35 @@ description: Changelog for the Giskard Hub Python SDK. New features, improvement
 sidebar:
   order: 5
   label: Release Notes
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 Below you will find the release notes for each version of Giskard Hub SDK. Each entry covers new features, improvements, and bug fixes included in that release.
+
+---
+
+## 3.4.0 (2026-12-09)
+
+This minor release adds check imports, bulk scenario creation, the new audit options, and credit history to the SDK. Supported by [Hub 3.2.0](/hub/ui/release-notes#320-2026-12-08).
+
+### New features
+
+- **Check imports** - `hub.checks.upload()` imports checks into a project from a JSON file. The Hub imports all the checks in the file or none of them.
+- **Bulk scenario creation** - `hub.datasets.bulk_create_scenarios()` creates up to 100 scenarios in a dataset in one request.
+- **Knowledge bases from documents** - `hub.knowledge_bases.create_from_documents()` creates a knowledge base from a list of 1 to 500 document texts. Omit `topic` on every document to let the Hub cluster the topics.
+- **Audit options** - `hub.red_team_audits.create()` accepts `run_pre_scan` to choose whether a Full audit starts with a pre-scan, and `report_language` to choose the language of the report, such as `fr` or `pt-BR`. Audits now also return `report_language`, `agent_request_count`, `scan_types`, and `completed_scan_types`. See [Autonomous Agent Audit](/hub/sdk/guides/autonomous-agent-audit).
+- **Credit history and rates** - `hub.usage.list_ledger()` lists credit ledger entries, with pagination, sort order, and a filter on entry types. `hub.usage.retrieve_rates()` returns the credit rate of each operation, and `hub.knowledge_bases.estimate()` returns the cost of a new knowledge base. The credit summary also includes `low_balance_threshold`.
+- **Scenario annotations** - `hub.scenarios.create()` accepts `annotations` to store free-form data on a scenario.
+
+### What's changed?
+
+- The `scan_types` parameter of `hub.red_team_audits.create()` is deprecated. Use `run_pre_scan` instead. Recent Hub versions pick the scan suites from the audit `mode`.
+- The `status` parameter of `hub.datasets.update()`, and the `project_id` and `status` parameters of `hub.knowledge_bases.update()`, are deprecated. Recent Hub versions ignore them.
+
+### What's fixed?
+
+- **Fractional credits** - `hub.usage.retrieve_credits()` and the `estimate*` methods no longer raise a validation error when a credit amount has decimals, as returned by Hub 3.2.0.
 
 ---
 

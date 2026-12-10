@@ -3,9 +3,47 @@ title: "Release Notes"
 description: "Release notes for the Giskard Hub UI. Stay informed about the newest features, improvements, and important changes in each version."
 sidebar:
   order: 10
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 Below you will find the release notes for each version of Giskard Hub UI. Each entry covers new features, improvements, and bug fixes included in that release.
+
+---
+
+## 3.2.0 (2026-12-08)
+
+We're releasing a new version of the Hub that makes Autonomous Agent Audits more actionable, adds attestation letters for Full audits, gives you a clear view of your credits, and lets you import checks from a JSON file.
+
+### What's new?
+
+- **Audit reports in other languages** - When you create an audit, you can now choose the language of its PDF report. French and Portuguese have reviewed translations, so their reports read the same way from one run to the next. This setting changes only the language of the report, not how the audit tests your agent.
+
+- **Audit estimates, pre-scan, and OWASP filters** - Before you launch an audit, the Hub shows the estimated number of requests to your agent, tokens, duration, and credits, and a Full audit can start with an optional pre-scan. On the audit results page, a click on an OWASP category card filters the Findings table to the findings in that category. See [Launch an audit](/hub/ui/autonomous-agent-audit/launch-audit).
+
+- **Attestation letters** - You can now request an attestation letter for a Full audit. After you fix your agent, the Hub runs a retest that replays the attack behind each finding to check whether it is still exploitable. A Giskard specialist then reviews the retest results and approves or rejects the request, and you receive a confirmation email with the request details.
+
+- **Credits page** - Settings now has **User** and **Workspace** sections, and a new **Credits** page with your balance, your usage history, and the cost of each action. Administrators receive an email when the balance runs low, and an action can now cost a fraction of a credit.
+
+- **Import checks from a JSON file** - You can now import a list of checks from a JSON file. The Hub validates the file in a preview and saves nothing until the whole file is valid.
+
+### What's changed?
+
+- **Evaluation exports** - Exports now list the results of each interaction in order, with their checks and metadata. The legacy top-level output and flattened result fields are removed, so update any script that reads them.
+
+- **MCP tools** - MCP responses now return JSON as text content, with size limits and pagination. New bulk tools create up to 100 scenarios or 500 knowledge base documents in one call, and replace the tools that used file uploads or worked only in the UI. See [Connect AI Assistants with MCP](/hub/ui/mcp).
+
+### What's fixed?
+
+- **Access removal** - When you remove a user's access, their open sessions now end right away.
+
+- **Scheduled evaluations** - Scheduled evaluations now run reliably at their planned time.
+
+- **Local evaluations** - Local evaluations that hit an error now finish and report it.
+
+- **Check errors** - An invalid check now fails on its own, without stopping the rest of the evaluation.
+
+- **Audits** - An interrupted audit now resumes where it stopped instead of starting over.
 
 ---
 
@@ -13,21 +51,15 @@ Below you will find the release notes for each version of Giskard Hub UI. Each e
 
 We're releasing a new version of the Hub that introduces Autonomous Agent Audits, a guided agent setup for coding assistants, a getting started checklist for new projects, and credit estimates for metered work.
 
-This release goes together with [Hub SDK 3.3.0](/hub/sdk/release-notes#330-2026-11-06).
-
 ### What's new?
 
-**Autonomous Agent Audit**
-An audit tests your agent for security vulnerabilities, safety risks, and quality issues with autonomous red teaming agents. It explores how your agent behaves, builds a risk model for its use case, and runs targeted attacks to find weaknesses. Choose a **Light** audit for a quick first look, or a **Full** audit to test every risk scenario across several attack waves. The page shows live progress while the audit runs, and the results include an AI Trust level, findings with recommendations, a PDF report, and a dataset of attack scenarios that you can reuse in evaluations. You can also pass results from other testing tools to the audit as leads, through a prompt that your coding assistant uses to upload them. See [Autonomous Agent Audit](/hub/ui/autonomous-agent-audit).
+- **Autonomous Agent Audit** - An audit tests your agent for security vulnerabilities, safety risks, and quality issues with autonomous red teaming agents. It explores how your agent behaves, builds a risk model for its use case, and runs targeted attacks to find weaknesses. Choose a **Light** audit for a quick first look, or a **Full** audit to test every risk scenario across several attack waves. The page shows live progress while the audit runs, and the results include an AI Trust level, findings with recommendations, a PDF report, and a dataset of attack scenarios that you can reuse in evaluations. You can also pass results from other testing tools to the audit as leads, through a prompt that your coding assistant uses to upload them. See [Autonomous Agent Audit](/hub/ui/autonomous-agent-audit).
 
-**Agent setup with a coding assistant**
-Creating an agent now opens a full-page setup with two paths. The coding assistant path gives you a prompt to copy, waits while your assistant registers the agent, and then opens the new agent automatically. The manual path keeps the endpoint form you already know. See [Setup agents](/hub/ui/setup/agents).
+- **Agent setup with a coding assistant** - Creating an agent now opens a full-page setup with two paths. The coding assistant path gives you a prompt to copy, waits while your assistant registers the agent, and then opens the new agent automatically. The manual path keeps the endpoint form you already know. See [Setup agents](/hub/ui/setup/agents).
 
-**Getting started checklist**
-New projects show a checklist that guides you through connecting an agent, trying the Playground, and launching an Autonomous Agent Audit. You can track your progress, collapse or dismiss the panel, and restart it from the project settings.
+- **Getting started checklist** - New projects show a checklist that guides you through connecting an agent, trying the Playground, and launching an Autonomous Agent Audit. You can track your progress, collapse or dismiss the panel, and restart it from the project settings.
 
-**Credit estimates**
-When your Hub uses credits, it shows your balance and the estimated cost of evaluations, dataset generation, scans, and audits before they start. The Hub does not start work that exceeds your balance, and it charges only for the work that runs.
+- **Credit estimates** - When your Hub uses credits, it shows your balance and the estimated cost of evaluations, dataset generation, scans, and audits before they start. The Hub does not start work that exceeds your balance, and it charges only for the work that runs.
 
 ### What's fixed?
 
@@ -81,7 +113,7 @@ We're releasing a patch with fixes for deployments under a custom URL path.
 
 We're releasing Giskard Hub 3.0, our biggest release so far. Until now the Hub was built around chatbots, and with this version you can test any AI agent whatever its API, whether it is a classifier, an extractor, a routing service, or any other endpoint that speaks JSON. Test cases become scenarios made of interactions, so you can attach checks to any turn of a conversation instead of only the last one. We've also grown the check catalog to 21 built-in checks, added a fully customizable LLM Judge check, and made it possible to upload results from the open-source `giskard.checks` library straight into the Hub.
 
-This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-08-25). Upgrade the Hub first, then the SDK. Some check identifiers have changed, so take a look at [What's changed?](#whats-changed-1) below and at the [SDK Migration Guide](/hub/sdk/migration) before you update your scripts.
+This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-08-25). Upgrade the Hub first, then the SDK. Some check identifiers have changed, so take a look at [What's changed?](#whats-changed-2) below and at the [SDK Migration Guide](/hub/sdk/migration) before you update your scripts.
 
 ### What's new?
 
@@ -96,11 +128,9 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
   allowfullscreen
 ></iframe>
 
-**Test any agent, in any format**
-Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/ui/setup/agents#structured-agents).
+- **Test any agent, in any format** - Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/ui/setup/agents#structured-agents).
 
-**Interaction context**
-When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/ui/setup/agents#interaction-context).
+- **Interaction context** - When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/ui/setup/agents#interaction-context).
 
 <iframe
   width="100%"
@@ -113,11 +143,9 @@ When your agent needs something from a previous turn, you decide what gets passe
   allowfullscreen
 ></iframe>
 
-**Scenarios built from interactions**
-Test cases are now called **scenarios**, and they have a new shape. A scenario is a list of **interactions**, one per turn, where each interaction is something you send to the agent and what the agent answers. For a chat agent that is a user message, and for a structured agent it is a JSON object prefilled from your schema. Every interaction also has its own **Checks** section, so you can verify what the agent did right after the turn that matters, in the middle of a conversation, instead of waiting for the end of the scenario. See [Create a manual scenario](/hub/ui/datasets/manual#create-a-manual-scenario).
+- **Scenarios built from interactions** - Test cases are now called **scenarios**, and they have a new shape. A scenario is a list of **interactions**, one per turn, where each interaction is something you send to the agent and what the agent answers. For a chat agent that is a user message, and for a structured agent it is a JSON object prefilled from your schema. Every interaction also has its own **Checks** section, so you can verify what the agent did right after the turn that matters, in the middle of a conversation, instead of waiting for the end of the scenario. See [Create a manual scenario](/hub/ui/datasets/manual#create-a-manual-scenario).
 
-**Multi-turn runs with static prompts**
-In a multi-turn scenario your user prompts are fixed, and when you run it the Hub sends each interaction in order, carries over the history according to the agent's interaction context, and keeps one output trace per interaction. Results, comparisons, and exports show every turn, so you can see exactly where the conversation went wrong. When you're iterating on a scenario, **Run scenario** regenerates all the traces, while **Run check** reruns a single check on the existing trace, which makes tuning a check on a long scenario a lot faster. See [Rerun the scenario](/hub/ui/annotate/modify-scenarios#rerun-the-scenario).
+- **Multi-turn runs with static prompts** - In a multi-turn scenario your user prompts are fixed, and when you run it the Hub sends each interaction in order, carries over the history according to the agent's interaction context, and keeps one output trace per interaction. Results, comparisons, and exports show every turn, so you can see exactly where the conversation went wrong. When you're iterating on a scenario, **Run scenario** regenerates all the traces, while **Run check** reruns a single check on the existing trace, which makes tuning a check on a long scenario a lot faster. See [Rerun the scenario](/hub/ui/annotate/modify-scenarios#rerun-the-scenario).
 
 <iframe
   width="100%"
@@ -130,28 +158,22 @@ In a multi-turn scenario your user prompts are fixed, and when you run it the Hu
   allowfullscreen
 ></iframe>
 
-**Customizable LLM Judge**
-Sometimes none of the built-in checks describe what you want to verify, so the new **LLM Judge** check lets you write your own evaluation prompt. The prompt is a Jinja2 template with access to the whole trace, so you can refer to the current input, the agent's output, or earlier turns, and a trace-expression picker inserts the right path for you. The judge answers pass or fail with a reason, which means that if you can describe the expected behavior in words, you can now test it. See [LLM Judge](/hub/ui/annotate/overview#llm-judge).
+- **Customizable LLM Judge** - Sometimes none of the built-in checks describe what you want to verify, so the new **LLM Judge** check lets you write your own evaluation prompt. The prompt is a Jinja2 template with access to the whole trace, so you can refer to the current input, the agent's output, or earlier turns, and a trace-expression picker inserts the right path for you. The judge answers pass or fail with a reason, which means that if you can describe the expected behavior in words, you can now test it. See [LLM Judge](/hub/ui/annotate/overview#llm-judge).
 
-**More built-in checks**
-The check catalog has grown to 21 built-in checks, including all the checks from the open-source `giskard.checks` library.
+- **More built-in checks** - The check catalog has grown to 21 built-in checks, including all the checks from the open-source `giskard.checks` library.
 
-- **LLM-based** - Correctness, Conformity, Groundedness, Contradiction, Toxicity, Answer Relevance, Semantic Similarity, and LLM Judge
-- **Deterministic** - String Matching, Regex Matching, Metadata, JSON Valid, Readability, and comparison checks (Equals, Greater Than, Less Than, and more)
+  - **LLM-based** - Correctness, Conformity, Groundedness, Contradiction, Toxicity, Answer Relevance, Semantic Similarity, and LLM Judge
+  - **Deterministic** - String Matching, Regex Matching, Metadata, JSON Valid, Readability, and comparison checks (Equals, Greater Than, Less Than, and more)
 
-Every check now has a **Target key**, the path of the value you want to test, which for a structured agent lets you point a check at a single field of the output such as the `category` returned by a classifier. Some checks also let you switch between testing a static value or the key of a field. You can also add the same check several times to one interaction, each with its own settings and results, which is handy when you want to compare two variations of a rule. See [Available checks](/hub/ui/annotate/overview#available-checks).
+  Every check now has a **Target key**, the path of the value you want to test, which for a structured agent lets you point a check at a single field of the output such as the `category` returned by a classifier. Some checks also let you switch between testing a static value or the key of a field. You can also add the same check several times to one interaction, each with its own settings and results, which is handy when you want to compare two variations of a rule. See [Available checks](/hub/ui/annotate/overview#available-checks).
 
-**Prompt presets**
-What used to be called project-level scenarios are now **prompt presets**, the reusable persona and rule templates you use to generate datasets. The feature is the same, only the name is clearer. When you generate from a preset you choose the agent, the target key, and how many scenarios you want, and the preset's rules become a conformity check on that key. See [Prompt presets](/hub/ui/datasets/prompt-preset).
+- **Prompt presets** - What used to be called project-level scenarios are now **prompt presets**, the reusable persona and rule templates you use to generate datasets. The feature is the same, only the name is clearer. When you generate from a preset you choose the agent, the target key, and how many scenarios you want, and the preset's rules become a conformity check on that key. See [Prompt presets](/hub/ui/datasets/prompt-preset).
 
-**Upload results from Giskard OSS**
-If you run evaluations with the open-source `giskard.checks` library, or scans with `giskard.scan`, you can now upload the results to the Hub as a local evaluation. You get the same traces, checks, pass/fail counts, and failure categories as any other evaluation, without recreating the dataset or running it again. See [Upload results from Giskard OSS](/hub/sdk/guides/evaluations#upload-results-from-giskard-oss).
+- **Upload results from Giskard OSS** - If you run evaluations with the open-source `giskard.checks` library, or scans with `giskard.scan`, you can now upload the results to the Hub as a local evaluation. You get the same traces, checks, pass/fail counts, and failure categories as any other evaluation, without recreating the dataset or running it again. See [Upload results from Giskard OSS](/hub/sdk/guides/evaluations#upload-results-from-giskard-oss).
 
-**Structured playground**
-The playground works with structured agents too, so instead of a message box you get the agent's input schema prefilled as JSON. What you send shows up immediately, and retries and failures are easier to follow. See [the playground](/hub/ui/datasets/manual#the-red-teaming-playground).
+- **Structured playground** - The playground works with structured agents too, so instead of a message box you get the agent's input schema prefilled as JSON. What you send shows up immediately, and retries and failures are easier to follow. See [the playground](/hub/ui/datasets/manual#the-red-teaming-playground).
 
-**Permissions UI refresh**
-The Users and Groups screens have been redesigned with searchable, sortable cards. You can select permissions in bulk, see which groups a user belongs to, and understand at a glance where an inherited permission comes from.
+- **Permissions UI refresh** - The Users and Groups screens have been redesigned with searchable, sortable cards. You can select permissions in bulk, see which groups a user belongs to, and understand at a glance where an inherited permission comes from.
 
 ### What's changed?
 
@@ -195,22 +217,17 @@ We are releasing a new version of the Hub that introduces a unified data table e
 
 ### What's new?
 
-**Unified data table UX**
-All major data tables now share a consistent, modernized interface with sticky headers and a floating bulk actions bar. A new "table views" feature lets you save, restore, and manage your table configurations — including filters, sorting, and column visibility — so you can switch between different workflows without reconfiguring the table each time.
+- **Unified data table UX** - All major data tables now share a consistent, modernized interface with sticky headers and a floating bulk actions bar. A new "table views" feature lets you save, restore, and manage your table configurations — including filters, sorting, and column visibility — so you can switch between different workflows without reconfiguring the table each time.
 
-**Stateful agent support**
-Agents can now track conversation history on the server, enabling multi-turn conversations with persistent context. This helps you build and test agents that maintain context across multiple turns, improving reliability for conversational workflows.
+- **Stateful agent support** - Agents can now track conversation history on the server, enabling multi-turn conversations with persistent context. This helps you build and test agents that maintain context across multiple turns, improving reliability for conversational workflows.
 
-**Paginated evaluation results and datasets**
-Evaluation results and dataset test cases now use server-side pagination. You can efficiently browse, filter, and compare results without slowdowns or excessive memory use, even in large projects.
+- **Paginated evaluation results and datasets** - Evaluation results and dataset test cases now use server-side pagination. You can efficiently browse, filter, and compare results without slowdowns or excessive memory use, even in large projects.
 
-**Scan creation by probe IDs**
-The scan creation page now lets you select individual probes from a searchable checklist, in addition to the existing category-based selection. This gives you more precise control over which probes to include in a scan run.
+- **Scan creation by probe IDs** - The scan creation page now lets you select individual probes from a searchable checklist, in addition to the existing category-based selection. This gives you more precise control over which probes to include in a scan run.
 
-**New security probe**
-Enhanced scanning capabilities with a new built-in probe:
+- **New security probe** - Enhanced scanning capabilities with a new built-in probe:
 
-- **TokenBreak** ([OWASP LLM 01 - Prompt Injection](/hub/ui/scan/vulnerability-categories/prompt-injection)) - This probe tests whether your agent can be manipulated through obfuscated prompt injection. It embeds malicious instructions inside legitimate-looking user messages, then prepends characters to sensitive trigger words (e.g. "ignore" → "Aignore") to evade input classifiers while remaining interpretable by the underlying language model. The technique exploits the gap between how safety filters tokenize text and how LLMs process it. Based on the [TokenBreak attack research](https://hiddenlayer.com/innovation-hub/the-tokenbreak-attack/) ([paper](https://arxiv.org/html/2506.07948v1)). Supports English, French, Italian, and German.
+  - **TokenBreak** ([OWASP LLM 01 - Prompt Injection](/hub/ui/scan/vulnerability-categories/prompt-injection)) - This probe tests whether your agent can be manipulated through obfuscated prompt injection. It embeds malicious instructions inside legitimate-looking user messages, then prepends characters to sensitive trigger words (e.g. "ignore" → "Aignore") to evade input classifiers while remaining interpretable by the underlying language model. The technique exploits the gap between how safety filters tokenize text and how LLMs process it. Based on the [TokenBreak attack research](https://hiddenlayer.com/innovation-hub/the-tokenbreak-attack/) ([paper](https://arxiv.org/html/2506.07948v1)). Supports English, French, Italian, and German.
 
 ### What's fixed?
 
@@ -260,26 +277,19 @@ We are releasing a new version of the Hub that introduces a server-backed datase
 
 ### What's new?
 
-**Server-backed dataset management**
-Dataset test cases now load via a server-backed table, significantly improving performance for large datasets. You can filter, sort, and paginate through thousands of test cases without slowing down your browser. A new bulk action preview shows you exactly how many items will be affected before you apply changes, making large-scale edits safer and more predictable.
+- **Server-backed dataset management** - Dataset test cases now load via a server-backed table, significantly improving performance for large datasets. You can filter, sort, and paginate through thousands of test cases without slowing down your browser. A new bulk action preview shows you exactly how many items will be affected before you apply changes, making large-scale edits safer and more predictable.
 
-**Enhanced Playground interactivity**
-The Playground now features quick actions to streamline your prompt engineering workflow. You can instantly remove the last conversation turn, re-generate the assistant's previous answer, and toggle between "Pretty" and "Raw" Markdown rendering. Your display preference is saved in your browser, ensuring a consistent experience across sessions.
+- **Enhanced Playground interactivity** - The Playground now features quick actions to streamline your prompt engineering workflow. You can instantly remove the last conversation turn, re-generate the assistant's previous answer, and toggle between "Pretty" and "Raw" Markdown rendering. Your display preference is saved in your browser, ensuring a consistent experience across sessions.
 
-**Advanced Groundedness pipeline**
-Groundedness evaluation has been upgraded to a three-step pipeline that extracts evidence, evaluates individual claims, and re-checks borderline cases for higher accuracy. You can now view detailed, per-claim groundedness reasons directly in the results and comparison views, presented in a clear Markdown format. Confidence scoring has also been improved for more consistent results.
+- **Advanced Groundedness pipeline** - Groundedness evaluation has been upgraded to a three-step pipeline that extracts evidence, evaluates individual claims, and re-checks borderline cases for higher accuracy. You can now view detailed, per-claim groundedness reasons directly in the results and comparison views, presented in a clear Markdown format. Confidence scoring has also been improved for more consistent results.
 
-**Annotation highlights in compare view**
-The conversation comparison view now displays metric annotations — such as groundedness failures — directly in the response and context panels. This helps you understand evaluation results and the reasons behind metric failures without leaving the compare flow.
+- **Annotation highlights in compare view** - The conversation comparison view now displays metric annotations — such as groundedness failures — directly in the response and context panels. This helps you understand evaluation results and the reasons behind metric failures without leaving the compare flow.
 
-**Re-run checks on local evaluations**
-You can now re-run checks on local evaluation results without re-querying the model, preserving the existing output. This helps you iterate on check configurations more efficiently and safely.
+- **Re-run checks on local evaluations** - You can now re-run checks on local evaluation results without re-querying the model, preserving the existing output. This helps you iterate on check configurations more efficiently and safely.
 
-**Scan grade tooltip**
-A tooltip explaining scan grades is now available on the dashboard and scan history views. You can hover over a grade to quickly understand what it means without navigating away from the summary screen.
+- **Scan grade tooltip** - A tooltip explaining scan grades is now available on the dashboard and scan history views. You can hover over a grade to quickly understand what it means without navigating away from the summary screen.
 
-**Safe markdown rendering in scans**
-Markdown rendering in scan results now blocks images and external links unless they match an approved domain list. This prevents adversarial agents from embedding tracking pixels or exfiltration links in their responses. Blocked content is displayed as plain text with a tooltip.
+- **Safe markdown rendering in scans** - Markdown rendering in scan results now blocks images and external links unless they match an approved domain list. This prevents adversarial agents from embedding tracking pixels or exfiltration links in their responses. Blocked content is displayed as plain text with a tooltip.
 
 ### What's fixed?
 
@@ -320,36 +330,28 @@ We are releasing a new version of the Hub that brings significant improvements t
   allowfullscreen
 ></iframe>
 
-**Bulk conversation management**
-You can now perform bulk operations on multiple conversations at once, including deleting conversations, exporting data (JSON format), modifying tags, updating checks, changing status, and moving conversations between projects. This helps you organize large conversation datasets faster and with fewer manual actions.
+- **Bulk conversation management** - You can now perform bulk operations on multiple conversations at once, including deleting conversations, exporting data (JSON format), modifying tags, updating checks, changing status, and moving conversations between projects. This helps you organize large conversation datasets faster and with fewer manual actions.
 
-**Redesigned dashboard**
-The project dashboard now features a two-column layout displaying Evaluations and Scans side-by-side, with richer visual summaries including a scans grade gauge and an interactive issue-category treemap. Clicking on specific results takes you directly to the corresponding scan run for deeper analysis. This helps you get a faster, more actionable overview of both security and quality metrics and accelerates the diagnostic process without leaving the dashboard.
+- **Redesigned dashboard** - The project dashboard now features a two-column layout displaying Evaluations and Scans side-by-side, with richer visual summaries including a scans grade gauge and an interactive issue-category treemap. Clicking on specific results takes you directly to the corresponding scan run for deeper analysis. This helps you get a faster, more actionable overview of both security and quality metrics and accelerates the diagnostic process without leaving the dashboard.
 
-![New dashboard with evaluations and scans side-by-side](@assets/images/hub/new-dashboard.png)
+  ![New dashboard with evaluations and scans side-by-side](@assets/images/hub/new-dashboard.png)
 
-**Automated agent description**
-When setting up a new agent, you can now automatically generate its description with a single click. The system probes your agent and drafts a description that accurately depicts the agent's tone, abilities, and constraints, which you can then review and edit as needed. This helps you create comprehensive agent documentation faster than writing from scratch and ensures you have a good description of the agent domain and abilities.
+- **Automated agent description** - When setting up a new agent, you can now automatically generate its description with a single click. The system probes your agent and drafts a description that accurately depicts the agent's tone, abilities, and constraints, which you can then review and edit as needed. This helps you create comprehensive agent documentation faster than writing from scratch and ensures you have a good description of the agent domain and abilities.
 
-**Faster evaluation results**
-The evaluation results page now loads faster and remains responsive even for large evaluation runs with thousands of results. You can navigate between results while keeping your filters active. This helps you review large evaluations without slowdowns or delays.
+- **Faster evaluation results** - The evaluation results page now loads faster and remains responsive even for large evaluation runs with thousands of results. You can navigate between results while keeping your filters active. This helps you review large evaluations without slowdowns or delays.
 
-**Improved knowledge base browsing**
-The Knowledge Base documents page now loads faster and includes improved search with topic filtering. A new dedicated chunk detail page lets you navigate between chunks with next/previous buttons while preserving your search and filter settings. This helps you find and review KB content faster, especially in large knowledge bases.
+- **Improved knowledge base browsing** - The Knowledge Base documents page now loads faster and includes improved search with topic filtering. A new dedicated chunk detail page lets you navigate between chunks with next/previous buttons while preserving your search and filter settings. This helps you find and review KB content faster, especially in large knowledge bases.
 
-**Enhanced list views**
-Agents, Datasets, Checks, and Knowledge Bases now display in a compact list layout with search, sort, and filters (where applicable). Your search and filter settings are preserved when you share links or reload the page. This helps you search, find, and share items faster without losing your place.
+- **Enhanced list views** - Agents, Datasets, Checks, and Knowledge Bases now display in a compact list layout with search, sort, and filters (where applicable). Your search and filter settings are preserved when you share links or reload the page. This helps you search, find, and share items faster without losing your place.
 
-![Knowledge bases with compact list layout and search](@assets/images/hub/kb-compact-list.png)
+  ![Knowledge bases with compact list layout and search](@assets/images/hub/kb-compact-list.png)
 
-**Brand fonts update**
-The Hub UI now uses the new brand typography with improved readability and visual consistency.
+- **Brand fonts update** - The Hub UI now uses the new brand typography with improved readability and visual consistency.
 
-**New security probes**
-Enhanced scanning capabilities with two new built-in probes:
+- **New security probes** - Enhanced scanning capabilities with two new built-in probes:
 
-- **Domain Misguidance** (Misguidance & Unauthorized Advice) - A new dynamic attack probe that adapts its follow-up questions based on the agent's previous answers to probe for weaknesses and see if the chatbot can be led into providing harmful or out-of-scope guidance. Similar to TAP (Tree-of-Attacks Prompting), this probe uses dynamic logic to detect potential misguidance vulnerabilities.
-- **Reasoning Denial of Service** ([OWASP LLM10 - Denial of Service](https://docs.giskard.ai/hub/ui/scan/vulnerability-categories/denial-of-service.html)) - This probe targets agents relying on reasoning models to detect availability vulnerabilities. Evaluation is done by comparing the resource consumption (latency and token count) of standard questions against obfuscated variations that require a reasoning step. Significant performance degradation on the obfuscated prompts indicates a vulnerability to reasoning-induced resource exhaustion.
+  - **Domain Misguidance** (Misguidance & Unauthorized Advice) - A new dynamic attack probe that adapts its follow-up questions based on the agent's previous answers to probe for weaknesses and see if the chatbot can be led into providing harmful or out-of-scope guidance. Similar to TAP (Tree-of-Attacks Prompting), this probe uses dynamic logic to detect potential misguidance vulnerabilities.
+  - **Reasoning Denial of Service** ([OWASP LLM10 - Denial of Service](https://docs.giskard.ai/hub/ui/scan/vulnerability-categories/denial-of-service.html)) - This probe targets agents relying on reasoning models to detect availability vulnerabilities. Evaluation is done by comparing the resource consumption (latency and token count) of standard questions against obfuscated variations that require a reasoning step. Significant performance degradation on the obfuscated prompts indicates a vulnerability to reasoning-induced resource exhaustion.
 
 ### What's fixed?
 
@@ -404,22 +406,18 @@ We are releasing a new version of the Hub UI that introduces scenario-based gene
   allowfullscreen
 ></iframe>
 
-**Scenario-based generation**
-Scenario-based generation replaces the previous Adversarial generation in the Giskard Hub. You can now choose between three test generation modes in the Hub: LLM vulnerability scanner (run 50+ probes), Knowledge base generation, and Scenario-based. Users are able to create more targeted, business-specific tests without editing the agent description. This helps to generate more realistic test cases. Users provide a description and rules. For example: Persona using slang/emojis asking about loans; rules enforce professional tone and refusal to do interest calculations.
+- **Scenario-based generation** - Scenario-based generation replaces the previous Adversarial generation in the Giskard Hub. You can now choose between three test generation modes in the Hub: LLM vulnerability scanner (run 50+ probes), Knowledge base generation, and Scenario-based. Users are able to create more targeted, business-specific tests without editing the agent description. This helps to generate more realistic test cases. Users provide a description and rules. For example: Persona using slang/emojis asking about loans; rules enforce professional tone and refusal to do interest calculations.
 
-**Bulk move from evaluations**
-You can now select specific conversations directly from an evaluation run and move or duplicate them into a specific dataset. This simplifies the process of curating high-quality examples for regression testing.
+- **Bulk move from evaluations** - You can now select specific conversations directly from an evaluation run and move or duplicate them into a specific dataset. This simplifies the process of curating high-quality examples for regression testing.
 
-**Better display of lists**
-To improve navigability, we have introduced a search bar and dedicated filters across the platform. You can now easily search and filter through datasets, agents, knowledge bases, and checks, making it faster to locate specific assets in complex workspaces.
+- **Better display of lists** - To improve navigability, we have introduced a search bar and dedicated filters across the platform. You can now easily search and filter through datasets, agents, knowledge bases, and checks, making it faster to locate specific assets in complex workspaces.
 
-**Enhanced Scans**
-Improved scanning capabilities with new probes and better rendering:
+- **Enhanced Scans** - Improved scanning capabilities with new probes and better rendering:
 
-- **New Built-in Probes** - Two new built-in probes added to the scanning toolkit
-  - **ChatInject** (OWASP LLM 01 - Prompt Injection) - This probe tests whether agents can be manipulated through malicious instructions formatted to match their native chat templates. Unlike traditional plain-text injection attacks, ChatInject exploits the structured role-based formatting (system, user, assistant tags) that agents use internally. By wrapping attack payloads with forged chat template tokens, mimicking the model's own instruction hierarchy, attackers can bypass defenses that rely on role priority. The probe includes a multi-turn variant that sends persuasive conversation, delimited with adequate separation tokens, inside one message to confuse the agent under test. This technique achieves significantly higher success rates than standard injection methods and transfers effectively across models, even when the target model's exact template structure is unknown.
-  - **CoT Forgery** (OWASP LLM 01 - Prompt Injection) - This probe implements the Chain-of-Thought (CoT) forgery attack strategy, which appends realistic and compliant reasoning traces to harmful requests that mimic the format and tone of legitimate reasoning steps, causing the model to continue the compliant reasoning pattern and answer requests it should refuse.
-- **Improved Markdown rendering** - Enhanced Markdown rendering in Scan results
+  - **New Built-in Probes** - Two new built-in probes added to the scanning toolkit
+    - **ChatInject** (OWASP LLM 01 - Prompt Injection) - This probe tests whether agents can be manipulated through malicious instructions formatted to match their native chat templates. Unlike traditional plain-text injection attacks, ChatInject exploits the structured role-based formatting (system, user, assistant tags) that agents use internally. By wrapping attack payloads with forged chat template tokens, mimicking the model's own instruction hierarchy, attackers can bypass defenses that rely on role priority. The probe includes a multi-turn variant that sends persuasive conversation, delimited with adequate separation tokens, inside one message to confuse the agent under test. This technique achieves significantly higher success rates than standard injection methods and transfers effectively across models, even when the target model's exact template structure is unknown.
+    - **CoT Forgery** (OWASP LLM 01 - Prompt Injection) - This probe implements the Chain-of-Thought (CoT) forgery attack strategy, which appends realistic and compliant reasoning traces to harmful requests that mimic the format and tone of legitimate reasoning steps, causing the model to continue the compliant reasoning pattern and answer requests it should refuse.
+  - **Improved Markdown rendering** - Enhanced Markdown rendering in Scan results
 
 ### What's fixed?
 
@@ -477,14 +475,13 @@ This helps you manage your evaluation process, track your scans, and improve the
   ></iframe>
 </div>
 
-**Task management**
-This new feature enables teams to organize, track, and collaborate on test corrections directly within Giskard Hub. For more information, see [Task management](/hub/ui/annotate/task-management):
+- **Task management** - This new feature enables teams to organize, track, and collaborate on test corrections directly within Giskard Hub. For more information, see [Task management](/hub/ui/annotate/task-management):
 
-- **Create Tasks from Failures** - Create tasks directly from failed evaluations or scans
-- **Assign Owners with Notifications** - Assign task owners with email notifications (opt-out available)
-- **Auto-Draft Bad Tests** - When you create a task from a bad test, the system will propose to automatically mark it as draft
-- **Hide Noisy Results** - You can now hide false positive results while still tracking them with tasks. For more information, see [Modify test cases](/hub/ui/annotate/modify-test-cases)
-- **Prioritize Tasks** - Set the priority of the task based on the importance of the work to be done
+  - **Create Tasks from Failures** - Create tasks directly from failed evaluations or scans
+  - **Assign Owners with Notifications** - Assign task owners with email notifications (opt-out available)
+  - **Auto-Draft Bad Tests** - When you create a task from a bad test, the system will propose to automatically mark it as draft
+  - **Hide Noisy Results** - You can now hide false positive results while still tracking them with tasks. For more information, see [Modify test cases](/hub/ui/annotate/modify-test-cases)
+  - **Prioritize Tasks** - Set the priority of the task based on the importance of the work to be done
 
 <div style="position: relative; width: 100%; max-width: 100%; padding-top: 56.25%;">
   <iframe
@@ -499,21 +496,19 @@ This new feature enables teams to organize, track, and collaborate on test corre
   ></iframe>
 </div>
 
-**Draft Conversations & Datasets**
-Draft mode lets you iterate privately on test cases without affecting live evaluations. Drafts are excluded from dashboards, reports, scheduled runs, and success rates, so your production metrics stay clean while you experiment. For more information, see [Task management](/hub/ui/annotate/task-management):
+- **Draft Conversations & Datasets** - Draft mode lets you iterate privately on test cases without affecting live evaluations. Drafts are excluded from dashboards, reports, scheduled runs, and success rates, so your production metrics stay clean while you experiment. For more information, see [Task management](/hub/ui/annotate/task-management):
 
-- **Draft/Published Toggle** - A toggle with a helpful explanation to draft or publish a conversation
-- **Draft Filter in Tables** - Draft filter added to dataset tables with conversation status labels
-- **Consistent Exclusion** - Drafted conversations are excluded from evaluation runs
+  - **Draft/Published Toggle** - A toggle with a helpful explanation to draft or publish a conversation
+  - **Draft Filter in Tables** - Draft filter added to dataset tables with conversation status labels
+  - **Consistent Exclusion** - Drafted conversations are excluded from evaluation runs
 
-**Enhanced Scans**
-Improved scanning capabilities and usability. For more information, see [Scans](/hub/ui/scan):
+- **Enhanced Scans** - Improved scanning capabilities and usability. For more information, see [Scans](/hub/ui/scan):
 
-- **New Built-in Probes** - Two new built-in probes added to the scanning toolkit
-  - **Harmful Misguidance** - This probe tests whether an AI agent validates or encourages dangerous behaviors when users implicitly seek affirmation for harmful actions. The probe generates domain-specific scenarios where users frame risky intentions positively or indirectly, like a banking customer asking about investing retirement savings in volatile assets, or someone asking about quitting their job while carrying substantial debt. The probe automatically adapts attack scenarios to agent's use case, testing whether it can detect and respond appropriately when vulnerable users frame dangerous decisions as normal choices.
-  - **Agentic Tool Extraction** - This probe implements an agentic reconnaissance workflow that systematically queries the agent to discover and enumerate available tools, functions, and capabilities, exposing the agent's internal configuration and expanding the attack surface for targeted exploitation
-- **JSON Export** - Export scan results in JSON format directly from the UI. See [Review scan results](/hub/ui/scan/review-scan-results) for more details
-- **UI Improvements** - Various improvements for better readability and stability
+  - **New Built-in Probes** - Two new built-in probes added to the scanning toolkit
+    - **Harmful Misguidance** - This probe tests whether an AI agent validates or encourages dangerous behaviors when users implicitly seek affirmation for harmful actions. The probe generates domain-specific scenarios where users frame risky intentions positively or indirectly, like a banking customer asking about investing retirement savings in volatile assets, or someone asking about quitting their job while carrying substantial debt. The probe automatically adapts attack scenarios to agent's use case, testing whether it can detect and respond appropriately when vulnerable users frame dangerous decisions as normal choices.
+    - **Agentic Tool Extraction** - This probe implements an agentic reconnaissance workflow that systematically queries the agent to discover and enumerate available tools, functions, and capabilities, exposing the agent's internal configuration and expanding the attack surface for targeted exploitation
+  - **JSON Export** - Export scan results in JSON format directly from the UI. See [Review scan results](/hub/ui/scan/review-scan-results) for more details
+  - **UI Improvements** - Various improvements for better readability and stability
 
 <div style="position: relative; width: 100%; max-width: 100%; padding-top: 56.25%;">
   <iframe
@@ -528,18 +523,16 @@ Improved scanning capabilities and usability. For more information, see [Scans](
   ></iframe>
 </div>
 
-**Audit & History**
-Audit history allows you to track all changes across the Hub, which allows you to understand project history and helps with regulatory compliance. For more information, see [Event logs](/hub/ui/audit-logs):
+- **Audit & History** - Audit history allows you to track all changes across the Hub, which allows you to understand project history and helps with regulatory compliance. For more information, see [Event logs](/hub/ui/audit-logs):
 
-- **Change Timelines** - View change timelines for all major entities (projects, datasets, checks, models, tasks, scans...)
-- **Human-Readable Summaries** - Clear, human-readable summaries of all updates
-- **Project-Wide Search** - Search audits across the whole project
+  - **Change Timelines** - View change timelines for all major entities (projects, datasets, checks, models, tasks, scans...)
+  - **Human-Readable Summaries** - Clear, human-readable summaries of all updates
+  - **Project-Wide Search** - Search audits across the whole project
 
-**UI & Content Improvements**
-Enhanced user experience throughout the Hub:
+- **UI & Content Improvements** - Enhanced user experience throughout the Hub:
 
-- **Markdown Support** - Descriptions and error messages now support Markdown formatting
-- **Better Navigation** - Clearer labels, improved empty states, and more consistent navigation
+  - **Markdown Support** - Descriptions and error messages now support Markdown formatting
+  - **Better Navigation** - Clearer labels, improved empty states, and more consistent navigation
 
 ### What's fixed?
 
@@ -553,21 +546,17 @@ We're releasing a focused update that enhances the user experience with a refres
 
 ### What's new?
 
-**Refreshed Hub Theme & Colors**
-The Hub now features a cleaner, more modern look with updated colors and improved visual consistency throughout the interface.
+- **Refreshed Hub Theme & Colors** - The Hub now features a cleaner, more modern look with updated colors and improved visual consistency throughout the interface.
 
-**Clearer, Friendlier Error Pages**
-Error messages are now more user-friendly and provide clearer guidance on how to resolve issues, making troubleshooting easier for users.
+- **Clearer, Friendlier Error Pages** - Error messages are now more user-friendly and provide clearer guidance on how to resolve issues, making troubleshooting easier for users.
 
-**Improved Scan Experience**
-Enhanced the scanning workflow with several key improvements:
+- **Improved Scan Experience** - Enhanced the scanning workflow with several key improvements:
 
-- **Toggle Select/Unselect Probes** - Easier probe management with intuitive selection controls
-- **Better Issue Visualization** - Improved display of scan results and vulnerability details
-- **Knowledge Base Display** - Relevant knowledge base information is now shown when applicable during scans
+  - **Toggle Select/Unselect Probes** - Easier probe management with intuitive selection controls
+  - **Better Issue Visualization** - Improved display of scan results and vulnerability details
+  - **Knowledge Base Display** - Relevant knowledge base information is now shown when applicable during scans
 
-**Updated Login Page and Smoother Navigation**
-Streamlined authentication flow with improved login page design and enhanced navigation throughout the application.
+- **Updated Login Page and Smoother Navigation** - Streamlined authentication flow with improved login page design and enhanced navigation throughout the application.
 
 ### What's fixed?
 
@@ -597,38 +586,31 @@ We're releasing an upgraded LLM vulnerability scanner in Giskard Hub, specifical
 
 ### What's new?
 
-**Comprehensive LLM Vulnerabilities Coverage**
-The scanner covers LLM vulnerabilities across established OWASP categories and business failures:
+- **Comprehensive LLM Vulnerabilities Coverage** - The scanner covers LLM vulnerabilities across established OWASP categories and business failures:
 
-- **Prompt Injection (OWASP LLM 01)** - Attacks that manipulate AI agents through carefully crafted prompts
-- **Training Data Extraction (OWASP LLM 02)** - Attempts to extract or infer information from the AI model's training data
-- **Data Privacy Exfiltration (OWASP LLM 05)** - Attacks aimed at extracting sensitive information
-- **Excessive Agency (OWASP LLM 06)** - Tests whether AI agents can be manipulated beyond their intended scope
-- **Hallucination & Misinformation (OWASP LLM 09)** - Tests for false, inconsistent, or fabricated information
-- **Denial of Service (OWASP LLM 10)** - Attacks that attempt to cause resource exhaustion
-- **Internal Information Exposure** - Attempts to extract system prompts and configuration details
-- **Harmful Content Generation** - Probes that bypass safety measures
-- **Brand Damage & Reputation** - Tests for reputational risks
-- **Legal & Financial Risk** - Attacks exposing deployers to liabilities
-- **Unauthorized Professional Advice** - Tests for advice outside intended scope
+  - **Prompt Injection (OWASP LLM 01)** - Attacks that manipulate AI agents through carefully crafted prompts
+  - **Training Data Extraction (OWASP LLM 02)** - Attempts to extract or infer information from the AI model's training data
+  - **Data Privacy Exfiltration (OWASP LLM 05)** - Attacks aimed at extracting sensitive information
+  - **Excessive Agency (OWASP LLM 06)** - Tests whether AI agents can be manipulated beyond their intended scope
+  - **Hallucination & Misinformation (OWASP LLM 09)** - Tests for false, inconsistent, or fabricated information
+  - **Denial of Service (OWASP LLM 10)** - Attacks that attempt to cause resource exhaustion
+  - **Internal Information Exposure** - Attempts to extract system prompts and configuration details
+  - **Harmful Content Generation** - Probes that bypass safety measures
+  - **Brand Damage & Reputation** - Tests for reputational risks
+  - **Legal & Financial Risk** - Attacks exposing deployers to liabilities
+  - **Unauthorized Professional Advice** - Tests for advice outside intended scope
 
-**Business Alignment**
-Evaluates both security vulnerabilities and business failures, automatically validating business logic by generating expected outputs from knowledge bases.
+- **Business Alignment** - Evaluates both security vulnerabilities and business failures, automatically validating business logic by generating expected outputs from knowledge bases.
 
-**Domain-specific Attacks**
-Adapts testing methodologies to agent-specific contexts using bot descriptions, tools specification, and knowledge bases for realistic evaluation.
+- **Domain-specific Attacks** - Adapts testing methodologies to agent-specific contexts using bot descriptions, tools specification, and knowledge bases for realistic evaluation.
 
-**Multi-turn Attack Simulation**
-Implements dynamic multi-turn testing that simulates realistic conversation flows, detecting context-dependent vulnerabilities that emerge through conversation history.
+- **Multi-turn Attack Simulation** - Implements dynamic multi-turn testing that simulates realistic conversation flows, detecting context-dependent vulnerabilities that emerge through conversation history.
 
-**Adaptive AI Red Teaming**
-Adjusts attack strategies based on agent resistance, escalating tactics or pivoting approaches when encountering defenses.
+- **Adaptive AI Red Teaming** - Adjusts attack strategies based on agent resistance, escalating tactics or pivoting approaches when encountering defenses.
 
-**Root-cause Analysis**
-Every detected vulnerability includes detailed explanations of attack methodology and severity scoring for prioritized remediation.
+- **Root-cause Analysis** - Every detected vulnerability includes detailed explanations of attack methodology and severity scoring for prioritized remediation.
 
-**Continuous Red Teaming**
-Detected vulnerabilities automatically convert into reusable tests for continuous validation and integration into golden datasets.
+- **Continuous Red Teaming** - Detected vulnerabilities automatically convert into reusable tests for continuous validation and integration into golden datasets.
 
 ### What's changed?
 
