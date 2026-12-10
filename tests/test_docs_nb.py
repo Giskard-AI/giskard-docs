@@ -25,6 +25,7 @@ DOCS_ROOT = (
 NO_API_NOTEBOOKS = {
     "tutorials/your-first-test.ipynb",
     "how-to/custom-trace.ipynb",
+    "how-to/threaded-agents.ipynb",
 }
 
 

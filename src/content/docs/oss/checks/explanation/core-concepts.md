@@ -66,6 +66,10 @@ spec = Interact(
 )
 ```
 
+:::danger[Targets must be stateless]
+The callable you pass as `outputs` (the **target**) must not keep state between calls. Its output may depend only on `inputs` and `trace`. The agent it calls can be stateful (for example, it tracks a `thread_id`), but the target must not store that id itself. A target with hidden state gives flaky results in parallel runs and continues the previous conversation when you re-run a test, so you cannot reproduce its failures. To connect a stateful agent, see [Test an agent that keeps a thread](/oss/checks/how-to/threaded-agents).
+:::
+
 Interaction specs are resolved into interactions during scenario execution. This is common in multi-turn scenarios, where inputs and outputs are generated based on previous interactions. See [Multi-Turn Scenarios](/oss/checks/tutorials/multi-turn) for practical examples.
 
 ## Trace
