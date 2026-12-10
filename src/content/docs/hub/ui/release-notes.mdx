@@ -9,11 +9,50 @@ Below you will find the release notes for each version of Giskard Hub UI. Each e
 
 ---
 
+## 3.2.0 (2026-12-08)
+
+We're releasing a new version of the Hub that makes Autonomous Agent Audits more actionable, adds attestation letters for Full audits, and gives you a clear view of your credits.
+
+### What's new?
+
+**Audit reports in other languages**
+When you create an audit, you can now choose the language of its PDF report. French and Portuguese have reviewed translations, so their reports read the same way from one run to the next. This setting changes only the language of the report, not how the audit tests your agent.
+
+**Audit improvements**
+Before you launch an audit, the Hub shows the estimated number of requests to your agent, tokens, duration, and credits, and a Full audit can start with an optional pre-scan. In the report, a click on an OWASP category card filters the Findings table to the findings in that category. See [Launch an audit](/hub/ui/autonomous-agent-audit/launch-audit).
+
+**Attestation letters**
+You can now request an attestation letter for a Full audit. After you fix your agent, the Hub runs a retest that replays the attack behind each finding to check whether it is still exploitable. A Giskard specialist then reviews the retest results and approves or rejects the request, and you receive a confirmation email with the request details.
+
+**Credits page**
+Settings now has **User** and **Workspace** sections, and a new **Credits** page with your balance, your usage history, and the cost of each action. Administrators receive an email when the balance runs low, and an action can now cost a fraction of a credit.
+
+**Import checks from a JSON file**
+You can now import a list of checks from a JSON file. The Hub validates the file in a preview and saves nothing until the whole file is valid.
+
+### What's changed?
+
+- **Evaluation exports** - Exports now list the results of each interaction in order, with their checks and metadata. The legacy top-level output and flattened result fields are removed, so update any script that reads them.
+
+- **MCP tools** - MCP responses now return JSON as text content, with size limits and pagination. New bulk tools create up to 100 scenarios or 500 knowledge base documents in one call. See [Connect AI Assistants with MCP](/hub/ui/mcp).
+
+### What's fixed?
+
+- **Access removal** - When you remove a user's access, their open sessions now end right away.
+
+- **Scheduled evaluations** - Scheduled evaluations now run reliably at their planned time.
+
+- **Local evaluations** - Local evaluations that hit an error now finish and report it.
+
+- **Check errors** - An invalid check now fails on its own, without stopping the rest of the evaluation.
+
+- **Audits** - An interrupted audit now resumes where it stopped instead of starting over.
+
+---
+
 ## 3.1.0 (2026-11-03)
 
 We're releasing a new version of the Hub that introduces Autonomous Agent Audits, a guided agent setup for coding assistants, a getting started checklist for new projects, and credit estimates for metered work.
-
-This release goes together with [Hub SDK 3.3.0](/hub/sdk/release-notes#330-2026-11-06).
 
 ### What's new?
 
@@ -81,7 +120,7 @@ We're releasing a patch with fixes for deployments under a custom URL path.
 
 We're releasing Giskard Hub 3.0, our biggest release so far. Until now the Hub was built around chatbots, and with this version you can test any AI agent whatever its API, whether it is a classifier, an extractor, a routing service, or any other endpoint that speaks JSON. Test cases become scenarios made of interactions, so you can attach checks to any turn of a conversation instead of only the last one. We've also grown the check catalog to 21 built-in checks, added a fully customizable LLM Judge check, and made it possible to upload results from the open-source `giskard.checks` library straight into the Hub.
 
-This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-08-25). Upgrade the Hub first, then the SDK. Some check identifiers have changed, so take a look at [What's changed?](#whats-changed-1) below and at the [SDK Migration Guide](/hub/sdk/migration) before you update your scripts.
+This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-08-25). Upgrade the Hub first, then the SDK. Some check identifiers have changed, so take a look at [What's changed?](#whats-changed-2) below and at the [SDK Migration Guide](/hub/sdk/migration) before you update your scripts.
 
 ### What's new?
 
