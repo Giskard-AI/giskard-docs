@@ -18,6 +18,7 @@
     "format:code": "node scripts/format-code-blocks.mjs",
     "test:tables": "node scripts/check-mdx-tables.mjs",
     "test:redirects": "node scripts/check-redirects.mjs",
+    "test:404": "node --test tests/test-markdown-404.mjs",
     "test:seo": "node scripts/check-seo.mjs",
     "report:seo": "node scripts/report-seo.mjs",
     "test:python-snippets": "node scripts/check-python-snippets.mjs"
