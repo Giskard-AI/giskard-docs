@@ -1,5 +1,5 @@
 /**
- * Duplicate title and meta-description guard.
+ * Check homepage JSON-LD and the uniqueness of titles and meta descriptions.
  *
  * Runs against the BUILT html in dist/client, not the markdown source, because
  * Starlight generates the final page metadata, so source frontmatter alone is
@@ -57,6 +57,36 @@ function metaDescription(html) {
 }
 
 const failures = [];
+
+// Check the Organization itself. A TechArticle description on the same page
+// describes the page and cannot substitute for the company description.
+function checkHomepageOrganization(html) {
+  const nodes = [];
+  for (const [, tag, body] of html.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+    if (attribute(tag, "type") === "application/ld+json") nodes.push(JSON.parse(body));
+  }
+
+  const org = nodes.find((node) => node["@type"] === "Organization");
+  if (!org) {
+    failures.push("missing Organization JSON-LD on the homepage");
+    return;
+  }
+  for (const field of ["name", "description"]) {
+    if (typeof org[field] !== "string" || !org[field].trim())
+      failures.push(`missing Organization.${field} on the homepage`);
+  }
+  for (const field of ["@id", "url", "logo"]) {
+    if (!URL.canParse(org[field]))
+      failures.push(`invalid Organization.${field} URL on the homepage`);
+  }
+  if (!Array.isArray(org.sameAs) || !org.sameAs.length || !org.sameAs.every((url) => URL.canParse(url)))
+    failures.push("expected valid Organization.sameAs profile URLs on the homepage");
+
+  const article = nodes.find((node) => node["@type"] === "TechArticle");
+  if (article && article.publisher?.["@id"] !== org["@id"])
+    failures.push("homepage TechArticle.publisher must reference the Organization");
+}
+
 const titles = new Map();
 const descriptions = new Map();
 let checked = 0;
@@ -67,6 +97,7 @@ for (const file of walk(clientDir)) {
   checked++;
 
   const html = readFileSync(file, "utf-8");
+  if (page === "/") checkHomepageOrganization(html);
   const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [, ""])[1]).trim();
   const desc = decode(metaDescription(html)).trim();
 
@@ -92,10 +123,9 @@ for (const [desc, pages] of descriptions)
 if (failures.length) {
   console.error(`✖ SEO check FAILED (${failures.length}):\n`);
   for (const f of failures) console.error("  - " + f);
-  console.error("\nRules: rendered titles and meta descriptions must be unique.");
   process.exit(1);
 }
 
 console.log(
-  `✓ SEO check passed: ${checked} pages — rendered titles and meta descriptions are unique.`,
+  `✓ SEO check passed for homepage Organization JSON-LD and unique titles and descriptions on ${checked} pages.`,
 );
