@@ -62,7 +62,9 @@ const failures = [];
 // describes the page and cannot substitute for the company description.
 function checkHomepageOrganization(html) {
   const nodes = [];
-  for (const [, tag, body] of html.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+  // Allow whitespace and ignored attributes on end tags while matching only the script tag name.
+  const scripts = /(<script(?=[\s/>])[^>]*>)([\s\S]*?)<\/script(?=[\s/>])[^>]*>/gi;
+  for (const [, tag, body] of html.matchAll(scripts)) {
     if (attribute(tag, "type") === "application/ld+json") nodes.push(JSON.parse(body));
   }
 
