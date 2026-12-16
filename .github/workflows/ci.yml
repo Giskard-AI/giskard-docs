@@ -148,6 +148,9 @@ jobs:
       - name: Check redirects
         run: pnpm run test:redirects
 
+      - name: Check Markdown and HTML 404 responses
+        run: pnpm run test:404
+
       - name: Check SEO invariants
         run: pnpm run test:seo
 
