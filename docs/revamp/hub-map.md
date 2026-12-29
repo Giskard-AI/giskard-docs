@@ -113,7 +113,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk` | Need help? | `/hub/support` | Merge | Written by ENG-2409 |
 | `/hub/sdk/quickstart` | Install with a coding agent, prerequisites, install, authentication | `/hub/reference/sdk` | Reference | |
 | `/hub/sdk/quickstart` | Create a project | `/hub/administration/projects` | Tab | |
-| `/hub/sdk/quickstart` | Register an agent | `/hub/quickstart/connect-agent` | Tab | |
+| `/hub/sdk/quickstart` | Register an agent | `/hub/quickstart/connect-agent` | Tab |Done in ENG-2400 |
 | `/hub/sdk/quickstart` | Run a vulnerability scan | `/hub/scans/launch` | Tab | |
 | `/hub/sdk/quickstart` | Create a dataset and add scenarios | `/hub/datasets/write-scenarios` | Tab | |
 | `/hub/sdk/quickstart` | Run an evaluation | `/hub/evaluations/run` | Tab | |

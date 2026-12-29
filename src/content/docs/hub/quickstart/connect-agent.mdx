@@ -1,9 +1,118 @@
 ---
 title: "Connect your first agent"
-description: "Register your first agent in Giskard Hub."
+description: "Connect your AI agent to Giskard Hub with your coding agent, the Hub UI or the Python SDK, then check its answers in the Playground."
 sidebar:
   label: "Connect your first agent"
   order: 2
 ---
 
-Placeholder. Content comes with ENG-2400.
+import { LinkCard, Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+
+You can connect anything that calls an LLM and accepts a request: chatbots, RAG assistants, classifiers, tool-using agents and more. Giskard tests your agent as a black box: it sends inputs and analyses the outputs.
+
+The Hub calls your agent over HTTP. Most agents need a **wrapper** first, a small adapter between your agent's format and the one the Hub expects. Your coding agent can build it for you.
+
+<Tabs syncKey="hub-method">
+<TabItem label="Ask your coding agent">
+
+This is the recommended way.
+
+<Steps>
+
+1. In your project, open **Agents** and click **New Agent**. Keep **With your coding assistant** selected.
+
+2. Click **Copy prompt** and paste it into your coding agent (Claude Code, Cursor, Copilot, etc.), in your agent's project folder.
+
+   ![The Connect an agent page with the prompt to paste into a coding assistant](@assets/images/hub/quickstart-connect-agent.png)
+
+3. Answer your coding agent's questions. It builds the wrapper if needed, registers your agent and tests the connection. Your agent then opens in the Hub.
+
+</Steps>
+
+The prompt contains a new API key, so don't share it or commit it.
+
+</TabItem>
+<TabItem label="Hub UI">
+
+Use this if your agent is already deployed with an endpoint in Giskard's [chat](/hub/agents/chat-agents) or [structured](/hub/agents/structured-agents) format.
+
+<Steps>
+
+1. Open **Agents**, click **New Agent** and select **With a manual setup**.
+
+2. Enter a name, a description and the supported languages. The description makes generated tests more accurate.
+
+3. Under **Connection Settings**, enter the endpoint URL and any [authentication headers](/hub/agents/authentication-and-network).
+
+4. Click **Create agent**, then test the connection.
+
+</Steps>
+
+For more options, see [Manual setup](/hub/agents/manual-setup).
+
+</TabItem>
+<TabItem label="Hub SDK">
+
+Use this to register an endpoint in the chat format from Python. You need Python 3.10 or later.
+
+<Steps>
+
+1. Install the SDK:
+
+   ```bash
+   pip install giskard-hub
+   ```
+
+2. In the Hub, open **Settings** from your user menu, then **API keys**, and click **New API key**.
+
+3. Set your Hub address and key:
+
+   ```bash
+   export GISKARD_HUB_BASE_URL="https://your-organisation.saas.giskard.cloud"
+   export GISKARD_HUB_API_KEY="<your-api-key>"
+   ```
+
+4. Register your agent. The project ID is shown on the project dashboard.
+
+   ```python
+   from giskard_hub import HubClient
+
+   hub = HubClient()
+
+   agent = hub.agents.create(
+       project_id="<your-project-id>",
+       name="Support bot",
+       description="Customer support chatbot",
+       url="https://your-app.example.com/api/chat",
+       supported_languages=["en"],
+       headers={"Authorization": "Bearer <your-app-token>"},
+   )
+
+   print(agent.id)
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Where the wrapper runs
+
+If your agent needs a wrapper, it can run in one of two places:
+
+- **Deployed with your application.** It has a stable address, so it's the reliable choice for audits.
+- **On your machine, through a tunnel.** It works for a local agent, but your machine and the tunnel must stay running while the Hub tests it.
+
+## Check your agent in the Playground
+
+Before auditing it, open **Playground**, select your agent and send it a few messages. Check that it behaves as intended and remembers earlier messages.
+
+![A conversation with an agent in the Playground](@assets/images/hub/quickstart-playground.png)
+
+## Next step
+
+<LinkCard
+  title="Launch your first audit"
+  href="/hub/quickstart/launch-audit"
+  description="Attack your agent and get a report."
+/>
