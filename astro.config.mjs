@@ -50,12 +50,38 @@ export default defineConfig({
                         { label: 'Blog ↗', link: 'https://www.giskard.ai/knowledge-categories/blog', attrs: { target: '_blank' } },
                     ],
                 },
+                { slug: 'hub', label: 'Overview' },
+                { label: 'Quickstart', items: [{ autogenerate: { directory: 'hub/quickstart' } }] },
                 {
-                    label: 'Hub UI',
+                    label: 'Concepts',
+                    items: [
+                        { label: 'Agents', collapsed: true, items: [{ autogenerate: { directory: 'hub/agents' } }] },
+                        { label: 'Audits', collapsed: true, items: [{ autogenerate: { directory: 'hub/audits' } }] },
+                        { label: 'Scans', collapsed: true, items: [{ autogenerate: { directory: 'hub/scans' } }] },
+                        { label: 'Datasets', collapsed: true, items: [{ autogenerate: { directory: 'hub/datasets' } }] },
+                        { label: 'Checks', collapsed: true, items: [{ autogenerate: { directory: 'hub/checks' } }] },
+                        { label: 'Evaluations', collapsed: true, items: [{ autogenerate: { directory: 'hub/evaluations' } }] },
+                        { label: 'Collaboration', collapsed: true, items: [{ autogenerate: { directory: 'hub/collaboration' } }] },
+                    ],
+                },
+                { label: 'Administration', items: [{ autogenerate: { directory: 'hub/administration' } }] },
+                { label: 'Reference', items: [{ autogenerate: { directory: 'hub/reference' } }] },
+                {
+                    label: 'More',
+                    items: [
+                        { slug: 'hub/release-notes' },
+                        { slug: 'hub/troubleshooting' },
+                        { slug: 'hub/support' },
+                    ],
+                },
+                {
+                    label: 'Legacy: Hub UI',
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'hub/ui', collapsed: false } }],
                 },
                 {
-                    label: 'Hub SDK',
+                    label: 'Legacy: SDK',
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'hub/sdk', collapsed: false } }],
                 },
                 {

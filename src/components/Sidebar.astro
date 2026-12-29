@@ -4,8 +4,7 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 
 const navLinks = [
   { label: 'Overview', href: '/', active: Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/start') },
-  { label: 'Hub UI', href: '/hub/ui', active: Astro.url.pathname.startsWith('/hub/ui') },
-  { label: 'Hub SDK', href: '/hub/sdk', active: Astro.url.pathname.startsWith('/hub/sdk') },
+  { label: 'Hub', href: '/hub', active: Astro.url.pathname.startsWith('/hub') },
   { label: 'Open Source', href: '/oss', active: Astro.url.pathname.startsWith('/oss') },
 ];
 ---

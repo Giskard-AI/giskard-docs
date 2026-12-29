@@ -6,8 +6,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
  */
 function getCurrentSection(pathname: string): string | null {
 	if (pathname === '/' || pathname.startsWith('/start')) return 'overview';
-	if (pathname.startsWith('/hub/ui')) return 'hub/ui';
-	if (pathname.startsWith('/hub/sdk')) return 'hub/sdk';
+	if (pathname.startsWith('/hub')) return 'hub';
 	if (pathname.startsWith('/oss')) return 'oss';
 	return null;
 }
