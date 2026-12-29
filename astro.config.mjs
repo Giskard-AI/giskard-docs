@@ -50,12 +50,15 @@ export default defineConfig({
                         { label: 'Blog ↗', link: 'https://www.giskard.ai/knowledge-categories/blog', attrs: { target: '_blank' } },
                     ],
                 },
+                { slug: 'hub', label: 'Overview' },
                 {
-                    label: 'Hub UI',
+                    label: 'Legacy: Hub UI',
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'hub/ui', collapsed: false } }],
                 },
                 {
-                    label: 'Hub SDK',
+                    label: 'Legacy: SDK',
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'hub/sdk', collapsed: false } }],
                 },
                 {

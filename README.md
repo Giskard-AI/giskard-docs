@@ -34,8 +34,9 @@ Documentation site built with [Astro](https://astro.build) + [Starlight](https:/
 │   ├── content/
 │   │   └── docs/
 │   │       ├── start/    # Overview pages (comparison, trial, glossary)
-│   │       ├── hub/ui/   # Hub UI documentation (for business users)
-│   │       ├── hub/sdk/  # Hub SDK documentation (for developers)
+│   │       ├── hub/      # Hub documentation (new tree)
+│   │       ├── hub/ui/   # Legacy Hub UI pages, to be moved into the new tree
+│   │       ├── hub/sdk/  # Legacy Hub SDK pages, to be moved into the new tree
 │   │       └── oss/      # Open Source (Checks) documentation
 │   └── styles/custom.css # Global CSS overrides
 ├── astro.config.mjs      # Astro + Starlight configuration

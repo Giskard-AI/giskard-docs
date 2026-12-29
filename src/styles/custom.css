@@ -225,13 +225,14 @@ h6 {
 
 /* Sidebar Improvements: Chevrons & Typography */
 
-/* 1. Remove chevrons from root level groups */
-.sidebar-content details:not(details details)>summary svg.caret {
+/* 1. Remove chevrons from root level groups.
+   The legacy Hub sections stay collapsible: drop their :has() exception with them. */
+.sidebar-content details:not(details details):not(:has(a[href^="/hub/ui"], a[href^="/hub/sdk"]))>summary svg.caret {
   display: none !important;
 }
 
 /* 2. Make root level groups non-clickable (they should be always open) */
-.sidebar-content details:not(details details)>summary {
+.sidebar-content details:not(details details):not(:has(a[href^="/hub/ui"], a[href^="/hub/sdk"]))>summary {
   pointer-events: none !important;
   cursor: default !important;
 }
