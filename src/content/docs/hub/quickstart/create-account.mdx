@@ -1,9 +1,47 @@
 ---
 title: "Create your account"
-description: "Sign up to Giskard Hub."
+description: "Sign up to Giskard Hub, set your password from the welcome email, sign in to your organisation's Hub and create your first project."
 sidebar:
   label: "Create your account"
   order: 1
 ---
 
-Placeholder. Content comes with ENG-2400.
+import { LinkCard, Steps } from "@astrojs/starlight/components";
+
+Signing up gives your organisation its own Hub, at its own address, with free credits that cover a Light audit.
+
+{/* TODO: add the link to the sign-up form once it is public */}
+
+<Steps>
+
+1. **Sign up**
+
+   Fill in the sign-up form with your organisation name, your first name, your last name and your email address. You become the administrator of your organisation's Hub.
+
+2. **Open the welcome email**
+
+   You receive an email when your Hub is ready. Follow its link to set up your account. The link is valid for 7 days.
+
+3. **Choose your password and sign in**
+
+   Choose a password, then sign in to your Hub. Its address looks like `your-organisation.saas.giskard.cloud`, so bookmark it.
+
+4. **Create your first project**
+
+   The first time you sign in, the Hub asks you to create a project. Enter a name of at least 3 characters, add a description if you want to, then click **Create Project**.
+
+</Steps>
+
+Your project opens on its dashboard, with a **Getting started** checklist that leads you to your first audit.
+
+:::note[Already have an account, or been invited?]
+You don't need to sign up. Go to [saas.giskard.cloud ↗](https://saas.giskard.cloud/), enter your email address under **Find your organization**, and you receive a link to sign in.
+:::
+
+## Next step
+
+<LinkCard
+  title="Connect your first agent"
+  href="/hub/quickstart/connect-agent"
+  description="Use your coding agent, the Hub UI or the SDK."
+/>
