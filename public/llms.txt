@@ -24,7 +24,7 @@ Enterprise platform for testing, evaluating, and red teaming agentic application
 
 Typical entry points:
 
-- Hub UI Introduction: https://docs.giskard.ai/hub/ui.md
+- Hub Introduction: https://docs.giskard.ai/hub.md
 - Hub SDK Quickstart: https://docs.giskard.ai/hub/sdk/quickstart.md
 - Open Source vs Hub: https://docs.giskard.ai/start/comparison.md
 
@@ -87,7 +87,7 @@ Open research on AI safety and security, including the Phare multilingual benchm
 - Domain-Specific: https://docs.giskard.ai/start/glossary/llm-benchmarks/domain-specific.md
 
 ### Hub UI
-- Introduction: https://docs.giskard.ai/hub/ui.md
+- Introduction: https://docs.giskard.ai/hub.md
 - Track Changes with Audit Logs: https://docs.giskard.ai/hub/ui/audit-logs.md
 - Continuous Red Teaming: https://docs.giskard.ai/hub/ui/continuous-red-teaming.md
 - User Management: https://docs.giskard.ai/hub/ui/user-management.md

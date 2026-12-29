@@ -16,11 +16,6 @@ For each legacy page, or each section of a mixed page, it says where the content
 
 | Legacy page | Section | New location | Card | Note |
 |---|---|---|---|---|
-| `/hub/ui` | Introduction, workflow, dashboard | `/hub` | ENG-2400 | |
-| `/hub/ui` | Create a project | `/hub/administration/projects` | ENG-2403 | Same text as `/hub/ui/setup/projects` |
-| `/hub/ui` | Setup an agent | `/hub/quickstart/connect-agent` | ENG-2400 | Short version of `/hub/ui/setup/agents` |
-| `/hub/ui` | Import a knowledge base | `/hub/agents/knowledge-bases` | ENG-2401 | Merge with `/hub/ui/setup/knowledge-bases` |
-| `/hub/ui` | Need help? | `/hub/support` | ENG-2409 | |
 | `/hub/ui/setup` | Whole page | `/hub/agents` | ENG-2401 | Links and a diagram only, probably nothing to keep except the redirect |
 | `/hub/ui/setup/projects` | Whole page | `/hub/administration/projects` | ENG-2403 | |
 | `/hub/ui/setup/agents` | Introduction: connect with a coding agent | `/hub/agents` | ENG-2401 | |
@@ -131,7 +126,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 
 | Legacy page | Section | New location | How | Note |
 |---|---|---|---|---|
-| `/hub/sdk/concepts` | The big picture | `/hub` | Merge | Written by ENG-2400 |
+| `/hub/sdk/concepts` | The big picture | `/hub` | Merge | Done in ENG-2400 |
 | `/hub/sdk/concepts` | Projects | `/hub/administration/projects` | Merge | |
 | `/hub/sdk/concepts` | Agents | `/hub/agents` | Merge | |
 | `/hub/sdk/concepts` | Knowledge Bases | `/hub/agents/knowledge-bases` | Merge | |

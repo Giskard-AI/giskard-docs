@@ -5,7 +5,7 @@ description: "Giskard agent skills connect your agent to the Hub, evaluate RAG s
 
 import { Badge } from "@astrojs/starlight/components";
 
-**Giskard Agent Skills** give your coding agent instructions and supporting tools for working with [Giskard Hub](/hub/ui), [open-source libraries](/oss), and integrations. Use them to connect an agent to the Hub, build RAG evaluations and red-team test suites, export scan results to [Collibra ↗](https://www.collibra.com/), or import results from third-party red-teaming tools. Each skill below includes an installation command for the [`skills` CLI ↗](https://www.npmjs.com/package/skills) and an example prompt to get started.
+**Giskard Agent Skills** give your coding agent instructions and supporting tools for working with [Giskard Hub](/hub), [open-source libraries](/oss), and integrations. Use them to connect an agent to the Hub, build RAG evaluations and red-team test suites, export scan results to [Collibra ↗](https://www.collibra.com/), or import results from third-party red-teaming tools. Each skill below includes an installation command for the [`skills` CLI ↗](https://www.npmjs.com/package/skills) and an example prompt to get started.
 
 To install a skill with your coding assistant, share this page and ask it to install the skill for your task.
 
@@ -87,7 +87,7 @@ To run garak or DeepTeam against a Giskard target, use [`third_party_scan`](/oss
 
 ### Giskard to Collibra <Badge text="v1.0.1" variant="tip" />
 
-Exports Giskard Hub scan results into [Collibra AI Governance ↗](https://www.collibra.com/products/ai-governance). The skill finds the scan in [Giskard Hub](/hub/ui), creates or updates the AI Agent asset hierarchy in Collibra (re-runs are idempotent), and pushes per-probe pass/fail metrics to the Quality tab. It requires a Collibra instance with AI Governance.
+Exports Giskard Hub scan results into [Collibra AI Governance ↗](https://www.collibra.com/products/ai-governance). The skill finds the scan in [Giskard Hub](/hub), creates or updates the AI Agent asset hierarchy in Collibra (re-runs are idempotent), and pushes per-probe pass/fail metrics to the Quality tab. It requires a Collibra instance with AI Governance.
 
 ```bash
 npx skills add Giskard-AI/giskard-skills --skill giskard-to-collibra
