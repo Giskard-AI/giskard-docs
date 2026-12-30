@@ -55,7 +55,7 @@ We're releasing a new version of the Hub that introduces Autonomous Agent Audits
 
 - **Autonomous Agent Audit** - An audit tests your agent for security vulnerabilities, safety risks, and quality issues with autonomous red teaming agents. It explores how your agent behaves, builds a risk model for its use case, and runs targeted attacks to find weaknesses. Choose a **Light** audit for a quick first look, or a **Full** audit to test every risk scenario across several attack waves. The page shows live progress while the audit runs, and the results include an AI Trust level, findings with recommendations, a PDF report, and a dataset of attack scenarios that you can reuse in evaluations. You can also pass results from other testing tools to the audit as leads, through a prompt that your coding assistant uses to upload them. See [Autonomous Agent Audit](/hub/ui/autonomous-agent-audit).
 
-- **Agent setup with a coding assistant** - Creating an agent now opens a full-page setup with two paths. The coding assistant path gives you a prompt to copy, waits while your assistant registers the agent, and then opens the new agent automatically. The manual path keeps the endpoint form you already know. See [Setup agents](/hub/ui/setup/agents).
+- **Agent setup with a coding assistant** - Creating an agent now opens a full-page setup with two paths. The coding assistant path gives you a prompt to copy, waits while your assistant registers the agent, and then opens the new agent automatically. The manual path keeps the endpoint form you already know. See [Agents](/hub/agents).
 
 - **Getting started checklist** - New projects show a checklist that guides you through connecting an agent, trying the Playground, and launching an Autonomous Agent Audit. You can track your progress, collapse or dismiss the panel, and restart it from the project settings.
 
@@ -128,9 +128,9 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
   allowfullscreen
 ></iframe>
 
-- **Test any agent, in any format** - Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/ui/setup/agents#structured-agents).
+- **Test any agent, in any format** - Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/agents/structured-agents).
 
-- **Interaction context** - When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/ui/setup/agents#interaction-context).
+- **Interaction context** - When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/agents/manual-setup#interaction-context).
 
 <iframe
   width="100%"
@@ -183,7 +183,7 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
 
 - **Crashed checks show as Error** - When a check crashes during an evaluation it now shows up as Error rather than Fail in results, summaries, comparisons, and filters, so an execution problem no longer looks like your agent failed the test.
 
-- **Stateful agents configured through interaction context** - Stateful agents are still supported, but the `stateful` flag and automatic detection are replaced by interaction context mappings. Use **Copy previous response** to forward a session identifier, or **Build history list** to resend the full conversation. See [Interaction context](/hub/ui/setup/agents#interaction-context).
+- **Stateful agents configured through interaction context** - Stateful agents are still supported, but the `stateful` flag and automatic detection are replaced by interaction context mappings. Use **Copy previous response** to forward a session identifier, or **Build history list** to resend the full conversation. See [Interaction context](/hub/agents/manual-setup#interaction-context).
 
 ### What's fixed?
 

@@ -15,6 +15,6 @@ Once the project is created, clicking it in the list opens project settings. Alt
 
 ## Next steps
 
-- **Setup agents** - [Setup agents](/hub/ui/setup/agents)
-- **Setup knowledge bases** - [Setup knowledge bases](/hub/ui/setup/knowledge-bases)
+- **Setup agents** - [Setup agents](/hub/agents)
+- **Setup knowledge bases** - [Setup knowledge bases](/hub/agents/knowledge-bases)
 - **Manage users and groups** - [Manage users and groups](/hub/ui/user-management)

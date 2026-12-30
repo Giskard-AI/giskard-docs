@@ -15,7 +15,7 @@ const CANARY = {
 };
 
 // Built pages whose ".html" and "/index.html" variants must both strip to "<page>".
-const HTML_STRIP = ["/hub/ui/setup", "/hub/ui/setup/projects", "/start/comparison"];
+const HTML_STRIP = ["/hub/agents", "/hub/ui/setup/projects", "/start/comparison"];
 
 function builtPageExists(target) {
   const clean = target.replace(/[?#].*$/, "").replace(/\/$/, "");
