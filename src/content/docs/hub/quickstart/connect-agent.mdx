@@ -13,9 +13,9 @@ You can connect anything that calls an LLM and accepts a request: chatbots, RAG 
 The Hub calls your agent over HTTP. Most agents need a **wrapper** first, a small adapter between your agent's format and the one the Hub expects. Your coding agent can build it for you.
 
 <Tabs syncKey="hub-method">
-<TabItem label="Ask your coding agent">
+<TabItem label="Hub UI">
 
-This is the recommended way.
+The recommended way is to let your coding agent do the work.
 
 <Steps>
 
@@ -31,24 +31,7 @@ This is the recommended way.
 
 The prompt contains a new API key, so don't share it or commit it.
 
-</TabItem>
-<TabItem label="Hub UI">
-
-Use this if your agent is already deployed with an endpoint in Giskard's [chat](/hub/agents/chat-agents) or [structured](/hub/agents/structured-agents) format.
-
-<Steps>
-
-1. Open **Agents**, click **New Agent** and select **With a manual setup**.
-
-2. Enter a name, a description and the supported languages. The description makes generated tests more accurate.
-
-3. Under **Connection Settings**, enter the endpoint URL and any [authentication headers](/hub/agents/authentication-and-network).
-
-4. Click **Create agent**, then test the connection.
-
-</Steps>
-
-For more options, see [Manual setup](/hub/agents/manual-setup).
+If your agent is already deployed with an endpoint in the format Giskard expects, you can select **With a manual setup** instead. See [Agents](/hub/agents).
 
 </TabItem>
 <TabItem label="Hub SDK">
