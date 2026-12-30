@@ -1,9 +1,50 @@
 ---
-title: "Agent knowledge bases"
-description: "Attach knowledge bases to your agents."
+title: "Knowledge bases"
+description: "Import your documents into a Giskard Hub knowledge base to generate grounded scenarios and run scans that target your own business content."
 sidebar:
   label: "Knowledge bases"
-  order: 7
+  order: 8
 ---
 
-Placeholder. Content comes with ENG-2401.
+A knowledge base is a collection of documents from your domain. It belongs to a project, and you can have several for different areas of your business. Use it to:
+
+- [generate scenarios](/hub/datasets/generate-from-knowledge-base) grounded in your documents;
+- [run scans](/hub/scans/launch) whose attacks are anchored to your content.
+
+## Import a knowledge base
+
+Open Knowledge Bases and click **Add Knowledge Base**.
+
+![Knowledge base list with add knowledge base button](@assets/images/hub/import-kb-list.png)
+
+Fill in the knowledge base details:
+
+![Knowledge base import form for JSON and JSONL files](@assets/images/hub/import-kb-detail.png)
+
+- `Name`: The name of the knowledge base.
+- `File`: The document to upload, containing the knowledge base content. Supported formats are:
+  - **JSON**: A JSON file containing an array of objects
+  - **JSONL**: A JSON Lines file with one object per line
+
+## File formats
+
+Each object in your JSON or JSONL file should have the following structure:
+
+```json
+{
+  "text": "Your document content here",
+  "topic": "Optional topic classification"
+}
+```
+
+- `text` (required): The document content
+- `topic` (optional): The topic classification for the document
+
+## Validation rules
+
+- If the `text` has a value but the `topic` is blank, the `topic` will be set to 'Others'. However, if all topics are blank, the `topic` will be automatically generated.
+- If both the `text` and `topic` are blank, or if the `text` is blank but the `topic` has a value, the entry will not be imported.
+
+Once imported, the knowledge base shows its documents and topics. If no topics were uploaded, Giskard Hub identifies and generates them. In the example below, the knowledge base is ready with 206 documents and 5 topics.
+
+![Imported knowledge base showing document count and topics](@assets/images/hub/import-kb-success.png)
