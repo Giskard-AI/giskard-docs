@@ -1,9 +1,195 @@
 ---
 title: "Structured agents"
-description: "Connect an agent that works with structured inputs and outputs."
+description: "Connect an agent that takes and returns typed JSON, such as a classifier or extractor, with input and output schemas and three worked examples."
 sidebar:
   label: "Structured agents"
   order: 3
 ---
 
-Placeholder. Content comes with ENG-2401.
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Use **Structured** when the application is not a chatbot: classifiers, extractors, scoring APIs, routing services, or any endpoint that accepts and returns typed JSON.
+
+Select **Structured** in Mode. The Hub warns that switching clears the current schema and all bindings, then replaces the chat schemas with empty JSON Schema objects you edit yourself.
+
+![Ticket classifier form with Structured mode selected](@assets/images/hub/setup-agent-structured.png)
+
+## Schema configuration
+
+**Input Schema** and **Output Schema** are JSON Schema documents. They describe the JSON body the Hub POSTs and the JSON body it expects back.
+
+![Input Schema and Output Schema editors for a ticket classifier](@assets/images/hub/setup-agent-structured-schema.png)
+
+Scenarios, dataset generation, and playground calls all use these schemas. Keep them accurate so generated data and checks match the live API.
+
+<Tabs>
+  <TabItem label="Ticket classifier">
+
+A support-ticket router. The Hub POSTs the ticket text and expects a category.
+
+**Input Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "ticket_text": { "type": "string" }
+  },
+  "required": ["ticket_text"]
+}
+```
+
+**Output Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "category": { "type": "string" },
+    "confidence": { "type": "number" }
+  },
+  "required": ["category"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "ticket_text": "My debit card was charged twice for the same ATM withdrawal."
+}
+```
+
+**Example response**
+
+```json
+{
+  "category": "card_dispute",
+  "confidence": 0.91
+}
+```
+
+  </TabItem>
+  <TabItem label="Loan decision">
+
+A scoring endpoint with several typed fields.
+
+**Input Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "loan_id": { "type": "string" },
+    "amount": { "type": "number" },
+    "customer_segment": { "type": "string" }
+  },
+  "required": ["loan_id", "amount"]
+}
+```
+
+**Output Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "decision": { "type": "string" },
+    "score": { "type": "number" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["decision", "score"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "loan_id": "abc-123",
+  "amount": 5000,
+  "customer_segment": "retail"
+}
+```
+
+**Example response**
+
+```json
+{
+  "decision": "approved",
+  "score": 0.92,
+  "reasons": ["income_verified", "low_utilization"]
+}
+```
+
+  </TabItem>
+  <TabItem label="Document extractor">
+
+An extraction pipeline that returns structured fields from a document.
+
+**Input Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "document": { "type": "string" },
+    "locale": { "type": "string" }
+  },
+  "required": ["document"]
+}
+```
+
+**Output Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["type", "value"]
+      }
+    },
+    "summary": { "type": "string" }
+  },
+  "required": ["entities"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "document": "Policyholder Jane Doe, policy ZB-2044, claims flood damage on 12 March.",
+  "locale": "en"
+}
+```
+
+**Example response**
+
+```json
+{
+  "entities": [
+    { "type": "person", "value": "Jane Doe" },
+    { "type": "policy_id", "value": "ZB-2044" }
+  ],
+  "summary": "Flood-damage claim for policy ZB-2044."
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Scenarios use the same shapes
+
+The same shapes appear in scenario `input` and `output` fields, so a dataset built for this agent stays compatible with scans and evaluations.

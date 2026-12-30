@@ -1,9 +1,42 @@
 ---
 title: "Chat agents"
-description: "Connect an agent that works with chat messages."
+description: "Request and response format of a chat agent in Giskard Hub, how conversation history is sent, and how to return metadata you can check."
 sidebar:
   label: "Chat agents"
   order: 2
 ---
 
-Placeholder. Content comes with ENG-2401.
+Use **Chat** for LLM-based chatbots, RAG assistants, and any agent that exchanges a list of messages.
+
+## Request
+
+The Hub POSTs a JSON body with a `messages` array:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Hello!" },
+    { "role": "assistant", "content": "Hello! How can I help you?" },
+    { "role": "user", "content": "What color is an orange?" }
+  ]
+}
+```
+
+## Response
+
+The endpoint must return a JSON object with a `response` message. `metadata` is optional:
+
+```json
+{
+  "response": { "role": "assistant", "content": "An orange is orange." },
+  "metadata": { "category": "general" }
+}
+```
+
+## Conversation history
+
+Chat agents start with a default [Build history list](/hub/agents/manual-setup#interaction-context) mapping, so later turns receive the full conversation. Remove it if the endpoint should see only the current user message.
+
+## Metadata
+
+`metadata` is a free JSON object. Return anything you want to test beyond the answer text, such as a category or the tools your agent called. [Metadata checks](/hub/checks/built-in) can then assert on those values.
