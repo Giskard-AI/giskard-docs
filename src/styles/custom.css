@@ -133,6 +133,7 @@
 /* No divider between the page title and the content */
 .content-panel + .content-panel {
   border-top: 0;
+  padding-top: 0;
 }
 
 @media (min-width: 50rem) {
@@ -191,19 +192,14 @@ header {
   border-inline-end: 0;
 }
 
-/* Sidebar Active State Overrides */
-[aria-current="page"] {
-  border-radius: 6px !important;
+/* Selected and unselected navigation items, neutral in both themes */
+:root {
+  --giskard-text-dim: color-mix(in srgb, var(--sl-color-text) 72%, transparent);
+  --giskard-selected-bg: color-mix(in srgb, var(--sl-color-text) 6%, transparent);
 }
 
-:root:not([data-theme='dark']) a[aria-current="page"]:not(.nav-link) {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-:root[data-theme='dark'] a[aria-current="page"]:not(.nav-link) {
-  background-color: transparent !important;
-  color: #05d939 !important;
+:root[data-theme='dark'] {
+  --giskard-selected-bg: color-mix(in srgb, var(--sl-color-text) 10%, transparent);
 }
 
 /* Social icons are neutral in both themes */
@@ -212,24 +208,22 @@ header {
   color: var(--sl-color-text) !important;
 }
 
-:root:not([data-theme='dark']) .right-sidebar a[aria-current="true"],
-:root:not([data-theme='dark']) .right-sidebar a:hover {
-  color: #0f1729 !important;
-  fill: #0f1729 !important;
+/* Table of contents: 28px rows, selected item at full strength */
+.right-sidebar-panel h2 {
+  font-size: var(--sl-text-sm);
+  margin-bottom: 0.5rem;
 }
 
-:root:not([data-theme='dark']) .right-sidebar a {
-  color: rgba(15, 23, 41, 0.6) !important;
+.right-sidebar a {
+  padding-block: 0.25rem;
+  line-height: 1.25rem;
+  font-size: var(--sl-text-xs);
+  color: var(--giskard-text-dim);
 }
 
-/* Table of Contents (Right Sidebar) Refinements for Dark Mode */
-:root[data-theme='dark'] .right-sidebar a {
-  color: rgba(255, 255, 255, 0.6) !important;
-}
-
-:root[data-theme='dark'] .right-sidebar a:hover,
-:root[data-theme='dark'] .right-sidebar a[aria-current="true"] {
-  color: #05d939 !important;
+:root .right-sidebar a:hover,
+:root .right-sidebar a[aria-current="true"] {
+  color: var(--sl-color-text) !important;
 }
 
 /* Global Hover Overrides for Light Mode */
@@ -346,16 +340,35 @@ h6 {
 .sidebar-content details details>summary .large {
   font-weight: normal !important;
   font-size: var(--sl-text-sm) !important;
-
-  & :hover {
-    text-decoration: underline !important;
-  }
+  color: var(--giskard-text-dim);
 }
 
-/* Border for current page link */
-:root:not([data-theme='dark']) .sidebar-content a[aria-current="page"] {
-  border: 1px solid #e2e8f0 !important;
-  background-color: #f8fafc !important;
+/* Every row is 32px high, with 24px between sections */
+.sidebar-content a,
+.sidebar-content summary {
+  padding-block: 0.375rem;
+  line-height: 1.25rem;
+  border-radius: 6px;
+}
+
+.sidebar-content summary .large {
+  line-height: 1.25rem;
+}
+
+.sidebar-content ul.top-level > li + li {
+  margin-top: 1.5rem;
+}
+
+.sidebar-content a:hover,
+.sidebar-content details details>summary:hover {
+  color: var(--sl-color-text);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background-color: var(--giskard-selected-bg);
+  color: var(--sl-color-text) !important;
 }
 
 /* Responsive Sidebar Refinements */
