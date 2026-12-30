@@ -1,0 +1,98 @@
+---
+title: "Build a wrapper"
+description: "Write a small adapter between your agent and Giskard Hub, with a runnable FastAPI example, API key authentication and multi-turn support."
+sidebar:
+  label: "Build a wrapper"
+  order: 6
+---
+
+A wrapper is a small HTTP endpoint that sits between the Hub and your agent. It translates the Hub request into your agent's format, and your agent's answer back into the Hub format.
+
+## When you need one
+
+- Your API uses a different request or response format.
+- Your API needs authentication that a static header can't provide, such as a token you have to refresh.
+- Your agent streams its answer. The Hub expects one complete JSON response.
+- Your agent keeps conversations on its side and expects a session or thread ID.
+
+If your endpoint already accepts the Hub [chat](/hub/agents/chat-agents) or [structured](/hub/agents/structured-agents) format, you don't need a wrapper.
+
+:::tip
+The fastest way is to let your coding assistant build it. See [Connect your first agent](/hub/quickstart/connect-agent).
+:::
+
+## Example
+
+This FastAPI wrapper exposes a chat agent and rejects requests without the right API key. Replace `run_agent` with a call to your agent.
+
+```python title="wrapper.py"
+import os
+import secrets
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel
+
+API_KEY = os.environ["AGENT_WRAPPER_API_KEY"]
+if not API_KEY:
+    raise RuntimeError("AGENT_WRAPPER_API_KEY must not be empty")
+
+app = FastAPI()
+
+
+class Message(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: list[Message]
+
+
+def check_api_key(x_api_key: str = Header(default="")) -> None:
+    if not secrets.compare_digest(x_api_key.encode(), API_KEY.encode()):
+        raise HTTPException(status_code=401, detail="Invalid API key")
+
+
+def run_agent(messages: list[Message]) -> str:
+    # Call your agent here and return its final answer.
+    return f"You said: {messages[-1].content}"
+
+
+@app.post("/giskard/invoke", dependencies=[Depends(check_api_key)])
+def invoke(request: ChatRequest) -> dict:
+    answer = run_agent(request.messages)
+    return {"response": {"role": "assistant", "content": answer}}
+```
+
+Install the dependencies, choose a long random key and start the server:
+
+```bash
+pip install fastapi uvicorn
+export AGENT_WRAPPER_API_KEY="$(openssl rand -hex 32)"
+uvicorn wrapper:app --port 8000
+```
+
+## Where it runs
+
+- **Deployed with your application.** It has a stable address, so it's the reliable choice for audits and long scans.
+- **On your machine, through a tunnel.** Use it for a local agent. For example, with a [Cloudflare quick tunnel ↗](https://developers.cloudflare.com/tunnel/get-started/#quick-tunnels-development):
+
+  ```bash
+  cloudflared tunnel --url http://127.0.0.1:8000
+  ```
+
+  The URL is temporary. Keep your machine awake and both processes running while the Hub tests your agent.
+
+## Register it in the Hub
+
+In [Manual setup](/hub/agents/manual-setup), set:
+
+- `Agent API Endpoint`: the public HTTPS URL followed by `/giskard/invoke`.
+- `Headers`: name `X-API-Key`, value your wrapper key.
+
+Then click **Test connection**.
+
+## Multi-turn conversations
+
+- **Your agent is stateless.** The Hub resends the history in `messages` on every turn. Pass all of them to your agent, not just the last one.
+- **Your agent keeps the conversation.** Return its session or thread ID in `metadata`, and replace the default **Build history list** mapping with **Copy previous response**, so the Hub sends the ID back instead of the whole history. To accept it, add an optional `metadata` field to the request model. See [Interaction context](/hub/agents/manual-setup#interaction-context).

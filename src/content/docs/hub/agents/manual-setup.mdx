@@ -1,9 +1,88 @@
 ---
 title: "Manual agent setup"
-description: "Configure an agent connection by hand."
+description: "Register an agent in Giskard Hub by hand: fill in the form, test the connection and set how conversation context is sent with each request."
 sidebar:
   label: "Manual setup"
   order: 5
 ---
 
-Placeholder. Content comes with ENG-2401.
+Use a manual setup when your agent is already deployed with an endpoint in the Hub's [chat](/hub/agents/chat-agents) or [structured](/hub/agents/structured-agents) format. If it isn't, [build a wrapper](/hub/agents/wrapper) first.
+
+## Create the agent
+
+Open the Agents page and click **New Agent**, then select **With a manual setup**.
+
+![Agent list page with new agent button](@assets/images/hub/setup-agent-list.png)
+
+{/* TODO screenshot: the create page with the "With a manual setup" path selected */}
+
+Fill in the agent details.
+
+![Agent configuration form with API endpoint, headers, and Chat mode](@assets/images/hub/setup-agent-detail.png)
+
+- `Name`: The name of the agent.
+- `Description`: Used to make automatic evaluation and generation more accurate for your use case. **Generate description** drafts it from the agent's behavior.
+- `Supported Languages`: The languages your agent can handle. This affects data generation.
+- `Connection Settings`:
+  - `Agent API Endpoint`: The URL the Hub POSTs to during scans, evaluations, and playground calls.
+  - `Headers`: [Authentication](/hub/agents/authentication-and-network) and other custom headers sent with every request.
+  - `Test connection`: Sends a sample payload that matches the current schemas.
+- `Mode`: `Chat` or `Structured`. Switching mode clears the current schema and all [request field mappings](#interaction-context).
+
+## Interaction context
+
+**Interaction context** controls what the Hub adds to each request from previous turns. Configure it with **Request field mappings** under the schema editors.
+
+Chat agents default to one mapping that rebuilds the conversation. Structured agents start with none: each call receives only the current input.
+
+![Chat schemas and a Build history list mapping from $.response to messages](@assets/images/hub/setup-agent-interaction-context.png)
+
+| Mapping type               | What it does                                                      | Typical use                                                             |
+| -------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Build history list**     | Appends each turn to a running list in the next request           | Stateless chat endpoints that need the full `messages` array            |
+| **Copy previous response** | Copies one value from the previous response into the next request | Thread IDs, session IDs, or conversation tokens the agent stores itself |
+
+![Mapping type help with Copy previous response and Build history list examples](@assets/images/hub/setup-agent-mapping-type.png)
+
+### Build history list
+
+Default Chat mapping: **From response** `$.response` → **To next request** `messages`.
+
+The second request becomes:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "First question" },
+    { "role": "assistant", "content": "First answer" },
+    { "role": "user", "content": "Second question" }
+  ]
+}
+```
+
+Use this when the endpoint is stateless and expects the caller to resend the interaction history.
+
+### Copy previous response
+
+Example: **From response** `$.metadata.thread_id` → **To next request** `metadata.thread_id`.
+
+Previous response:
+
+```json
+{ "metadata": { "thread_id": "abc-123" } }
+```
+
+Next request:
+
+```json
+{
+  "messages": [{ "role": "user", "content": "Next question" }],
+  "metadata": { "thread_id": "abc-123" }
+}
+```
+
+Use this when the agent maintains state itself with a thread ID, session ID, or conversation token. On the first turn the Hub does not send that field; the agent should create it and return it so later turns can copy it forward.
+
+:::note
+You can add several mappings, mix both types, and use JSON paths from your Structured schemas (for example copy `$.session_id` into the next request). Leave the list empty if every call is independent.
+:::
