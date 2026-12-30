@@ -601,3 +601,16 @@ iframe[src*="vimeo.com"] {
 :root[data-theme='dark'] .sl-markdown-content .sl-steps > li::after {
   background-color: #2A5C5C;
 }
+
+/* Screenshots: a light frame, so white app screens don't blend into the page */
+.sl-markdown-content starlight-image-zoom-zoomable img {
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+  background-color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .sl-markdown-content starlight-image-zoom-zoomable img {
+  background-color: var(--giskard-panel);
+}
