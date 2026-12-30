@@ -120,7 +120,8 @@
 
 /* Starlight Layout Overrides */
 :root {
-  --sl-nav-height: 4rem;
+  --header-height: 4rem;
+  --sl-nav-height: calc(var(--header-height) + var(--banner-height, 0px));
   --sl-nav-pad-x: 1rem;
   --sl-sidebar-width: 18rem;
   /* Menu, content and table of contents form one centred block */
@@ -396,138 +397,61 @@ h6 {
   text-decoration-color: var(--sl-color-text) !important;
 }
 
-/* Whitepaper Banner */
+/* Whitepaper Banner: same look as giskard.ai, in both themes */
 .whitepaper-banner {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  padding: 12px 20px;
-  text-align: center;
   z-index: 9999;
-  font-size: 14px;
-  line-height: 1.4;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  /* Light mode default: black bg */
-  background: #000000;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Dark mode: white bg */
-:root[data-theme='dark'] .whitepaper-banner {
-  background: #ffffff;
-  color: #0f1729;
-}
-
-.whitepaper-banner span {
-  flex: 1;
+  background: var(--giskard-accent);
+  color: #023030;
+  font-size: 0.75rem;
+  line-height: 1.5;
   text-align: center;
-  padding-right: 40px;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, box-shadow 0.25s ease-out;
 }
 
+.whitepaper-banner:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* The whole bar is the link; the side padding keeps the text clear of the close button */
 a.whitepaper-banner-link,
 a.whitepaper-banner-link:hover {
-  text-decoration: none !important;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-left: 8px;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  color: white !important;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-a.whitepaper-banner-link:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-:root[data-theme='dark'] a.whitepaper-banner-link,
-:root[data-theme='dark'] a.whitepaper-banner-link:hover {
-  color: #0f1729 !important;
-  background: rgba(15, 23, 41, 0.1);
-}
-
-:root[data-theme='dark'] a.whitepaper-banner-link:hover {
-  background: rgba(15, 23, 41, 0.2);
+  display: block;
+  padding: 0.5rem 3rem;
+  color: #023030;
+  text-decoration: none;
 }
 
 .whitepaper-banner .close-btn {
   position: absolute;
-  right: 20px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: inherit;
   font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
+  line-height: 1;
   padding: 4px 8px;
   border-radius: 4px;
-  transition: background-color 0.2s ease;
-  line-height: 1;
+  cursor: pointer;
 }
 
 .whitepaper-banner .close-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(2, 48, 48, 0.12);
 }
 
-:root[data-theme='dark'] .whitepaper-banner .close-btn:hover {
-  background: rgba(15, 23, 41, 0.1);
+/* The banner height is part of --sl-nav-height, so the whole page moves down */
+header.header {
+  top: var(--banner-height, 0px);
+  height: var(--header-height);
 }
 
-body.banner-visible header {
-  top: var(--banner-height, 48px) !important;
-}
-
-body.banner-visible starlight-menu-button button {
-  top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2 + var(--banner-height, 48px)) !important;
-}
-
-body.banner-visible mobile-starlight-toc > nav {
-  top: calc(var(--sl-nav-height) + var(--banner-height, 48px) - 1px) !important;
-}
-
-body.banner-visible .sidebar-pane {
-  top: calc(var(--sl-nav-height) + var(--banner-height, 48px)) !important;
-  height: calc(100% - var(--sl-nav-height) - var(--banner-height, 48px)) !important;
-}
-
-body.banner-visible .main-frame {
-  padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + var(--banner-height, 48px)) !important;
-}
-
-@media (max-width: 768px) {
-  .whitepaper-banner {
-    padding: 10px 15px;
-    font-size: 13px;
-    flex-direction: column;
-    min-height: auto;
-    gap: 8px;
-  }
-
-  .whitepaper-banner span {
-    padding-right: 0;
-  }
-
-  .whitepaper-banner a {
-    display: inline-block;
-    margin-top: 4px;
-    margin-left: 0;
-  }
-
-  .whitepaper-banner .close-btn {
-    right: 10px;
-    top: 8px;
-    transform: none;
-  }
-
+button.sl-menu-button {
+  top: calc(var(--banner-height, 0px) + (var(--header-height) - var(--sl-menu-button-size)) / 2);
 }
 
 /* Probe "NEW" badge */
