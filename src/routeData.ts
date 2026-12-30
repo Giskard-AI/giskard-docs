@@ -6,8 +6,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
  */
 function getCurrentSection(pathname: string): string | null {
 	if (pathname === '/' || pathname.startsWith('/start')) return 'overview';
-	if (pathname.startsWith('/hub/ui')) return 'hub/ui';
-	if (pathname.startsWith('/hub/sdk')) return 'hub/sdk';
+	if (pathname.startsWith('/hub')) return 'hub';
 	if (pathname.startsWith('/oss')) return 'oss';
 	return null;
 }
@@ -48,6 +47,10 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 
 	const route = context.locals.starlightRoute;
 	if (!route) return;
+
+	// Shorter name in the header only. Page titles keep the full site title,
+	// which Starlight has already put in the head at this point.
+	route.siteTitle = 'Giskard Docs';
 
 	const pathname = context.url.pathname ?? '/';
 	const currentSection = getCurrentSection(pathname);

@@ -22,7 +22,7 @@ When reviewing a failure directly from a test execution (not from a task), follo
 2. **Determine the appropriate action** - Based on your review, decide which of the following scenarios applies:
 
 ```mermaid
-graph LR
+graph TD
     A[Review Failure] --> B{Agent Answer<br/>Correct?}
     B -->|No| C[<a href="/hub/ui/annotate/task-management" target="_self">Open Task<br/>Assign to Developer<br/>or KB Manager</a>]
     B -->|Yes| F{Rewrite Now?}
@@ -103,7 +103,7 @@ When reviewing a task that has been assigned to you, follow these steps:
 3. **Determine the appropriate action** - Based on your review, decide which of the following scenarios applies:
 
 ```mermaid
-graph LR
+graph TD
     B[Review Failure] --> C{Agent Answer<br/>Correct?}
     C -->|No| D[<a href="/hub/ui/annotate/task-management" target="_self">Assign to Developer</a>]
     C -->|Yes| E[<a href="/hub/ui/annotate/task-management" target="_self">Update Task Description<br/>Assign to Product Owner</a>]

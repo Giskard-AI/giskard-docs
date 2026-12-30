@@ -1,19 +1,31 @@
 <!-- White Papers Banner -->
 <script>
+	// Change the key when the message changes, so the banner shows again
+	const STORAGE_KEY = 'giskard-banner-white-papers-v2';
+	const LANDING_PAGES = ['/', '/hub', '/oss'];
+
+	function isClosed() {
+		try {
+			return localStorage.getItem(STORAGE_KEY) === 'closed';
+		} catch {
+			return false;
+		}
+	}
+
 	function createBanner() {
-		if (document.querySelector('.whitepaper-banner')) return;
-		if (sessionStorage.getItem('whitepaper-banner-closed') === 'true') return;
+		const path = window.location.pathname.replace(/(.)\/$/, '$1');
+		if (!LANDING_PAGES.includes(path)) return;
+		if (document.querySelector('.whitepaper-banner') || isClosed()) return;
 
 		const banner = document.createElement('div');
 		banner.className = 'whitepaper-banner';
 
 		banner.innerHTML = `
-			<span>📄 Learn about the research behind our Red Teaming: <a class="whitepaper-banner-link" href="https://www.giskard.ai/knowledge-categories/white-papers" target="_blank" rel="noopener">Explore our white papers</a></span>
+			<a class="whitepaper-banner-link" href="https://www.giskard.ai/knowledge-categories/white-papers" target="_blank" rel="noopener">Understand <strong>agentic AI risks</strong> and the <strong>research</strong> behind Giskard's AI security &amp; quality tests. Read our <strong>free whitepapers</strong>.</a>
 			<button class="close-btn" aria-label="Close banner">×</button>
 		`;
 
 		document.body.prepend(banner);
-		document.body.classList.add('banner-visible');
 
 		function updateBannerHeight() {
 			const height = banner.offsetHeight;
@@ -23,14 +35,17 @@
 		window.addEventListener('resize', updateBannerHeight);
 
 		banner.querySelector('.close-btn')!.addEventListener('click', () => {
+			try {
+				localStorage.setItem(STORAGE_KEY, 'closed');
+			} catch {
+				// Storage is unavailable: the banner comes back on the next visit
+			}
 			banner.style.transform = 'translateY(-100%)';
 			banner.style.opacity = '0';
 			setTimeout(() => {
-				banner.remove();
-				document.body.classList.remove('banner-visible');
-				document.documentElement.style.setProperty('--banner-height', '0px');
 				window.removeEventListener('resize', updateBannerHeight);
-				sessionStorage.setItem('whitepaper-banner-closed', 'true');
+				banner.remove();
+				document.documentElement.style.setProperty('--banner-height', '0px');
 			}, 300);
 		});
 	}

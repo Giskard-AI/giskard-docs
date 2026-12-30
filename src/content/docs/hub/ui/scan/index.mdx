@@ -62,8 +62,8 @@ A scan runs a set of probes from the categories you select, and while its attack
 ## Red teaming scan workflow
 
 ```mermaid
-graph LR
-    A([<a href="/hub/ui/scan/launch-scan">Launch Scan</a>]) --> C([<a href="/hub/ui/scan/review-scan-results">Review Vulnerabilities</a>])
+graph TD
+    A[<a href="/hub/ui/scan/launch-scan">Launch Scan</a>] --> C[<a href="/hub/ui/scan/review-scan-results">Review Vulnerabilities</a>]
     C --> D{Take Action}
     D -->|Convert to Test| E[Send to Dataset]
     D -->|Create Task| F[<a href="/hub/ui/annotate/task-management">Distribute Task</a>]
