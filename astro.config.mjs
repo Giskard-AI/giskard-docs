@@ -108,8 +108,23 @@ export default defineConfig({
             routeMiddleware: './src/routeData.ts',
             expressiveCode: {
                 themes: ['catppuccin-mocha', 'catppuccin-latte'],
+                // Shell blocks get a header only when they have a title, like any other block
+                defaultProps: {
+                    overridesByLang: {
+                        'bash,sh,shell,shellscript,shellsession,console,zsh,powershell,ps,ps1': {
+                            frame: 'code',
+                        },
+                    },
+                },
                 styleOverrides: {
                     borderRadius: '0.5rem',
+                    borderWidth: '1px',
+                    borderColor: 'var(--giskard-border)',
+                    codeBackground: 'var(--giskard-code-bg)',
+                    frames: {
+                        shadowColor: 'transparent',
+                        editorActiveTabIndicatorTopColor: 'var(--giskard-accent)',
+                    },
                 },
             },
             lastUpdated: true,

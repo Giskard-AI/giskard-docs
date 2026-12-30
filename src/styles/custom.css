@@ -46,6 +46,8 @@
   /* Shared Giskard colours */
   --giskard-accent: #05D939;
   --giskard-panel: #F0FAFA;
+  --giskard-code-bg: var(--giskard-panel);
+  --sl-color-bg-inline-code: #E4F2F2;
   --giskard-border: #D9E8E8;
 
   /* Light Mode Colors */
@@ -79,6 +81,8 @@
   --sl-color-accent-low: #0D3636;
 
   --giskard-panel: #063535;
+  --giskard-code-bg: #1E1E2E;
+  --sl-color-bg-inline-code: #1E1E2E;
   --giskard-border: #174646;
 
   /* Fix for mobile TOC background */
