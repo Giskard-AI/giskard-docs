@@ -43,8 +43,13 @@
 
 /* Starlight Variable Overrides */
 :root {
+  /* Shared Giskard colours */
+  --giskard-accent: #05D939;
+  --giskard-panel: #F0FAFA;
+  --giskard-border: #D9E8E8;
+
   /* Light Mode Colors */
-  --sl-color-bg: #FFFFFF;
+  --sl-color-bg: #F7FCFC;
   --sl-color-text: #0F1729;
   --sl-color-text-accent: #0F1729;
   /* Chrome stays navy; inline links use foreground + underline (Hub A11Y) */
@@ -54,8 +59,8 @@
   /* Subtle gray for active sidebar items */
 
   /* Sidebar/Navbar Light Mode Defaults */
-  --sl-color-bg-nav: #FFFFFF;
-  --sl-color-bg-sidebar: #FFFFFF;
+  --sl-color-bg-nav: var(--sl-color-bg);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
 
   /* Fonts */
   --sl-font-headers: 'Osmose', system-ui, -apple-system, sans-serif;
@@ -73,14 +78,38 @@
   --giskard-link: #40dedf;
   --sl-color-accent-low: #0D3636;
 
-  /* Border Alignment */
-  --sl-color-hairline: rgba(64, 222, 223, 0.13);
-  --sl-color-hairline-light: rgba(64, 222, 223, 0.2);
-  --sl-color-hairline-shade: rgba(64, 222, 223, 0.1);
+  --giskard-panel: #063535;
+  --giskard-border: #174646;
 
   /* Fix for mobile TOC background */
   --sl-color-bg-nav: var(--sl-color-bg);
   --sl-color-bg-sidebar: var(--sl-color-bg);
+}
+
+/* Borders share one colour in each theme */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --sl-color-hairline: var(--giskard-border);
+  --sl-color-hairline-light: var(--giskard-border);
+  --sl-color-hairline-shade: var(--giskard-border);
+}
+
+/* Text selection: acid green in both themes */
+::selection {
+  background-color: var(--giskard-accent) !important;
+  color: #0f1729 !important;
+}
+
+::-moz-selection {
+  background-color: var(--giskard-accent) !important;
+  color: #0f1729 !important;
+}
+
+/* White surfaces stand out from the off-white page */
+:root:not([data-theme='dark']) .sl-link-card,
+:root:not([data-theme='dark']) .card {
+  background-color: #FFFFFF;
 }
 
 /* Starlight Layout Overrides */
@@ -114,10 +143,12 @@ header {
   color: #05d939 !important;
 }
 
-/* Social Icons & Other Accents in Light Mode */
-:root:not([data-theme='dark']) .social-icons a,
-:root:not([data-theme='dark']) .social-icons svg,
-:root:not([data-theme='dark']) .social-icons svg path,
+/* Social icons are neutral in both themes */
+.social-icons a,
+.right-group a {
+  color: var(--sl-color-text) !important;
+}
+
 :root:not([data-theme='dark']) .right-sidebar a[aria-current="true"],
 :root:not([data-theme='dark']) .right-sidebar a:hover {
   color: #0f1729 !important;
@@ -161,16 +192,16 @@ h6 {
  * - light: foreground (navy)
  * - dark: primary (cyan)
  */
-.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card):not([role="tab"]) {
+.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card):not([role="tab"]) {
+:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
   color: var(--sl-color-text) !important;
 }
 
-:root[data-theme='dark'] a:not([class*="astro"]):not(.sl-anchor-link):not(.whitepaper-banner-link) {
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
   color: var(--giskard-link) !important;
 }
 
@@ -181,6 +212,7 @@ h6 {
 
 .sl-markdown-content .sl-link-card a {
   text-decoration: none !important;
+  color: var(--sl-color-white);
 }
 
 :root[data-theme='dark'] .sl-link-card {
