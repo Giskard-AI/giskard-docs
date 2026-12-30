@@ -23,8 +23,9 @@ export default defineConfig({
             favicon: '/favicon.ico',
             title: 'Giskard Documentation',
             logo: {
-                // The green turtle is used in both themes
-                src: './src/assets/logo_dark.png',
+                // Green turtle in both themes: a darker green on the light background
+                light: './src/assets/logo_light.svg',
+                dark: './src/assets/logo_dark.png',
                 alt: 'Giskard',
             },
             customCss: [
