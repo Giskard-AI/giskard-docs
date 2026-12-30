@@ -6,12 +6,12 @@ sidebar:
   order: 5
 ---
 
+import ToBeDetermined from "../../../../components/ToBeDetermined.astro";
+
+<ToBeDetermined />
+
 The Hub calls the endpoint with the [Chat or Structured contract](/hub/agents/api-format). If the native API uses a different format, a small translation adapter can sit alongside the Hub and convert between that format and the Hub's request and response shape.
 
 From the agent form's point of view, nothing changes. The `Agent API Endpoint` is set to the adapter's URL, and the Hub interacts with the adapter as if it were the agent itself.
 
 If the API uses a non-standard format, the Giskard team will set up the adapter with you during onboarding.
-
-## Guide
-
-To be determined. The guide comes with ENG-1755.

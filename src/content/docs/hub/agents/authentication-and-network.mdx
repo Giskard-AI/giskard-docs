@@ -6,6 +6,10 @@ sidebar:
   order: 6
 ---
 
+import ToBeDetermined from "../../../../components/ToBeDetermined.astro";
+
+<ToBeDetermined />
+
 The Giskard Hub authenticates against your agent by sending HTTP headers with every request. Add any header your agent's authentication scheme requires under `Connection Settings` → `Headers`.
 
 Two common patterns:
@@ -28,7 +32,3 @@ If your agent is served behind a private or self-signed certificate authority (C
 ## Rate limiting
 
 If your agent has rate limits (for example, a maximum number of requests per minute or a cap on concurrent connections), the Hub can be configured to respect them so evaluations and scans don't trigger throttling or back-pressure your infrastructure. These limits are configured at Hub installation time, not per-agent on the form.
-
-## Network
-
-To be determined.
