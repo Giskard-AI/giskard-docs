@@ -43,11 +43,11 @@ Chat agents start with a default [Build history list](/hub/agents/settings#inter
 
 Use **Structured** when the application is not a chatbot: classifiers, extractors, scoring APIs, routing services, or any endpoint that accepts and returns typed JSON.
 
-Select **Structured** in Agent API format. The Hub warns that switching clears the current schema and all bindings, then replaces the chat schemas with empty JSON Schema objects you edit yourself.
+Select **Structured** in Agent API format, then paste the JSON Schema of your endpoint's request and response. Switching clears the current schema and all bindings.
 
 ### Schema configuration
 
-**Input Schema** and **Output Schema** are JSON Schema documents. They describe the JSON body the Hub POSTs and the JSON body it expects back.
+**Input schema** and **Output schema** are JSON Schema documents. They describe the JSON body the Hub POSTs and the JSON body it expects back.
 
 ![Agent API format set to Structured, with its input and output schemas](@assets/images/hub/setup-agent-structured-schema.png)
 
@@ -58,7 +58,7 @@ Scenarios, dataset generation, and playground calls all use these schemas. Keep 
 
 A support-ticket router. The Hub POSTs the ticket text and expects a category.
 
-**Input Schema**
+**Input schema**
 
 ```json
 {
@@ -70,7 +70,7 @@ A support-ticket router. The Hub POSTs the ticket text and expects a category.
 }
 ```
 
-**Output Schema**
+**Output schema**
 
 ```json
 {
@@ -105,7 +105,7 @@ A support-ticket router. The Hub POSTs the ticket text and expects a category.
 
 A scoring endpoint with several typed fields.
 
-**Input Schema**
+**Input schema**
 
 ```json
 {
@@ -119,7 +119,7 @@ A scoring endpoint with several typed fields.
 }
 ```
 
-**Output Schema**
+**Output schema**
 
 ```json
 {
@@ -161,7 +161,7 @@ A scoring endpoint with several typed fields.
 
 An extraction pipeline that returns structured fields from a document.
 
-**Input Schema**
+**Input schema**
 
 ```json
 {
@@ -174,7 +174,7 @@ An extraction pipeline that returns structured fields from a document.
 }
 ```
 
-**Output Schema**
+**Output schema**
 
 ```json
 {
