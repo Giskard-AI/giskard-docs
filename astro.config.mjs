@@ -60,6 +60,7 @@ export default defineConfig({
                         { label: 'Audits', collapsed: true, items: [{ autogenerate: { directory: 'hub/audits' } }] },
                         { label: 'Scans', collapsed: true, items: [{ autogenerate: { directory: 'hub/scans' } }] },
                         { label: 'Datasets', collapsed: true, items: [{ autogenerate: { directory: 'hub/datasets' } }] },
+                        { slug: 'hub/knowledge-bases', label: 'Knowledge bases' },
                         { label: 'Checks', collapsed: true, items: [{ autogenerate: { directory: 'hub/checks' } }] },
                         { label: 'Evaluations', collapsed: true, items: [{ autogenerate: { directory: 'hub/evaluations' } }] },
                         { label: 'Collaboration', collapsed: true, items: [{ autogenerate: { directory: 'hub/collaboration' } }] },
