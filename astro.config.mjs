@@ -23,8 +23,8 @@ export default defineConfig({
             favicon: '/favicon.ico',
             title: 'Giskard Documentation',
             logo: {
-                light: './src/assets/logo.png',
-                dark: './src/assets/logo_dark.png',
+                // The green turtle is used in both themes
+                src: './src/assets/logo_dark.png',
                 alt: 'Giskard',
             },
             customCss: [
@@ -123,6 +123,10 @@ export default defineConfig({
                     codeBackground: 'var(--giskard-code-bg)',
                     frames: {
                         shadowColor: 'transparent',
+                        editorTabBarBackground: 'var(--giskard-code-header-bg)',
+                        editorActiveTabBackground: 'var(--giskard-code-bg)',
+                        editorBackground: 'var(--giskard-code-bg)',
+                        terminalBackground: 'var(--giskard-code-bg)',
                         editorActiveTabIndicatorTopColor: 'var(--giskard-accent)',
                     },
                 },
@@ -133,6 +137,7 @@ export default defineConfig({
                 Header: './src/components/Header.astro',
                 Pagination: './src/components/Pagination.astro',
                 MarkdownContent: './src/components/MarkdownContent.astro',
+                PageTitle: './src/components/PageTitle.astro',
                 Sidebar: './src/components/Sidebar.astro',
             },
             plugins: [

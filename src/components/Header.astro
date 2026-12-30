@@ -36,13 +36,6 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
         flex-shrink: 0;
     }
 
-    /* On wide screens the section links start where the menu column ends */
-    @media (min-width: 72rem) {
-        .logo-container {
-            width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - 1.5rem);
-        }
-    }
-
     .nav-links {
         gap: 1.5rem;
         display: none;
@@ -57,6 +50,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
     /* Section links behave like tabs: the green line sits on the header border */
     @media (min-width: 50rem) {
         .nav-links {
+            margin-inline-start: 1.125rem;
             flex-shrink: 0;
             white-space: nowrap;
             align-self: stretch;
@@ -92,24 +86,32 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
         min-width: 0;
     }
 
-    @media (max-width: 50rem) {
-        .search-container {
-            margin-left: 0.5rem;
-            margin-right: 1.5rem;
-        }
-    }
-
     .search-container :global(button):not(.pagefind-ui__search-clear) {
         max-width: 320px !important;
         justify-content: flex-start !important;
     }
 
-    /* Below 58rem there is no room for the full search field: show the icon only */
-    @media (max-width: 58rem) {
-        .search-container :global(button) {
-            width: 2.5rem;
+    /* Narrow desktop: keep the field, without the keyboard hint */
+    @media (min-width: 50rem) and (max-width: 58rem) {
+        .search-container :global(button kbd) {
+            display: none !important;
+        }
+    }
+
+    /* Phones: a bare icon, close to the menu button */
+    @media (max-width: 49.99rem) {
+        .header {
+            padding-inline-end: 0;
+        }
+
+        .search-container :global(button):not(.pagefind-ui__search-clear) {
+            width: 2rem;
             padding: 0 !important;
             justify-content: center !important;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--giskard-control);
         }
 
         .search-container :global(button kbd),
@@ -119,6 +121,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 
         .search-container :global(button svg) {
             margin: 0 !important;
+            font-size: 1.375rem;
         }
     }
 

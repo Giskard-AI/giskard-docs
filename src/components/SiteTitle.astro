@@ -20,6 +20,10 @@ import Default from '@astrojs/starlight/components/SiteTitle.astro';
         color: var(--sl-color-text) !important;
     }
 
+    :global(:root[data-theme='dark']) .site-title-wrapper :global(.site-title span) {
+        color: #FFFFFF !important;
+    }
+
     .site-title-wrapper :global(.site-title img) {
         height: 24px !important;
         width: auto !important;

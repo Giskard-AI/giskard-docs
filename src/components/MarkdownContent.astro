@@ -10,6 +10,34 @@ import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
     </Default>
 </div>
 
+<script>
+    // Mermaid only makes the label text a link. Make the whole box the link instead.
+    function linkWholeNodes(diagram: Element) {
+        diagram.querySelectorAll('svg .node').forEach((node) => {
+            const label = node.querySelector('a[href]');
+            if (!label || node.parentElement?.classList.contains('diagram-link')) return;
+
+            const link = document.createElementNS('http://www.w3.org/2000/svg', 'a');
+            link.setAttribute('href', label.getAttribute('href')!);
+            link.setAttribute('class', 'diagram-link');
+            link.setAttribute('aria-label', label.textContent?.trim() ?? '');
+            // A link cannot contain another one
+            label.replaceWith(...label.childNodes);
+            node.replaceWith(link);
+            link.append(node);
+        });
+    }
+
+    document.querySelectorAll('pre.mermaid').forEach((diagram) => {
+        // Diagrams are drawn after the page loads
+        new MutationObserver(() => linkWholeNodes(diagram)).observe(diagram, {
+            childList: true,
+            subtree: true,
+        });
+        linkWholeNodes(diagram);
+    });
+</script>
+
 <style>
     /*
      * Aside block rules use specificity (0,2,1): .content-wrapper + aside.starlight-aside--*

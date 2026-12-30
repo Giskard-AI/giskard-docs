@@ -47,6 +47,7 @@
   --giskard-accent: #05D939;
   --giskard-panel: #F0FAFA;
   --giskard-code-bg: var(--giskard-panel);
+  --giskard-code-header-bg: #E4F2F2;
   --sl-color-bg-inline-code: #E4F2F2;
   --giskard-border: #D9E8E8;
   --giskard-diagram-line: #7C9296;
@@ -81,9 +82,16 @@
   --giskard-link: #40dedf;
   --sl-color-accent-low: #0D3636;
 
-  --giskard-panel: #063535;
-  --giskard-code-bg: #1E1E2E;
-  --sl-color-bg-inline-code: #1E1E2E;
+  /* A darker shade of the page green, as light mode does with its cyan */
+  --giskard-panel: #002121;
+  --giskard-code-bg: var(--giskard-panel);
+  --giskard-code-header-bg: #001B1B;
+  /* Starlight's text greys, tinted with the pale cyan of the dark theme */
+  --sl-color-gray-1: #DDFFFF;
+  --sl-color-gray-2: color-mix(in srgb, #C6FFFF 88%, #002929);
+  --sl-color-gray-3: color-mix(in srgb, #C6FFFF 74%, #002929);
+  --sl-color-gray-4: color-mix(in srgb, #C6FFFF 52%, #002929);
+  --sl-color-bg-inline-code: #053838;
   --giskard-border: #174646;
   --giskard-diagram-line: #7FA3A3;
 
@@ -195,6 +203,19 @@
     max-width: none;
   }
 
+  /* The first line of the three columns starts at the same height */
+  .sidebar-content {
+    padding-top: 1.8125rem;
+  }
+
+  .right-sidebar-panel {
+    padding-top: 2.25rem;
+  }
+
+  main > .content-panel:first-of-type {
+    padding-top: 0.8125rem;
+  }
+
   :root[data-has-sidebar][data-has-toc] .main-pane {
     --sl-content-margin-inline: auto;
     flex: 1;
@@ -216,11 +237,14 @@ header {
 /* Selected and unselected navigation items, neutral in both themes */
 :root {
   --giskard-text-dim: color-mix(in srgb, var(--sl-color-text) 72%, transparent);
-  --giskard-selected-bg: color-mix(in srgb, var(--sl-color-text) 6%, transparent);
+  /* Pale cyan, as for the active item in the Hub */
+  --giskard-selected-bg: #E3F5F5;
 }
 
 :root[data-theme='dark'] {
-  --giskard-selected-bg: color-mix(in srgb, var(--sl-color-text) 10%, transparent);
+  --giskard-selected-bg: color-mix(in srgb, #40DEDF 10%, transparent);
+  /* Less dimmed than in light mode, to keep enough contrast on dark green */
+  --giskard-text-dim: color-mix(in srgb, var(--sl-color-text) 88%, transparent);
 }
 
 /* Social icons are neutral in both themes */
@@ -229,22 +253,37 @@ header {
   color: var(--sl-color-text) !important;
 }
 
-/* Table of contents: 28px rows, selected item at full strength */
+/* Table of contents: 32px rows, selected item at full strength */
 .right-sidebar-panel h2 {
   font-size: var(--sl-text-sm);
   margin-bottom: 0.5rem;
 }
 
 .right-sidebar a {
-  padding-block: 0.25rem;
+  /* Level 2 titles align with "On this page"; only deeper levels are indented */
+  --pad-inline: 0rem;
+  padding-block: 0.375rem;
   line-height: 1.25rem;
-  font-size: var(--sl-text-xs);
+  /* Same size as the left sidebar */
+  font-size: var(--sl-text-sm);
   color: var(--giskard-text-dim);
 }
 
 :root .right-sidebar a:hover,
 :root .right-sidebar a[aria-current="true"] {
   color: var(--sl-color-text) !important;
+}
+
+/* The section being read is green: dark green in light mode, accent in dark mode */
+/* The repeated :root outranks the global navy hover rule */
+:root:root:root .right-sidebar a[aria-current="true"],
+:root:root:root .right-sidebar a[aria-current="true"]:hover {
+  color: #0A7A28 !important;
+}
+
+:root:root:root[data-theme='dark'] .right-sidebar a[aria-current="true"],
+:root:root:root[data-theme='dark'] .right-sidebar a[aria-current="true"]:hover {
+  color: var(--giskard-accent) !important;
 }
 
 /* Global Hover Overrides for Light Mode */
@@ -303,7 +342,7 @@ h6 {
   }
 
   .description {
-    color: #E1E8EF !important;
+    color: var(--sl-color-gray-2) !important;
   }
 }
 
@@ -380,6 +419,11 @@ h6 {
   margin-top: 1.5rem;
 }
 
+/* Breathing room between a section title and its first item */
+.sidebar-content ul.top-level > li > details > ul {
+  margin-top: 0.5rem;
+}
+
 .sidebar-content a:hover,
 .sidebar-content details details>summary:hover {
   color: var(--sl-color-text);
@@ -390,6 +434,17 @@ h6 {
 .sidebar-content a[aria-current="page"]:focus {
   background-color: var(--giskard-selected-bg);
   color: var(--sl-color-text) !important;
+}
+
+/* In light mode the active item is dark green, also on hover.
+   The repeated :root outranks the global navy hover rule. */
+:root:root:root:not([data-theme='dark']) .sidebar-content a[aria-current="page"] {
+  color: #0A7A28 !important;
+}
+
+/* In dark mode the active item also turns green */
+:root[data-theme='dark'] .sidebar-content a[aria-current="page"] {
+  color: var(--giskard-accent) !important;
 }
 
 /* Responsive Sidebar Refinements */
@@ -560,11 +615,22 @@ iframe[src*="vimeo.com"] {
   white-space: nowrap;
   color: var(--giskard-text-dim);
   box-shadow: none;
+  /* One medium weight for every tab, so selecting one never moves the others */
+  font-weight: 400;
+  -webkit-text-stroke: 0.3px currentColor;
 }
 
 .sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
-  color: var(--sl-color-text);
   box-shadow: inset 0 -2px 0 var(--giskard-accent);
+}
+
+/* The repeated :root keeps the selected label green on hover too */
+:root:root:root .sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  color: #0A7A28 !important;
+}
+
+:root:root:root[data-theme='dark'] .sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  color: var(--giskard-accent) !important;
 }
 
 .sl-markdown-content starlight-tabs .tablist-wrapper ~ [role="tabpanel"] {
@@ -676,6 +742,140 @@ iframe[src*="vimeo.com"] {
   text-decoration: none !important;
 }
 
-.sl-markdown-content pre.mermaid .node:has(a:hover) :is(rect, polygon, path) {
-  stroke: var(--giskard-accent) !important;
+/* Linked boxes: cyan border on hover or keyboard focus */
+.sl-markdown-content pre.mermaid a.diagram-link {
+  cursor: pointer;
+  outline: none;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link .node :is(rect, polygon, path) {
+  transition: stroke 0.15s ease;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link:is(:hover, :focus-visible) .node :is(rect, polygon, path) {
+  stroke: #40DEDF !important;
+  stroke-width: 2px !important;
+}
+
+/* Parent category above the page title, taken from the sidebar */
+.page-category {
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  line-height: 1.25rem;
+  color: #0A7A28;
+}
+
+:root[data-theme='dark'] .page-category {
+  color: var(--giskard-accent);
+}
+
+.sl-container > .page-category + h1 {
+  margin-top: 0.25rem;
+}
+
+/* With a category, that line is the one aligned with the side columns */
+@media (min-width: 72rem) {
+  main > .content-panel:first-of-type:has(.page-category) {
+    padding-top: 2.1875rem;
+  }
+}
+
+/* Phone header controls, as on giskard.ai: bare cyan icons on the dark background */
+:root {
+  --giskard-control: #0F1729;
+}
+
+:root[data-theme='dark'] {
+  --giskard-control: #40DEDF;
+}
+
+@media (max-width: 49.99rem) {
+  :root[data-has-sidebar] header.header {
+    /* Room for the menu button, plus a small gap after the search icon */
+    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + 0.5rem);
+  }
+}
+
+button.sl-menu-button,
+button.sl-menu-button:has(~ :popover-open),
+:root[data-theme='light'] button.sl-menu-button,
+:root[data-theme='light'] button.sl-menu-button:has(~ :popover-open) {
+  padding: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--giskard-control);
+}
+
+button.sl-menu-button svg {
+  display: none;
+}
+
+/* Three strokes with a shorter middle one; a cross while the menu is open */
+button.sl-menu-button::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M5 6h14M5 12h10M5 18h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+button.sl-menu-button:has(~ :popover-open)::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+
+/* Theme switcher: same colour as the other items in dark mode */
+:root[data-theme='dark'] starlight-theme-select label,
+:root[data-theme='dark'] starlight-theme-select select,
+:root[data-theme='dark'] starlight-theme-select svg {
+  color: var(--giskard-text-dim);
+}
+
+/* The active item looks bold without getting wider, so no label rewraps or shifts */
+.sidebar-content a[aria-current="page"],
+.right-sidebar a[aria-current="true"] {
+  -webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Keyboard focus on a tab: a tint, because an outline would cross the label */
+.sl-markdown-content starlight-tabs .tab > [role="tab"]:focus-visible {
+  outline: none;
+  background-color: var(--giskard-selected-bg);
+}
+
+/* Box labels are slightly dimmed, and turn white when a linked box is hovered or focused */
+.sl-markdown-content pre.mermaid .node :is(.nodeLabel, .nodeLabel p, .nodeLabel a) {
+  color: rgba(255, 255, 255, 0.78) !important;
+  transition: color 0.15s ease;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link:is(:hover, :focus-visible) .node :is(.nodeLabel, .nodeLabel p) {
+  color: #FFFFFF !important;
+}
+
+/* Dropdown arrows stay visible without competing with the labels */
+.sidebar-content summary .caret {
+  opacity: 0.45;
+}
+
+/* Hover: a fainter version of the selected background on everything clickable.
+   Section titles that cannot be clicked ignore the pointer, so they never match. */
+.sidebar-content a:not([aria-current="page"]):hover,
+.sidebar-content summary:hover {
+  background-color: color-mix(in srgb, var(--giskard-selected-bg) 65%, transparent);
+}
+
+/* Dark mode: the search field and the "On this page" button use the panel green */
+:root[data-theme='dark'] mobile-starlight-toc .toggle {
+  background-color: var(--giskard-panel);
+  border-color: var(--giskard-border);
+}
+
+/* From 50rem only: on phones the search is a bare icon */
+@media (min-width: 50rem) {
+  :root[data-theme='dark'] .search-container button[data-open-modal] {
+    background-color: var(--giskard-panel);
+    border-color: var(--giskard-border);
+  }
 }
