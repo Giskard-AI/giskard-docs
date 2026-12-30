@@ -528,3 +528,72 @@ iframe[src*="vimeo.com"] {
 .starlight-aside:has(.starlight-aside) img {
   border-radius: 8px;
 }
+
+/* Tabs: one light box, with the selected tab underlined to the width of its label */
+.sl-markdown-content starlight-tabs {
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.sl-markdown-content starlight-tabs [role="tablist"] {
+  gap: 1.5rem;
+  border: 0;
+  box-shadow: inset 0 -1px 0 var(--giskard-border);
+}
+
+.sl-markdown-content starlight-tabs .tab {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sl-markdown-content starlight-tabs .tab > [role="tab"] {
+  padding: 0.875rem 0 0.75rem;
+  white-space: nowrap;
+  color: var(--giskard-text-dim);
+  box-shadow: none;
+}
+
+.sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  color: var(--sl-color-text);
+  box-shadow: inset 0 -2px 0 var(--giskard-accent);
+}
+
+.sl-markdown-content starlight-tabs .tablist-wrapper ~ [role="tabpanel"] {
+  margin-top: 1.25rem;
+}
+
+/* Steps: green numbers and a line that stays visible */
+.sl-markdown-content .sl-steps {
+  --bullet-margin: 0.25rem;
+}
+
+.sl-markdown-content .sl-steps > li:not(:last-child) {
+  padding-bottom: 1.75rem;
+}
+
+.sl-markdown-content .sl-steps > li::before {
+  color: #0A7A28;
+  background-color: #E6FBEB;
+  box-shadow: inset 0 0 0 1px #8FE3A5;
+}
+
+.sl-markdown-content .sl-steps > li::after {
+  background-color: #C5DADA;
+}
+
+.sl-markdown-content .sl-steps > li:last-child::after {
+  display: none;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .sl-steps > li::before {
+  color: #3EE56B;
+  background-color: #063D1E;
+  box-shadow: inset 0 0 0 1px #1F7A3C;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .sl-steps > li::after {
+  background-color: #2A5C5C;
+}
