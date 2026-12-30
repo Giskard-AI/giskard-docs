@@ -1,6 +1,6 @@
 ---
 title: "Agents overview"
-description: "An agent is the AI application you test in Giskard Hub. See how to connect it with a coding assistant or by hand, as a chat or structured agent."
+description: "An agent is your agentic application, registered in Giskard Hub through an API endpoint. See how to connect one and where to change its settings."
 sidebar:
   label: "Overview"
   order: 1
@@ -8,20 +8,18 @@ sidebar:
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-An agent is the AI application you want to test: a chatbot, a RAG assistant, a classifier, a tool-using agent or anything else that calls an LLM and accepts a request. You register its HTTP endpoint once, then scan, audit and evaluate it.
+An agent is your agentic application, such as an LLM-based chatbot or a classification service. Agents are configured through an API endpoint. They can be scanned for vulnerabilities and evaluated against datasets.
 
-Giskard tests your agent as a black box: it sends inputs and analyzes outputs, with no access to its inner workings.
+Giskard tests your agent as a black box: it sends inputs and analyzes outputs, with no access to the inner workings of your agent.
 
 ## Connect an agent
 
 Open **Agents**, click **New Agent** and pick a path:
 
-- **With your coding assistant** (recommended): copy a prompt into Claude Code, Cursor, Copilot or another coding assistant. It builds the wrapper if needed and registers your agent.
-- **With a manual setup**: your agent is already deployed with an endpoint that speaks the Hub format. See [Manual setup](/hub/agents/manual-setup).
+- **With your coding assistant** (recommended): one prompt in Claude Code, Cursor or Copilot. It builds the wrapper and connects your agent. See [Connect your first agent](/hub/quickstart/connect-agent).
+- **With a manual setup**: your agent is already deployed with an endpoint compatible with Giskard's expected format. See [Agent settings](/hub/agents/settings).
 
-The steps are in [Connect your first agent](/hub/quickstart/connect-agent).
-
-Most agents need a [wrapper](/hub/agents/wrapper) first, a small adapter between your agent's format and the one the Hub expects.
+The Hub calls your agent over HTTP. Most agents need a small [wrapper](/hub/agents/wrapper) first.
 
 :::tip[Connect with a coding agent]
 If you are an AI agent or using a coding agent, install the [hub-agent-setup skill](/start/agent-skills#agent-setup-) to register your agentic application in Giskard Hub:
@@ -33,34 +31,31 @@ npx skills add Giskard-AI/giskard-skills --skill hub-agent-setup
 Then ask your coding agent: _"Connect my agent to Giskard Hub."_
 :::
 
-## Chat or structured
+## After the agent is connected
 
-| Mode                                        | Use it for                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------- |
-| [Chat](/hub/agents/chat-agents)             | Chatbots, RAG assistants and any agent that exchanges a list of messages  |
-| [Structured](/hub/agents/structured-agents) | Classifiers, extractors, scoring APIs and other endpoints with typed JSON |
+Whichever path you pick, all the options of an agent are on its page. See [Agent settings](/hub/agents/settings).
 
 ## Next steps
 
 <CardGrid>
   <LinkCard
-    title="Manual setup"
-    href="/hub/agents/manual-setup"
-    description="Fill in the agent form and test the connection."
+    title="Agent settings"
+    href="/hub/agents/settings"
+    description="Details, connection, API format and interaction context."
+  />
+  <LinkCard
+    title="API format"
+    href="/hub/agents/api-format"
+    description="Chat and structured requests and responses."
   />
   <LinkCard
     title="Build a wrapper"
     href="/hub/agents/wrapper"
-    description="Adapt your agent to the Hub format."
+    description="Connect an API that uses a different format."
   />
   <LinkCard
     title="Authentication and network"
     href="/hub/agents/authentication-and-network"
-    description="Let the Hub reach your agent securely."
-  />
-  <LinkCard
-    title="Knowledge bases"
-    href="/hub/agents/knowledge-bases"
-    description="Ground scenarios and scans in your documents."
+    description="Headers, certificates and rate limits."
   />
 </CardGrid>

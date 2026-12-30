@@ -1,62 +1,34 @@
 ---
 title: "Agent authentication and network"
-description: "Let Giskard Hub authenticate to your agent and reach it: headers, HTTPS, allowed IP address, tunnels, sign-ins and connection errors."
+description: "How Giskard Hub authenticates to your agent with HTTP headers, and how custom certificate authorities and rate limits are configured."
 sidebar:
   label: "Authentication and network"
-  order: 7
+  order: 6
 ---
 
-## Headers
+The Giskard Hub authenticates against your agent by sending HTTP headers with every request. Add any header your agent's authentication scheme requires under `Connection Settings` → `Headers`.
 
-The Hub sends the headers you set with every request. Add them in the agent form under `Connection Settings` → `Headers`.
+Two common patterns:
 
 - **Bearer token** (for example, issued by your identity provider):
   - Name: `Authorization`
   - Value: `Bearer <your-token>`
 - **API key** (for example, for an internal gateway):
   - Name: `X-API-Key`
-  - Value: `<your-key>`
+  - Value: `<your-token>`
 
-You can add several headers, for example a tenant identifier alongside the token.
+You can add multiple headers if your endpoint requires more than one (for example, a tenant identifier alongside the token).
 
-## Reaching your agent
+If you need help wiring up authentication for your agent, the Giskard team will configure it with you during onboarding.
 
-The Hub calls your agent from its own network. On the Giskard SaaS:
+## SSL / custom CA
 
-- use HTTPS, with a certificate from a public certificate authority;
-- use a public address. Private and internal addresses, such as `localhost`, are refused.
+If your agent is served behind a private or self-signed certificate authority (CA), the Hub can be configured to trust it. This is set up at Hub installation time and applies across all agents in the deployment, rather than being configurable per-agent on the form.
 
-An on-premise Hub can be configured to reach internal addresses.
+## Rate limiting
 
-### Allow the Hub's IP address
+If your agent has rate limits (for example, a maximum number of requests per minute or a cap on concurrent connections), the Hub can be configured to respect them so evaluations and scans don't trigger throttling or back-pressure your infrastructure. These limits are configured at Hub installation time, not per-agent on the form.
 
-If your agent only accepts known addresses, allow the Hub:
+## Network
 
-- On the Giskard SaaS (`saas.giskard.cloud` and its subdomains), requests come from `20.19.229.114`.
-- On a dedicated or on-premise Hub, ask [support](/hub/support) for the address.
-
-### Local agents
-
-An agent running on your machine needs a tunnel. See [where the wrapper runs](/hub/agents/wrapper#where-it-runs).
-
-## Agents that require a sign-in
-
-If your agent only accepts a signed-in user (sign-in form, OAuth, session cookie or short-lived token), let a [wrapper](/hub/agents/wrapper) sign in:
-
-- Use a test account, never a real user's account. Keep its credentials in the wrapper's environment.
-- Keep the token and refresh it before it expires. If the agent returns `401`, sign in again and retry once.
-- A wrapper can't complete multi-factor authentication, a CAPTCHA or browser single sign-on. Use a service account or an API token instead.
-
-## Custom certificate authority and rate limits
-
-A private certificate authority and rate limits for your agent are set when the Hub is installed, and apply to all agents. They can't be set on the agent form.
-
-## If the connection test fails
-
-| Symptom                     | What to check                                                      |
-| --------------------------- | ------------------------------------------------------------------ |
-| The Hub can't reach the URL | The address is reachable from the Hub and its certificate is valid |
-| `401` or `403`              | The header name and value are correct                              |
-| Timeout or `403`            | The Hub's IP address is allowed                                    |
-| Response format error       | The response matches the chat format or your output schema         |
-| Streamed or partial answer  | The endpoint returns one complete JSON response                    |
+To be determined.

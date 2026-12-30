@@ -1,37 +1,47 @@
 ---
-title: "Manual agent setup"
-description: "Register an agent in Giskard Hub by hand: fill in the form, test the connection and set how conversation context is sent with each request."
+title: "Agent settings"
+description: "Every setting on the agent page in Giskard Hub: details, connection type, endpoint and headers, API format and interaction context."
 sidebar:
-  label: "Manual setup"
-  order: 5
+  label: "Agent settings"
+  order: 2
 ---
 
-Use a manual setup when your agent is already deployed with an endpoint in the Hub's [chat](/hub/agents/chat-agents) or [structured](/hub/agents/structured-agents) format. If it isn't, [build a wrapper](/hub/agents/wrapper) first.
+These settings are on the page of every agent, whichever way it was created. With a manual setup, you fill them in yourself: open the Agents page, click **New Agent**, select **With a manual setup**, then click **Create agent**.
 
-## Create the agent
+## Agent details
 
-Open the Agents page and click **New Agent**, then select **With a manual setup**.
-
-![Agent list page with new agent button](@assets/images/hub/setup-agent-list.png)
-
-{/* TODO screenshot: the create page with the "With a manual setup" path selected */}
-
-Fill in the agent details.
-
-![Agent configuration form with API endpoint, headers, and Chat mode](@assets/images/hub/setup-agent-detail.png)
+![Agent page with the agent details and connection settings](@assets/images/hub/setup-agent-detail.png)
 
 - `Name`: The name of the agent.
-- `Description`: Used to make automatic evaluation and generation more accurate for your use case. Once the agent is created, **Generate description** can draft it from the agent's behavior.
-- `Supported Languages`: The languages your agent can handle. This affects data generation.
-- `Connection Settings`:
-  - `Agent API Endpoint`: The URL the Hub POSTs to during scans, evaluations, and playground calls.
-  - `Headers`: [Authentication](/hub/agents/authentication-and-network) and other custom headers sent with every request.
-  - `Test connection`: Sends a sample payload that matches the current schemas.
-- `Mode`: `Chat` or `Structured`. Switching mode clears the current schema and all [request field mappings](#interaction-context).
+- `Description`: Used to refine automatic evaluation and generation for better accuracy in your specific use case.
+- `Supported Languages`: Add the languages your agent can handle. This affects data generation.
 
-Click **Create** to save the agent.
+If your agent's description is missing or stale, **Generate description** lets the Hub generate one by observing how the agent behaves.
+
+## Connection settings
+
+`Connection type` is `HTTP` or `Websocket`.
+
+With `HTTP`:
+
+- `Agent API Endpoint`: The URL the Hub POSTs to during scans, evaluations, and playground calls.
+- `Headers`: [Authentication](/hub/agents/authentication-and-network) and other custom headers sent with every request.
+- `Test connection`: Sends a sample payload that matches the current schemas.
+
+With `Websocket`, the agent has no URL or headers. See [WebSocket connection](/hub/agents/websocket).
+
+## Agent API format
+
+The format is `Chat` or `Structured`:
+
+- **Chat**: for conversational message lists.
+- **Structured**: for a custom JSON request and response.
+
+Switching it clears the current schema and all [request field mappings](#interaction-context). See [API format](/hub/agents/api-format).
 
 ## Interaction context
+
+These settings apply to HTTP agents. A Websocket agent has no request field mappings: its adapter receives the trace of earlier turns with each request and manages the conversation history itself.
 
 **Interaction context** controls what the Hub adds to each request from previous turns. Configure it with **Request field mappings** under the schema editors.
 
@@ -43,8 +53,6 @@ Chat agents default to one mapping that rebuilds the conversation. Structured ag
 | -------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Build history list**     | Appends each turn to a running list in the next request           | Stateless chat endpoints that need the full `messages` array            |
 | **Copy previous response** | Copies one value from the previous response into the next request | Thread IDs, session IDs, or conversation tokens the agent stores itself |
-
-![Mapping type help with Copy previous response and Build history list examples](@assets/images/hub/setup-agent-mapping-type.png)
 
 ### Build history list
 
