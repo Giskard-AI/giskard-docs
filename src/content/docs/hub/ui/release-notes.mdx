@@ -128,9 +128,9 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
   allowfullscreen
 ></iframe>
 
-- **Test any agent, in any format** - Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/agents/structured-agents).
+- **Test any agent, in any format** - Not every AI application is a chatbot, and now the Hub reflects that. Every agent has a **Mode**, where **Chat** is the conversational message list you already know and **Structured** covers everything else. In Structured mode you describe your request and response with JSON schemas, and the Hub takes it from there. Manual scenarios, dataset generation, the playground, and checks all use your schemas, so generated data and check results always match your real API. You can finally bring your classifiers, extraction pipelines, and scoring APIs into the same testing workflow as your chatbots. See [Structured agents](/hub/agents/api-format#structured).
 
-- **Interaction context** - When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/agents/manual-setup#interaction-context).
+- **Interaction context** - When your agent needs something from a previous turn, you decide what gets passed along. With **Request field mappings** you can rebuild the full conversation for a stateless endpoint using **Build history list**, or forward a value from the last response into the next request, such as a session or thread identifier, using **Copy previous response**. Chat agents keep working as before with a default history mapping, while structured agents start with no mapping and each call only receives the current input. See [Interaction context](/hub/agents/settings#interaction-context).
 
 <iframe
   width="100%"
@@ -183,7 +183,7 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
 
 - **Crashed checks show as Error** - When a check crashes during an evaluation it now shows up as Error rather than Fail in results, summaries, comparisons, and filters, so an execution problem no longer looks like your agent failed the test.
 
-- **Stateful agents configured through interaction context** - Stateful agents are still supported, but the `stateful` flag and automatic detection are replaced by interaction context mappings. Use **Copy previous response** to forward a session identifier, or **Build history list** to resend the full conversation. See [Interaction context](/hub/agents/manual-setup#interaction-context).
+- **Stateful agents configured through interaction context** - Stateful agents are still supported, but the `stateful` flag and automatic detection are replaced by interaction context mappings. Use **Copy previous response** to forward a session identifier, or **Build history list** to resend the full conversation. See [Interaction context](/hub/agents/settings#interaction-context).
 
 ### What's fixed?
 
