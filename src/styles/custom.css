@@ -95,6 +95,21 @@
   --sl-color-hairline-shade: var(--giskard-border);
 }
 
+/* Headings stay well below the page title. Anchor links follow these values. */
+:root {
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.1875rem;
+  --sl-text-h4: 1.0625rem;
+  --sl-text-h5: 1rem;
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-text-h2: 1.5rem;
+    --sl-text-h3: 1.25rem;
+  }
+}
+
 /* Text selection: acid green in both themes */
 ::selection {
   background-color: var(--giskard-accent) !important;
