@@ -448,11 +448,18 @@ h6 {
 }
 
 /* Responsive Sidebar Refinements */
-@media (max-width: 50rem) {
+/* Phone menu: 16px text on 36px rows */
+@media (max-width: 49.99rem) {
 
   .sidebar-content a,
   .sidebar-content summary {
-    padding-block: 0.75rem !important;
+    padding-block: 0.5rem !important;
+  }
+
+  .sidebar-content a,
+  .sidebar-content details details>summary,
+  .sidebar-content details details>summary .large {
+    font-size: var(--sl-text-base) !important;
   }
 }
 
