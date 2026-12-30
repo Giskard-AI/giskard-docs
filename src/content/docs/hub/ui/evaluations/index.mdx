@@ -49,11 +49,11 @@ In this section, we will walk you through how to manage evaluations in Giskard H
 ## Evaluation workflow
 
 ```mermaid
-graph LR
-    A([<a href="/hub/ui/evaluations/create" target="_self">Run Evaluation</a>]) --> B([<a href="/hub/ui/evaluations" target="_self">Review Results</a>])
+graph TD
+    A[<a href="/hub/ui/evaluations/create" target="_self">Run Evaluation</a>] --> B[<a href="/hub/ui/evaluations" target="_self">Review Results</a>]
     B --> C{Analysis}
-    C -->|Compare Versions| D([<a href="/hub/ui/evaluations/compare" target="_self">Compare Evaluations</a>])
-    C -->|Schedule Automation| E([<a href="/hub/ui/evaluations/schedule" target="_self">Schedule Evaluation</a>])
+    C -->|Compare Versions| D[<a href="/hub/ui/evaluations/compare" target="_self">Compare Evaluations</a>]
+    C -->|Schedule Automation| E[<a href="/hub/ui/evaluations/schedule" target="_self">Schedule Evaluation</a>]
     D --> F{Next Steps}
     E --> F
     F -->|Iterate| A

@@ -49,6 +49,7 @@
   --giskard-code-bg: var(--giskard-panel);
   --sl-color-bg-inline-code: #E4F2F2;
   --giskard-border: #D9E8E8;
+  --giskard-diagram-line: #7C9296;
 
   /* Light Mode Colors */
   --sl-color-bg: #F7FCFC;
@@ -84,6 +85,7 @@
   --giskard-code-bg: #1E1E2E;
   --sl-color-bg-inline-code: #1E1E2E;
   --giskard-border: #174646;
+  --giskard-diagram-line: #7FA3A3;
 
   /* Fix for mobile TOC background */
   --sl-color-bg-nav: var(--sl-color-bg);
@@ -246,7 +248,7 @@ header {
 }
 
 /* Global Hover Overrides for Light Mode */
-:root:not([data-theme='dark']) a:hover:not(.whitepaper-banner-link) {
+:root:not([data-theme='dark']) a:hover:not(.whitepaper-banner-link):not(.mermaid a) {
   color: #0f1729 !important;
 }
 
@@ -268,16 +270,16 @@ h6 {
  * - light: foreground (navy)
  * - dark: primary (cyan)
  */
-.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
+.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
+:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   color: var(--sl-color-text) !important;
 }
 
-:root[data-theme='dark'] .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]) {
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   color: var(--giskard-link) !important;
 }
 
@@ -613,4 +615,67 @@ iframe[src*="vimeo.com"] {
 
 :root[data-theme='dark'] .sl-markdown-content starlight-image-zoom-zoomable img {
   background-color: var(--giskard-panel);
+}
+
+/* Diagrams: a roomy panel, natural text size, and horizontal scroll when too wide.
+   The extra :root outranks the styles the Mermaid integration injects at runtime. */
+:root .sl-markdown-content pre.mermaid,
+:root .sl-markdown-content pre.mermaid[data-processed] {
+  display: block;
+  min-height: 0;
+  padding: 2rem 1.5rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  background: var(--giskard-panel);
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+}
+
+:root .sl-markdown-content pre.mermaid:not([data-processed]) {
+  min-height: 200px;
+  color: transparent;
+  animation: none;
+  background: var(--giskard-panel);
+}
+
+:root .sl-markdown-content pre.mermaid svg {
+  display: block;
+  max-width: none !important;
+  margin: 0 auto;
+}
+
+.sl-markdown-content pre.mermaid svg * {
+  margin-top: 0;
+}
+
+.sl-markdown-content pre.mermaid .node rect {
+  rx: 8px;
+  ry: 8px;
+}
+
+.sl-markdown-content pre.mermaid .flowchart-link {
+  stroke: var(--giskard-diagram-line) !important;
+  stroke-width: 1.5px !important;
+}
+
+.sl-markdown-content pre.mermaid .marker path {
+  fill: var(--giskard-diagram-line) !important;
+  stroke: var(--giskard-diagram-line) !important;
+}
+
+.sl-markdown-content pre.mermaid .edgeLabel,
+.sl-markdown-content pre.mermaid .edgeLabel p,
+.sl-markdown-content pre.mermaid .labelBkg {
+  color: var(--sl-color-text) !important;
+  background: var(--giskard-panel) !important;
+}
+
+.sl-markdown-content pre.mermaid .node a,
+.sl-markdown-content pre.mermaid .node a:hover {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+.sl-markdown-content pre.mermaid .node:has(a:hover) :is(rect, polygon, path) {
+  stroke: var(--giskard-accent) !important;
 }

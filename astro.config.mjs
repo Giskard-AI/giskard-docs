@@ -140,7 +140,30 @@ export default defineConfig({
                 starlightImageZoom(),
             ]
         }),
-        mermaid(),
+        // One theme for every diagram. Light and dark differences are in custom.css.
+        mermaid({
+            theme: 'base',
+            autoTheme: false,
+            mermaidConfig: {
+                look: 'classic',
+                themeVariables: {
+                    fontFamily: 'Osmose, system-ui, sans-serif',
+                    fontSize: '15px',
+                    primaryColor: '#1F2A2E',
+                    primaryTextColor: '#FFFFFF',
+                    primaryBorderColor: '#4A5C61',
+                    lineColor: '#7C9296',
+                },
+                flowchart: {
+                    useMaxWidth: false,
+                    curve: 'basis',
+                    nodeSpacing: 32,
+                    rankSpacing: 56,
+                    padding: 18,
+                    wrappingWidth: 160,
+                },
+            },
+        }),
     ],
 
     vite: {
