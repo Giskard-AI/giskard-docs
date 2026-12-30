@@ -21,10 +21,12 @@ You can add several headers, for example a tenant identifier alongside the token
 
 ## Reaching your agent
 
-The Hub calls your agent from its own network, so the endpoint must be:
+The Hub calls your agent from its own network. On the Giskard SaaS:
 
-- reachable over public HTTPS. Private and internal addresses, such as `localhost`, are refused;
-- served with a certificate from a public certificate authority.
+- use HTTPS, with a certificate from a public certificate authority;
+- use a public address. Private and internal addresses, such as `localhost`, are refused.
+
+An on-premise Hub can be configured to reach internal addresses.
 
 ### Allow the Hub's IP address
 
@@ -47,14 +49,14 @@ If your agent only accepts a signed-in user (sign-in form, OAuth, session cookie
 
 ## Custom certificate authority and rate limits
 
-On an on-premise Hub, a private certificate authority and rate limits for your agent are set at installation and apply to all agents. They can't be set on the agent form.
+A private certificate authority and rate limits for your agent are set when the Hub is installed, and apply to all agents. They can't be set on the agent form.
 
 ## If the connection test fails
 
-| Symptom | What to check |
-| --- | --- |
-| The Hub can't reach the URL | The address is public and uses HTTPS with a valid certificate |
-| `401` or `403` | The header name and value are correct |
-| Timeout or `403` | The Hub's IP address is allowed |
-| Response format error | The response matches the chat format or your output schema |
-| Streamed or partial answer | The endpoint returns one complete JSON response |
+| Symptom                     | What to check                                                      |
+| --------------------------- | ------------------------------------------------------------------ |
+| The Hub can't reach the URL | The address is reachable from the Hub and its certificate is valid |
+| `401` or `403`              | The header name and value are correct                              |
+| Timeout or `403`            | The Hub's IP address is allowed                                    |
+| Response format error       | The response matches the chat format or your output schema         |
+| Streamed or partial answer  | The endpoint returns one complete JSON response                    |

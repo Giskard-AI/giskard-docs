@@ -21,13 +21,15 @@ Fill in the agent details.
 ![Agent configuration form with API endpoint, headers, and Chat mode](@assets/images/hub/setup-agent-detail.png)
 
 - `Name`: The name of the agent.
-- `Description`: Used to make automatic evaluation and generation more accurate for your use case. **Generate description** drafts it from the agent's behavior.
+- `Description`: Used to make automatic evaluation and generation more accurate for your use case. Once the agent is created, **Generate description** can draft it from the agent's behavior.
 - `Supported Languages`: The languages your agent can handle. This affects data generation.
 - `Connection Settings`:
   - `Agent API Endpoint`: The URL the Hub POSTs to during scans, evaluations, and playground calls.
   - `Headers`: [Authentication](/hub/agents/authentication-and-network) and other custom headers sent with every request.
   - `Test connection`: Sends a sample payload that matches the current schemas.
 - `Mode`: `Chat` or `Structured`. Switching mode clears the current schema and all [request field mappings](#interaction-context).
+
+Click **Create** to save the agent.
 
 ## Interaction context
 
