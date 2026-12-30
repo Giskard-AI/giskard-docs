@@ -26,12 +26,12 @@ Start with a **Light** audit for a quick first look at a prioritized subset of r
 A Light audit runs one attack wave, while a Full audit runs multiple waves.
 
 ```mermaid
-graph LR
+graph TD
     I[Input evaluations] -.->|optional| A
-    A([Reconnaissance]) --> B([Risk modeling])
-    B --> C([Attack wave])
+    A[Reconnaissance] --> B[Risk modeling]
+    B --> C[Attack wave]
     C -->|"Next wave (Full only)"| C
-    C --> D([Report generation])
+    C --> D[Report generation]
 ```
 
 :::tip[Audit or scan?]

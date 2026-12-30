@@ -23,7 +23,8 @@ export default defineConfig({
             favicon: '/favicon.ico',
             title: 'Giskard Documentation',
             logo: {
-                light: './src/assets/logo.png',
+                // Green turtle in both themes: a darker green on the light background
+                light: './src/assets/logo_light.svg',
                 dark: './src/assets/logo_dark.png',
                 alt: 'Giskard',
             },
@@ -108,8 +109,27 @@ export default defineConfig({
             routeMiddleware: './src/routeData.ts',
             expressiveCode: {
                 themes: ['catppuccin-mocha', 'catppuccin-latte'],
+                // Shell blocks get a header only when they have a title, like any other block
+                defaultProps: {
+                    overridesByLang: {
+                        'bash,sh,shell,shellscript,shellsession,console,zsh,powershell,ps,ps1': {
+                            frame: 'code',
+                        },
+                    },
+                },
                 styleOverrides: {
                     borderRadius: '0.5rem',
+                    borderWidth: '1px',
+                    borderColor: 'var(--giskard-border)',
+                    codeBackground: 'var(--giskard-code-bg)',
+                    frames: {
+                        shadowColor: 'transparent',
+                        editorTabBarBackground: 'var(--giskard-code-header-bg)',
+                        editorActiveTabBackground: 'var(--giskard-code-bg)',
+                        editorBackground: 'var(--giskard-code-bg)',
+                        terminalBackground: 'var(--giskard-code-bg)',
+                        editorActiveTabIndicatorTopColor: 'var(--giskard-accent)',
+                    },
                 },
             },
             lastUpdated: true,
@@ -118,6 +138,7 @@ export default defineConfig({
                 Header: './src/components/Header.astro',
                 Pagination: './src/components/Pagination.astro',
                 MarkdownContent: './src/components/MarkdownContent.astro',
+                PageTitle: './src/components/PageTitle.astro',
                 Sidebar: './src/components/Sidebar.astro',
             },
             plugins: [
@@ -125,7 +146,30 @@ export default defineConfig({
                 starlightImageZoom(),
             ]
         }),
-        mermaid(),
+        // One theme for every diagram. Light and dark differences are in custom.css.
+        mermaid({
+            theme: 'base',
+            autoTheme: false,
+            mermaidConfig: {
+                look: 'classic',
+                themeVariables: {
+                    fontFamily: 'Osmose, system-ui, sans-serif',
+                    fontSize: '15px',
+                    primaryColor: '#1F2A2E',
+                    primaryTextColor: '#FFFFFF',
+                    primaryBorderColor: '#4A5C61',
+                    lineColor: '#7C9296',
+                },
+                flowchart: {
+                    useMaxWidth: false,
+                    curve: 'basis',
+                    nodeSpacing: 32,
+                    rankSpacing: 56,
+                    padding: 18,
+                    wrappingWidth: 160,
+                },
+            },
+        }),
     ],
 
     vite: {

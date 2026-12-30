@@ -43,8 +43,17 @@
 
 /* Starlight Variable Overrides */
 :root {
+  /* Shared Giskard colours */
+  --giskard-accent: #05D939;
+  --giskard-panel: #F0FAFA;
+  --giskard-code-bg: var(--giskard-panel);
+  --giskard-code-header-bg: #E4F2F2;
+  --sl-color-bg-inline-code: #E4F2F2;
+  --giskard-border: #D9E8E8;
+  --giskard-diagram-line: #7C9296;
+
   /* Light Mode Colors */
-  --sl-color-bg: #FFFFFF;
+  --sl-color-bg: #F7FCFC;
   --sl-color-text: #0F1729;
   --sl-color-text-accent: #0F1729;
   /* Chrome stays navy; inline links use foreground + underline (Hub A11Y) */
@@ -54,8 +63,8 @@
   /* Subtle gray for active sidebar items */
 
   /* Sidebar/Navbar Light Mode Defaults */
-  --sl-color-bg-nav: #FFFFFF;
-  --sl-color-bg-sidebar: #FFFFFF;
+  --sl-color-bg-nav: var(--sl-color-bg);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
 
   /* Fonts */
   --sl-font-headers: 'Osmose', system-ui, -apple-system, sans-serif;
@@ -73,20 +82,146 @@
   --giskard-link: #40dedf;
   --sl-color-accent-low: #0D3636;
 
-  /* Border Alignment */
-  --sl-color-hairline: rgba(64, 222, 223, 0.13);
-  --sl-color-hairline-light: rgba(64, 222, 223, 0.2);
-  --sl-color-hairline-shade: rgba(64, 222, 223, 0.1);
+  /* A darker shade of the page green, as light mode does with its cyan */
+  --giskard-panel: #002121;
+  --giskard-code-bg: var(--giskard-panel);
+  --giskard-code-header-bg: #001B1B;
+  /* Starlight's text greys, tinted with the pale cyan of the dark theme */
+  --sl-color-gray-1: #DDFFFF;
+  --sl-color-gray-2: color-mix(in srgb, #C6FFFF 88%, #002929);
+  --sl-color-gray-3: color-mix(in srgb, #C6FFFF 74%, #002929);
+  --sl-color-gray-4: color-mix(in srgb, #C6FFFF 52%, #002929);
+  --sl-color-bg-inline-code: #053838;
+  --giskard-border: #174646;
+  --giskard-diagram-line: #7FA3A3;
 
   /* Fix for mobile TOC background */
   --sl-color-bg-nav: var(--sl-color-bg);
   --sl-color-bg-sidebar: var(--sl-color-bg);
 }
 
+/* Borders share one colour in each theme */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --sl-color-hairline: var(--giskard-border);
+  --sl-color-hairline-light: var(--giskard-border);
+  --sl-color-hairline-shade: var(--giskard-border);
+}
+
+/* Headings stay well below the page title. Anchor links follow these values. */
+:root {
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.1875rem;
+  --sl-text-h4: 1.0625rem;
+  --sl-text-h5: 1rem;
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-text-h2: 1.5rem;
+    --sl-text-h3: 1.25rem;
+  }
+}
+
+/* Text selection: acid green in both themes */
+::selection {
+  background-color: var(--giskard-accent) !important;
+  color: #0f1729 !important;
+}
+
+::-moz-selection {
+  background-color: var(--giskard-accent) !important;
+  color: #0f1729 !important;
+}
+
+/* Long type names must not widen a card grid */
+.sl-markdown-content .sl-link-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* White surfaces stand out from the off-white page */
+:root:not([data-theme='dark']) .sl-link-card,
+:root:not([data-theme='dark']) .card {
+  background-color: #FFFFFF;
+}
+
 /* Starlight Layout Overrides */
 :root {
-  --sl-nav-height: 4rem;
+  --header-height: 4rem;
+  --sl-nav-height: calc(var(--header-height) + var(--banner-height, 0px));
   --sl-nav-pad-x: 1rem;
+  --sl-sidebar-width: 18rem;
+  /* Menu, content and table of contents form one centred block */
+  --page-max: 92rem;
+  --page-gutter: max(0px, calc((100% - var(--page-max)) / 2));
+  --toc-width: clamp(14rem, 19vw, 17.5rem);
+}
+
+/* No divider between the page title and the content */
+.content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 50rem) {
+  header.header {
+    padding-inline: calc(var(--page-gutter) + 0.5rem) calc(var(--page-gutter) + var(--sl-nav-pad-x));
+  }
+
+  .sidebar-pane {
+    inset-inline-start: var(--page-gutter);
+  }
+
+  .main-frame {
+    padding-inline: var(--page-gutter);
+  }
+
+  :root[data-has-sidebar] .main-frame {
+    padding-inline-start: calc(var(--page-gutter) + var(--sl-sidebar-width));
+  }
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: 3rem;
+  }
+
+  .right-sidebar-container {
+    width: var(--toc-width);
+    flex-shrink: 0;
+  }
+
+  .right-sidebar {
+    width: var(--toc-width);
+    border-inline-start: 0;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* The first line of the three columns starts at the same height */
+  .sidebar-content {
+    padding-top: 1.8125rem;
+  }
+
+  .right-sidebar-panel {
+    padding-top: 2.25rem;
+  }
+
+  main > .content-panel:first-of-type {
+    padding-top: 0.8125rem;
+  }
+
+  :root[data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }
 
 header {
@@ -96,50 +231,63 @@ header {
 
 .sidebar-pane {
   background-color: var(--sl-color-bg) !important;
-  border-inline-end: 1px solid var(--sl-color-hairline) !important;
+  border-inline-end: 0;
 }
 
-/* Sidebar Active State Overrides */
-[aria-current="page"] {
-  border-radius: 6px !important;
+/* Selected and unselected navigation items, neutral in both themes */
+:root {
+  --giskard-text-dim: color-mix(in srgb, var(--sl-color-text) 72%, transparent);
+  /* Pale cyan, as for the active item in the Hub */
+  --giskard-selected-bg: #E3F5F5;
 }
 
-:root:not([data-theme='dark']) a[aria-current="page"]:not(.nav-link) {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
+:root[data-theme='dark'] {
+  --giskard-selected-bg: color-mix(in srgb, #40DEDF 10%, transparent);
+  /* Less dimmed than in light mode, to keep enough contrast on dark green */
+  --giskard-text-dim: color-mix(in srgb, var(--sl-color-text) 88%, transparent);
 }
 
-:root[data-theme='dark'] a[aria-current="page"]:not(.nav-link) {
-  background-color: transparent !important;
-  color: #05d939 !important;
+/* Social icons are neutral in both themes */
+.social-icons a,
+.right-group a {
+  color: var(--sl-color-text) !important;
 }
 
-/* Social Icons & Other Accents in Light Mode */
-:root:not([data-theme='dark']) .social-icons a,
-:root:not([data-theme='dark']) .social-icons svg,
-:root:not([data-theme='dark']) .social-icons svg path,
-:root:not([data-theme='dark']) .right-sidebar a[aria-current="true"],
-:root:not([data-theme='dark']) .right-sidebar a:hover {
-  color: #0f1729 !important;
-  fill: #0f1729 !important;
+/* Table of contents: 32px rows, selected item at full strength */
+.right-sidebar-panel h2 {
+  font-size: var(--sl-text-sm);
+  margin-bottom: 0.5rem;
 }
 
-:root:not([data-theme='dark']) .right-sidebar a {
-  color: rgba(15, 23, 41, 0.6) !important;
+.right-sidebar a {
+  /* Level 2 titles align with "On this page"; only deeper levels are indented */
+  --pad-inline: 0rem;
+  padding-block: 0.375rem;
+  line-height: 1.25rem;
+  /* Same size as the left sidebar */
+  font-size: var(--sl-text-sm);
+  color: var(--giskard-text-dim);
 }
 
-/* Table of Contents (Right Sidebar) Refinements for Dark Mode */
-:root[data-theme='dark'] .right-sidebar a {
-  color: rgba(255, 255, 255, 0.6) !important;
+:root .right-sidebar a:hover,
+:root .right-sidebar a[aria-current="true"] {
+  color: var(--sl-color-text) !important;
 }
 
-:root[data-theme='dark'] .right-sidebar a:hover,
-:root[data-theme='dark'] .right-sidebar a[aria-current="true"] {
-  color: #05d939 !important;
+/* The section being read is green: dark green in light mode, accent in dark mode */
+/* The repeated :root outranks the global navy hover rule */
+:root:root:root .right-sidebar a[aria-current="true"],
+:root:root:root .right-sidebar a[aria-current="true"]:hover {
+  color: #0A7A28 !important;
+}
+
+:root:root:root[data-theme='dark'] .right-sidebar a[aria-current="true"],
+:root:root:root[data-theme='dark'] .right-sidebar a[aria-current="true"]:hover {
+  color: var(--giskard-accent) !important;
 }
 
 /* Global Hover Overrides for Light Mode */
-:root:not([data-theme='dark']) a:hover:not(.whitepaper-banner-link) {
+:root:not([data-theme='dark']) a:hover:not(.whitepaper-banner-link):not(.mermaid a) {
   color: #0f1729 !important;
 }
 
@@ -161,16 +309,16 @@ h6 {
  * - light: foreground (navy)
  * - dark: primary (cyan)
  */
-.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card):not([role="tab"]) {
+.sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card):not([role="tab"]) {
+:root:not([data-theme='dark']) .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   color: var(--sl-color-text) !important;
 }
 
-:root[data-theme='dark'] a:not([class*="astro"]):not(.sl-anchor-link):not(.whitepaper-banner-link) {
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-anchor-link):not(.whitepaper-banner-link):not(.sl-link-card a):not(.sl-link-button):not([role="tab"]):not(.mermaid a) {
   color: var(--giskard-link) !important;
 }
 
@@ -181,6 +329,7 @@ h6 {
 
 .sl-markdown-content .sl-link-card a {
   text-decoration: none !important;
+  color: var(--sl-color-white);
 }
 
 :root[data-theme='dark'] .sl-link-card {
@@ -193,7 +342,7 @@ h6 {
   }
 
   .description {
-    color: #E1E8EF !important;
+    color: var(--sl-color-gray-2) !important;
   }
 }
 
@@ -251,24 +400,66 @@ h6 {
 .sidebar-content details details>summary .large {
   font-weight: normal !important;
   font-size: var(--sl-text-sm) !important;
-
-  & :hover {
-    text-decoration: underline !important;
-  }
+  color: var(--giskard-text-dim);
 }
 
-/* Border for current page link */
-:root:not([data-theme='dark']) .sidebar-content a[aria-current="page"] {
-  border: 1px solid #e2e8f0 !important;
-  background-color: #f8fafc !important;
+/* Every row is 32px high, with 24px between sections */
+.sidebar-content a,
+.sidebar-content summary {
+  padding-block: 0.375rem;
+  line-height: 1.25rem;
+  border-radius: 6px;
+}
+
+.sidebar-content summary .large {
+  line-height: 1.25rem;
+}
+
+.sidebar-content ul.top-level > li + li {
+  margin-top: 1.5rem;
+}
+
+/* Breathing room between a section title and its first item */
+.sidebar-content ul.top-level > li > details > ul {
+  margin-top: 0.5rem;
+}
+
+.sidebar-content a:hover,
+.sidebar-content details details>summary:hover {
+  color: var(--sl-color-text);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background-color: var(--giskard-selected-bg);
+  color: var(--sl-color-text) !important;
+}
+
+/* In light mode the active item is dark green, also on hover.
+   The repeated :root outranks the global navy hover rule. */
+:root:root:root:not([data-theme='dark']) .sidebar-content a[aria-current="page"] {
+  color: #0A7A28 !important;
+}
+
+/* In dark mode the active item also turns green */
+:root[data-theme='dark'] .sidebar-content a[aria-current="page"] {
+  color: var(--giskard-accent) !important;
 }
 
 /* Responsive Sidebar Refinements */
-@media (max-width: 50rem) {
+/* Phone menu: 16px text on 36px rows */
+@media (max-width: 49.99rem) {
 
   .sidebar-content a,
   .sidebar-content summary {
-    padding-block: 0.75rem !important;
+    padding-block: 0.5rem !important;
+  }
+
+  .sidebar-content a,
+  .sidebar-content details details>summary,
+  .sidebar-content details details>summary .large {
+    font-size: var(--sl-text-base) !important;
   }
 }
 
@@ -302,138 +493,61 @@ h6 {
   text-decoration-color: var(--sl-color-text) !important;
 }
 
-/* Whitepaper Banner */
+/* Whitepaper Banner: same look as giskard.ai, in both themes */
 .whitepaper-banner {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  padding: 12px 20px;
-  text-align: center;
   z-index: 9999;
-  font-size: 14px;
-  line-height: 1.4;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  /* Light mode default: black bg */
-  background: #000000;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Dark mode: white bg */
-:root[data-theme='dark'] .whitepaper-banner {
-  background: #ffffff;
-  color: #0f1729;
-}
-
-.whitepaper-banner span {
-  flex: 1;
+  background: var(--giskard-accent);
+  color: #023030;
+  font-size: 0.75rem;
+  line-height: 1.5;
   text-align: center;
-  padding-right: 40px;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, box-shadow 0.25s ease-out;
 }
 
+.whitepaper-banner:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* The whole bar is the link; the side padding keeps the text clear of the close button */
 a.whitepaper-banner-link,
 a.whitepaper-banner-link:hover {
-  text-decoration: none !important;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-left: 8px;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  color: white !important;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-a.whitepaper-banner-link:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-:root[data-theme='dark'] a.whitepaper-banner-link,
-:root[data-theme='dark'] a.whitepaper-banner-link:hover {
-  color: #0f1729 !important;
-  background: rgba(15, 23, 41, 0.1);
-}
-
-:root[data-theme='dark'] a.whitepaper-banner-link:hover {
-  background: rgba(15, 23, 41, 0.2);
+  display: block;
+  padding: 0.5rem 3rem;
+  color: #023030;
+  text-decoration: none;
 }
 
 .whitepaper-banner .close-btn {
   position: absolute;
-  right: 20px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: inherit;
   font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
+  line-height: 1;
   padding: 4px 8px;
   border-radius: 4px;
-  transition: background-color 0.2s ease;
-  line-height: 1;
+  cursor: pointer;
 }
 
 .whitepaper-banner .close-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(2, 48, 48, 0.12);
 }
 
-:root[data-theme='dark'] .whitepaper-banner .close-btn:hover {
-  background: rgba(15, 23, 41, 0.1);
+/* The banner height is part of --sl-nav-height, so the whole page moves down */
+header.header {
+  top: var(--banner-height, 0px);
+  height: var(--header-height);
 }
 
-body.banner-visible header {
-  top: var(--banner-height, 48px) !important;
-}
-
-body.banner-visible starlight-menu-button button {
-  top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2 + var(--banner-height, 48px)) !important;
-}
-
-body.banner-visible mobile-starlight-toc > nav {
-  top: calc(var(--sl-nav-height) + var(--banner-height, 48px) - 1px) !important;
-}
-
-body.banner-visible .sidebar-pane {
-  top: calc(var(--sl-nav-height) + var(--banner-height, 48px)) !important;
-  height: calc(100% - var(--sl-nav-height) - var(--banner-height, 48px)) !important;
-}
-
-body.banner-visible .main-frame {
-  padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + var(--banner-height, 48px)) !important;
-}
-
-@media (max-width: 768px) {
-  .whitepaper-banner {
-    padding: 10px 15px;
-    font-size: 13px;
-    flex-direction: column;
-    min-height: auto;
-    gap: 8px;
-  }
-
-  .whitepaper-banner span {
-    padding-right: 0;
-  }
-
-  .whitepaper-banner a {
-    display: inline-block;
-    margin-top: 4px;
-    margin-left: 0;
-  }
-
-  .whitepaper-banner .close-btn {
-    right: 10px;
-    top: 8px;
-    transform: none;
-  }
-
+button.sl-menu-button {
+  top: calc(var(--banner-height, 0px) + (var(--header-height) - var(--sl-menu-button-size)) / 2);
 }
 
 /* Probe "NEW" badge */
@@ -481,4 +595,312 @@ iframe[src*="vimeo.com"] {
 
 .starlight-aside:has(.starlight-aside) img {
   border-radius: 8px;
+}
+
+/* Tabs: one light box, with the selected tab underlined to the width of its label */
+.sl-markdown-content starlight-tabs {
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.sl-markdown-content starlight-tabs [role="tablist"] {
+  gap: 1.5rem;
+  border: 0;
+  box-shadow: inset 0 -1px 0 var(--giskard-border);
+}
+
+.sl-markdown-content starlight-tabs .tab {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sl-markdown-content starlight-tabs .tab > [role="tab"] {
+  padding: 0.875rem 0 0.75rem;
+  white-space: nowrap;
+  color: var(--giskard-text-dim);
+  box-shadow: none;
+  /* One medium weight for every tab, so selecting one never moves the others */
+  font-weight: 400;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  box-shadow: inset 0 -2px 0 var(--giskard-accent);
+}
+
+/* The repeated :root keeps the selected label green on hover too */
+:root:root:root .sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  color: #0A7A28 !important;
+}
+
+:root:root:root[data-theme='dark'] .sl-markdown-content starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  color: var(--giskard-accent) !important;
+}
+
+.sl-markdown-content starlight-tabs .tablist-wrapper ~ [role="tabpanel"] {
+  margin-top: 1.25rem;
+}
+
+/* Steps: green numbers and a line that stays visible */
+.sl-markdown-content .sl-steps {
+  --bullet-margin: 0.25rem;
+}
+
+.sl-markdown-content .sl-steps > li:not(:last-child) {
+  padding-bottom: 1.75rem;
+}
+
+.sl-markdown-content .sl-steps > li::before {
+  color: #0A7A28;
+  background-color: #E6FBEB;
+  box-shadow: inset 0 0 0 1px #8FE3A5;
+}
+
+.sl-markdown-content .sl-steps > li::after {
+  background-color: #C5DADA;
+}
+
+.sl-markdown-content .sl-steps > li:last-child::after {
+  display: none;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .sl-steps > li::before {
+  color: #3EE56B;
+  background-color: #063D1E;
+  box-shadow: inset 0 0 0 1px #1F7A3C;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .sl-steps > li::after {
+  background-color: #2A5C5C;
+}
+
+/* Screenshots: a light frame, so white app screens don't blend into the page */
+.sl-markdown-content starlight-image-zoom-zoomable img {
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+  background-color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .sl-markdown-content starlight-image-zoom-zoomable img {
+  background-color: var(--giskard-panel);
+}
+
+/* Diagrams: a roomy panel, natural text size, and horizontal scroll when too wide.
+   The extra :root outranks the styles the Mermaid integration injects at runtime. */
+:root .sl-markdown-content pre.mermaid,
+:root .sl-markdown-content pre.mermaid[data-processed] {
+  display: block;
+  min-height: 0;
+  padding: 2rem 1.5rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  background: var(--giskard-panel);
+  border: 1px solid var(--giskard-border);
+  border-radius: 10px;
+}
+
+:root .sl-markdown-content pre.mermaid:not([data-processed]) {
+  min-height: 200px;
+  color: transparent;
+  animation: none;
+  background: var(--giskard-panel);
+}
+
+:root .sl-markdown-content pre.mermaid svg {
+  display: block;
+  max-width: none !important;
+  margin: 0 auto;
+}
+
+.sl-markdown-content pre.mermaid svg * {
+  margin-top: 0;
+}
+
+.sl-markdown-content pre.mermaid .node rect {
+  rx: 8px;
+  ry: 8px;
+}
+
+.sl-markdown-content pre.mermaid .flowchart-link {
+  stroke: var(--giskard-diagram-line) !important;
+  stroke-width: 1.5px !important;
+}
+
+.sl-markdown-content pre.mermaid .marker path {
+  fill: var(--giskard-diagram-line) !important;
+  stroke: var(--giskard-diagram-line) !important;
+}
+
+.sl-markdown-content pre.mermaid .edgeLabel,
+.sl-markdown-content pre.mermaid .edgeLabel p,
+.sl-markdown-content pre.mermaid .labelBkg {
+  color: var(--sl-color-text) !important;
+  background: var(--giskard-panel) !important;
+}
+
+.sl-markdown-content pre.mermaid .node a,
+.sl-markdown-content pre.mermaid .node a:hover {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+/* Linked boxes: cyan border on hover or keyboard focus */
+.sl-markdown-content pre.mermaid a.diagram-link {
+  cursor: pointer;
+  outline: none;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link .node :is(rect, polygon, path) {
+  transition: stroke 0.15s ease;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link:is(:hover, :focus-visible) .node :is(rect, polygon, path) {
+  stroke: #40DEDF !important;
+  stroke-width: 2px !important;
+}
+
+/* Parent category above the page title, taken from the sidebar */
+.page-category {
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  line-height: 1.25rem;
+  color: #0A7A28;
+}
+
+:root[data-theme='dark'] .page-category {
+  color: var(--giskard-accent);
+}
+
+.sl-container > .page-category + h1 {
+  margin-top: 0.25rem;
+}
+
+/* With a category, that line is the one aligned with the side columns */
+@media (min-width: 72rem) {
+  main > .content-panel:first-of-type:has(.page-category) {
+    padding-top: 2.1875rem;
+  }
+}
+
+/* Phone header controls, as on giskard.ai: bare cyan icons on the dark background */
+:root {
+  --giskard-control: #0F1729;
+}
+
+:root[data-theme='dark'] {
+  --giskard-control: #40DEDF;
+}
+
+@media (max-width: 49.99rem) {
+  :root[data-has-sidebar] header.header {
+    /* Room for the menu button, plus a small gap after the search icon */
+    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + 0.5rem);
+  }
+}
+
+button.sl-menu-button,
+button.sl-menu-button:has(~ :popover-open),
+:root[data-theme='light'] button.sl-menu-button,
+:root[data-theme='light'] button.sl-menu-button:has(~ :popover-open) {
+  padding: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--giskard-control);
+}
+
+button.sl-menu-button svg {
+  display: none;
+}
+
+/* Three strokes with a shorter middle one; a cross while the menu is open */
+button.sl-menu-button::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M5 6h14M5 12h10M5 18h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+button.sl-menu-button:has(~ :popover-open)::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+
+/* Theme switcher: same colour as the other items in dark mode */
+:root[data-theme='dark'] starlight-theme-select label,
+:root[data-theme='dark'] starlight-theme-select select,
+:root[data-theme='dark'] starlight-theme-select svg {
+  color: var(--giskard-text-dim);
+}
+
+/* The active item looks bold without getting wider, so no label rewraps or shifts */
+.sidebar-content a[aria-current="page"],
+.right-sidebar a[aria-current="true"] {
+  -webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Keyboard focus on a tab: a tint, because an outline would cross the label */
+.sl-markdown-content starlight-tabs .tab > [role="tab"]:focus-visible {
+  outline: none;
+  background-color: var(--giskard-selected-bg);
+}
+
+/* Box labels are slightly dimmed, and turn white when a linked box is hovered or focused */
+.sl-markdown-content pre.mermaid .node :is(.nodeLabel, .nodeLabel p, .nodeLabel a) {
+  color: rgba(255, 255, 255, 0.78) !important;
+  transition: color 0.15s ease;
+}
+
+.sl-markdown-content pre.mermaid a.diagram-link:is(:hover, :focus-visible) .node :is(.nodeLabel, .nodeLabel p) {
+  color: #FFFFFF !important;
+}
+
+/* Dropdown arrows stay visible without competing with the labels */
+.sidebar-content summary .caret {
+  opacity: 0.45;
+}
+
+/* Hover: a fainter version of the selected background on everything clickable.
+   Section titles that cannot be clicked ignore the pointer, so they never match. */
+.sidebar-content a:not([aria-current="page"]):hover,
+.sidebar-content summary:hover {
+  background-color: color-mix(in srgb, var(--giskard-selected-bg) 65%, transparent);
+}
+
+/* Dark mode: the search field and the "On this page" button use the panel green */
+:root[data-theme='dark'] mobile-starlight-toc .toggle {
+  background-color: var(--giskard-panel);
+  border-color: var(--giskard-border);
+}
+
+/* From 50rem only: on phones the search is a bare icon */
+@media (min-width: 50rem) {
+  :root[data-theme='dark'] .search-container button[data-open-modal] {
+    background-color: var(--giskard-panel);
+    border-color: var(--giskard-border);
+  }
+}
+
+/* Table of contents: a line beside sub-entries, starting under the parent's text */
+.right-sidebar-panel ul ul {
+  /* Stronger than the other borders, which are too faint for a lone line */
+  border-inline-start: 1px solid color-mix(in srgb, var(--sl-color-text) 25%, transparent);
+  padding-inline-start: 0.875rem;
+}
+
+/* The list is indented, so its links need no padding of their own.
+   Tighter rows than the top level, so a group reads as one block. */
+.right-sidebar-panel ul ul a {
+  padding-inline-start: 0;
+  padding-block: 0.25rem;
+}
+
+.right-sidebar-panel ul ul {
+  margin-block-end: 0.375rem;
 }

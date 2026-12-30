@@ -23,7 +23,7 @@ This page describes what the scan does between those two phases, so you can tell
 ## The pipeline
 
 ```mermaid
-flowchart LR
+flowchart TD
     D["description<br/>+ languages"] --> G["generators"]
     G --> S["Suite<br/>(scenarios)"]
     S --> R["run against<br/>your agent"]

@@ -48,6 +48,10 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 	const route = context.locals.starlightRoute;
 	if (!route) return;
 
+	// Shorter name in the header only. Page titles keep the full site title,
+	// which Starlight has already put in the head at this point.
+	route.siteTitle = 'Giskard Docs';
+
 	const pathname = context.url.pathname ?? '/';
 	const currentSection = getCurrentSection(pathname);
 
