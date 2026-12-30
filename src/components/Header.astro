@@ -25,7 +25,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 
 <style>
 	.header {
-		gap: 2rem;
+		gap: 1.5rem;
 		justify-content: flex-start;
 		align-items: center;
 		height: 100%;
@@ -34,9 +34,13 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 
     .logo-container {
         flex-shrink: 0;
-        /* Aligns the menu start with the sidebar border */
-        /* Formula: sidebar-width - header-padding - gap */
-        width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - 2rem);
+    }
+
+    /* On wide screens the section links start where the menu column ends */
+    @media (min-width: 72rem) {
+        .logo-container {
+            width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - 1.5rem);
+        }
     }
 
     .nav-links {
@@ -84,8 +88,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
         flex-grow: 1;
         display: flex;
         justify-content: flex-end;
-        margin-left: 2rem;
-        margin-right: 2rem;
+        min-width: 0;
     }
 
     @media (max-width: 50rem) {
@@ -100,12 +103,15 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
         justify-content: flex-start !important;
     }
 
-    @media (max-width: 50rem) {
+    /* Below 58rem there is no room for the full search field: show the icon only */
+    @media (max-width: 58rem) {
         .search-container :global(button) {
+            width: 2.5rem;
             padding: 0 !important;
             justify-content: center !important;
         }
 
+        .search-container :global(button kbd),
         .search-container :global(button span) {
             display: none !important;
         }
