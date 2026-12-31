@@ -3,6 +3,22 @@ title: "Prompt presets"
 description: "Manage the prompt presets of a project: reusable persona and behaviour templates that Giskard Hub uses to generate business-specific scenarios."
 ---
 
-import ToBeDetermined from "../../../../../components/ToBeDetermined.astro";
+A prompt preset is a description and a set of rules that the Hub uses to generate a dataset. To learn how to write one and generate scenarios from it, see [Generate prompt preset scenarios](/hub/ui/datasets/prompt-preset).
 
-<ToBeDetermined />
+This page is where you manage the project's collection of prompt presets, shared by all its agents. To open it, go to [Project settings](/hub/administration/projects/settings), then **Prompt presets**.
+
+## Create a prompt preset
+
+1. Click **Add prompt preset**.
+2. Enter a **Name** (at least 3 characters) and a **Description**, then add as many **Rules** as you need.
+3. To see how the preset renders, select an **Agent**, then click **Test prompt preset**.
+4. Click **Create**.
+
+You can also create a preset while generating a dataset, with the **+** card in the list of presets. It is saved to the same collection.
+
+## Edit or delete a prompt preset
+
+Open the menu on the preset's card:
+
+- **Edit** changes its name, description or rules.
+- **Delete** removes it from the project. This can't be undone.

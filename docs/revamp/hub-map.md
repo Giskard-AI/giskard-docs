@@ -66,7 +66,7 @@ For each legacy page, or each section of a mixed page, it says where the content
 | `/hub/ui/datasets` | Whole page | `/hub/datasets` | ENG-2405 | |
 | `/hub/ui/datasets/import` | Whole page | `/hub/datasets/import` | ENG-2405 | |
 | `/hub/ui/datasets/knowledge-base` | Whole page | `/hub/datasets/generate-from-knowledge-base` | ENG-2405 | |
-| `/hub/ui/datasets/prompt-preset` | Whole page | `/hub/datasets/generate-from-business-rules` | ENG-2405 | The app says "prompt preset", the new tree says "business rules": explain the link. ENG-2403 copies the advice on creating a preset to `/hub/administration/projects/prompt-presets`: remove it here and link to that page |
+| `/hub/ui/datasets/prompt-preset` | Whole page | `/hub/datasets/generate-from-business-rules` | ENG-2405 | The app says "prompt preset", the new tree says "business rules": explain the link. Keeps the advice on writing a preset. `/hub/administration/projects/prompt-presets` (ENG-2403) only manages the collection and links here: update that link, and link back to it for editing and deleting |
 | `/hub/ui/datasets/manual` | Create manual scenarios from a dataset | `/hub/datasets/write-scenarios` | ENG-2405 | |
 | `/hub/ui/datasets/manual` | Create manual scenarios from the red teaming playground | `/hub/datasets/write-scenarios` | ENG-2405 | |
 
