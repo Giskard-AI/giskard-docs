@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-**Tasks** are a lightweight issue tracker built into the Hub. When an evaluation or scan surfaces a problem, you can create a task to track the fix, assign it to a team member, and mark it as resolved, all from the SDK. You can also manage tasks from the [Hub UI task management page](/hub/ui/annotate/task-management).
+**Tasks** are a lightweight issue tracker built into the Hub. When an evaluation or scan surfaces a problem, you can create a task to track the fix, assign it to a team member, and mark it as resolved, all from the SDK. You can also manage tasks from the [Hub UI task management page](/hub/collaboration/tasks).
 
 ## Create a task
 

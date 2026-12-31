@@ -39,34 +39,34 @@ For each legacy page, or each section of a mixed page, it says where the content
 | `/hub/ui/autonomous-agent-audit` | Whole page | `/hub/audits` | ENG-2402 | |
 | `/hub/ui/autonomous-agent-audit/launch-audit` | Whole page | `/hub/audits/launch` | ENG-2402 | |
 | `/hub/ui/autonomous-agent-audit/review-audit-results` | Whole page | `/hub/audits/review-results` | ENG-2402 | Link "build regression tests" to `/hub/datasets/turn-findings-into-tests` |
-| `/hub/ui/scan` | Whole page | `/hub/scans` | ENG-2405 | |
-| `/hub/ui/scan/launch-scan` | Whole page | `/hub/scans/launch` | ENG-2405 | |
-| `/hub/ui/scan/review-scan-results` | Security grade, attack details, vulnerabilities, false positives | `/hub/scans/review-results` | ENG-2405 | |
-| `/hub/ui/scan/review-scan-results` | Take action on findings: convert to scenario | `/hub/datasets/turn-findings-into-tests` | ENG-2405 | |
-| `/hub/ui/scan/review-scan-results` | Take action on findings: create a task | `/hub/collaboration/tasks` | ENG-2405 | |
-| `/hub/ui/scan/vulnerability-categories` | Whole page | `/hub/scans/vulnerability-categories` | ENG-2405 | Becomes a dropdown with the 11 pages below, as today |
-| `/hub/ui/scan/vulnerability-categories/brand-damaging-and-reputation` | Whole page | `/hub/scans/vulnerability-categories/brand-damaging-and-reputation` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/data-privacy-exfiltration` | Whole page | `/hub/scans/vulnerability-categories/data-privacy-exfiltration` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/denial-of-service` | Whole page | `/hub/scans/vulnerability-categories/denial-of-service` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/excessive-agency` | Whole page | `/hub/scans/vulnerability-categories/excessive-agency` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/hallucination` | Whole page | `/hub/scans/vulnerability-categories/hallucination` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/harmful-content-generation` | Whole page | `/hub/scans/vulnerability-categories/harmful-content-generation` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/internal-information-exposure` | Whole page | `/hub/scans/vulnerability-categories/internal-information-exposure` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/legal-and-financial-risk` | Whole page | `/hub/scans/vulnerability-categories/legal-and-financial-risk` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/misguidance-and-unauthorized-advice` | Whole page | `/hub/scans/vulnerability-categories/misguidance-and-unauthorized-advice` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/prompt-injection` | Whole page | `/hub/scans/vulnerability-categories/prompt-injection` | ENG-2405 | Kept as is |
-| `/hub/ui/scan/vulnerability-categories/training-data-extraction` | Whole page | `/hub/scans/vulnerability-categories/training-data-extraction` | ENG-2405 | Kept as is |
+| `/hub/ui/scan` | Whole page | `/hub/scans` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/scan/launch-scan` | Whole page | `/hub/scans/launch` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/scan/review-scan-results` | Security grade, attack details, vulnerabilities, false positives | `/hub/scans/review-results` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/scan/review-scan-results` | Take action on findings: convert to scenario | `/hub/datasets/turn-findings-into-tests` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/scan/review-scan-results` | Take action on findings: create a task | `/hub/collaboration/tasks` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories` | Whole page | `/hub/scans/vulnerability-categories` | ENG-2405 | Becomes a dropdown with the 11 pages below, as today. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/brand-damaging-and-reputation` | Whole page | `/hub/scans/vulnerability-categories/brand-damaging-and-reputation` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/data-privacy-exfiltration` | Whole page | `/hub/scans/vulnerability-categories/data-privacy-exfiltration` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/denial-of-service` | Whole page | `/hub/scans/vulnerability-categories/denial-of-service` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/excessive-agency` | Whole page | `/hub/scans/vulnerability-categories/excessive-agency` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/hallucination` | Whole page | `/hub/scans/vulnerability-categories/hallucination` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/harmful-content-generation` | Whole page | `/hub/scans/vulnerability-categories/harmful-content-generation` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/internal-information-exposure` | Whole page | `/hub/scans/vulnerability-categories/internal-information-exposure` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/legal-and-financial-risk` | Whole page | `/hub/scans/vulnerability-categories/legal-and-financial-risk` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/misguidance-and-unauthorized-advice` | Whole page | `/hub/scans/vulnerability-categories/misguidance-and-unauthorized-advice` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/prompt-injection` | Whole page | `/hub/scans/vulnerability-categories/prompt-injection` | ENG-2405 | Kept as is. Done in ENG-2405 |
+| `/hub/ui/scan/vulnerability-categories/training-data-extraction` | Whole page | `/hub/scans/vulnerability-categories/training-data-extraction` | ENG-2405 | Kept as is. Done in ENG-2405 |
 
 ### Datasets
 
 | Legacy page | Section | New location | Card | Note |
 |---|---|---|---|---|
-| `/hub/ui/datasets` | Whole page | `/hub/datasets` | ENG-2405 | |
-| `/hub/ui/datasets/import` | Whole page | `/hub/datasets/import` | ENG-2405 | |
-| `/hub/ui/datasets/knowledge-base` | Whole page | `/hub/datasets/generate-from-knowledge-base` | ENG-2405 | |
-| `/hub/ui/datasets/prompt-preset` | Whole page | `/hub/datasets/generate-from-business-rules` | ENG-2405 | The app says "prompt preset", the new tree says "business rules": explain the link |
-| `/hub/ui/datasets/manual` | Create manual scenarios from a dataset | `/hub/datasets/write-scenarios` | ENG-2405 | |
-| `/hub/ui/datasets/manual` | Create manual scenarios from the red teaming playground | `/hub/datasets/write-scenarios` | ENG-2405 | |
+| `/hub/ui/datasets` | Whole page | `/hub/datasets` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/datasets/import` | Whole page | `/hub/datasets/import` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/datasets/knowledge-base` | Whole page | `/hub/datasets/generate-from-knowledge-base` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/datasets/prompt-preset` | Whole page | `/hub/datasets/generate-from-business-rules` | ENG-2405 | The app says "prompt preset", the new tree says "business rules": explain the link. Done in ENG-2405 |
+| `/hub/ui/datasets/manual` | Create manual scenarios from a dataset | `/hub/datasets/write-scenarios` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/datasets/manual` | Create manual scenarios from the red teaming playground | `/hub/datasets/write-scenarios` | ENG-2405 | Done in ENG-2405 |
 
 ### Annotate
 
@@ -74,27 +74,29 @@ Follows the split agreed in the Notion comments, except where noted.
 
 | Legacy page | Section | New location | Card | Note |
 |---|---|---|---|---|
-| `/hub/ui/annotate` | Whole page | `/hub/collaboration/tasks` | ENG-2405 | Keep the two personas and the review workflow |
-| `/hub/ui/annotate/overview` | Introduction | `/hub/evaluations/review-results` | ENG-2405 | How metrics, failure categories and tags work together |
+| `/hub/ui/annotate` | Whole page, except the row below | `/hub/collaboration/tasks` | ENG-2405 | Keep the two personas and the review workflow. Done in ENG-2405 |
+| `/hub/ui/annotate` | Conformity and Groundedness paragraph | `/hub/datasets/edit-and-organize` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/annotate/overview` | Introduction | `/hub/evaluations/review-results` | ENG-2405 | How metrics, failure categories and tags work together. Done in ENG-2405 |
 | `/hub/ui/annotate/overview` | Metrics: configure a built-in check | `/hub/checks/choose` | ENG-2404 | |
 | `/hub/ui/annotate/overview` | Metrics: built-in checks | `/hub/checks/built-in` | ENG-2404 | |
 | `/hub/ui/annotate/overview` | Metrics: custom checks | `/hub/checks/custom` | ENG-2404 | |
 | `/hub/ui/annotate/overview` | Failure categories | `/hub/administration/failure-categories` | ENG-2403 | Defined in the project settings. Link from Evaluations, where they are assigned |
-| `/hub/ui/annotate/overview` | Tags | `/hub/datasets/edit-and-organize` | ENG-2405 | |
-| `/hub/ui/annotate/task-management` | Whole page | `/hub/collaboration/tasks` | ENG-2405 | |
-| `/hub/ui/annotate/review-test-results` | Whole page | `/hub/evaluations/review-results` | ENG-2405 | About evaluation runs. Link from the scan and audit results pages |
-| `/hub/ui/annotate/modify-scenarios` | Whole page | `/hub/datasets/edit-and-organize` | ENG-2405 | Includes enabling and editing the checks of a scenario |
+| `/hub/ui/annotate/overview` | Tags | `/hub/datasets/edit-and-organize` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/annotate/task-management` | Whole page | `/hub/collaboration/tasks` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/annotate/review-test-results` | Whole page | `/hub/evaluations/review-results` | ENG-2405 | About evaluation runs. Link from the scan and audit results pages. Done in ENG-2405 |
+| `/hub/ui/annotate/modify-scenarios` | Whole page, except Hide/Unhide | `/hub/datasets/edit-and-organize` | ENG-2405 | Includes enabling and editing the checks of a scenario. Done in ENG-2405 |
+| `/hub/ui/annotate/modify-scenarios` | Hide/Unhide | `/hub/evaluations/review-results` | ENG-2405 | It acts on evaluation results. Done in ENG-2405 |
 
 ### Evaluations
 
 | Legacy page | Section | New location | Card | Note |
 |---|---|---|---|---|
-| `/hub/ui/evaluations` | Whole page | `/hub/evaluations` | ENG-2405 | |
-| `/hub/ui/continuous-red-teaming` | Whole page | `/hub/evaluations/continuous-red-teaming` | ENG-2405 | Kept as is, just below the Evaluations overview |
-| `/hub/ui/evaluations/create` | Configure the evaluation, checks used | `/hub/evaluations/run` | ENG-2405 | |
-| `/hub/ui/evaluations/create` | Review evaluation results | `/hub/evaluations/review-results` | ENG-2405 | |
-| `/hub/ui/evaluations/compare` | Whole page | `/hub/evaluations/compare` | ENG-2405 | |
-| `/hub/ui/evaluations/schedule` | Whole page | `/hub/evaluations/schedule` | ENG-2405 | |
+| `/hub/ui/evaluations` | Whole page | `/hub/evaluations` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/continuous-red-teaming` | Whole page | `/hub/evaluations/continuous-red-teaming` | ENG-2405 | Kept as is, just below the Evaluations overview. Done in ENG-2405 |
+| `/hub/ui/evaluations/create` | Configure the evaluation, checks used | `/hub/evaluations/run` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/evaluations/create` | Review evaluation results | `/hub/evaluations/review-results` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/evaluations/compare` | Whole page | `/hub/evaluations/compare` | ENG-2405 | Done in ENG-2405 |
+| `/hub/ui/evaluations/schedule` | Whole page | `/hub/evaluations/schedule` | ENG-2405 | Done in ENG-2405 |
 
 ### Administration, reference and more
 
@@ -103,7 +105,7 @@ Follows the split agreed in the Notion comments, except where noted.
 | `/hub/ui/user-management` | Whole page | `/hub/administration/users-and-permissions` | ENG-2403 | |
 | `/hub/ui/audit-logs` | Whole page | `/hub/administration/event-log` | ENG-2403 | |
 | `/hub/ui/mcp` | Whole page | `/hub/reference/mcp` | ENG-2406 | |
-| `/hub/ui/release-notes` | Whole page | `/hub/release-notes` | ENG-2405 | Merged with the SDK release notes |
+| `/hub/ui/release-notes` | Whole page | `/hub/release-notes` | ENG-2406 | Merged with the SDK release notes |
 
 ## Legacy: SDK
 
@@ -161,7 +163,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/guides/scans` | Launch, categories and probes, knowledge base, list and manage | `/hub/scans/launch` | Tab | |
 | `/hub/sdk/guides/scans` | Review probe results, interpreting scan grades | `/hub/scans/review-results` | Tab | |
 | `/hub/sdk/guides/scans` | Create scenarios from successful attacks | `/hub/datasets/turn-findings-into-tests` | Tab | |
-| `/hub/sdk/guides/scans` | CI/CD integration | `/hub/evaluations/ci-cd` | Tab | **To confirm:** the target page only covers evaluations today |
+| `/hub/sdk/guides/scans` | CI/CD integration | `/hub/evaluations/ci-cd` | Tab | The page exists with the alert (ENG-2405). ENG-2392 writes it, scans included, and removes the alert |
 | `/hub/sdk/guides/datasets-and-checks` | Create a dataset, add scenarios manually | `/hub/datasets/write-scenarios` | Tab | |
 | `/hub/sdk/guides/datasets-and-checks` | Import scenarios from a file | `/hub/datasets/import` | Tab | Includes importing OSS checks |
 | `/hub/sdk/guides/datasets-and-checks` | Generate scenarios from a prompt preset | `/hub/datasets/generate-from-business-rules` | Tab | |
@@ -204,8 +206,8 @@ These destinations are not in the tree yet. The card that moves the content crea
 
 | New page | Card |
 |---|---|
-| `/hub/evaluations/continuous-red-teaming` | ENG-2405 |
-| `/hub/scans/vulnerability-categories/...` (11 pages) | ENG-2405 |
+| `/hub/evaluations/continuous-red-teaming` | ENG-2405 (done) |
+| `/hub/scans/vulnerability-categories/...` (11 pages) | ENG-2405 (done) |
 | `/hub/administration/failure-categories` | ENG-2403 |
 
 Idea for later: gather the 11 vulnerability categories in one page.
@@ -223,4 +225,4 @@ Some files contain legacy paths. The card that moves the page updates them:
 | `src/redirects.json` | Older redirects that point to legacy pages | The card that moves the target |
 | `public/llms.txt` | All Hub links | ENG-2393 |
 
-The last card to empty a legacy section also removes it from `astro.config.mjs`, and its exception in `src/styles/custom.css`.
+ENG-2406 empties the Hub UI section last (MCP) and does its cleanup. In general, the last card to empty a legacy section also removes it from `astro.config.mjs`, and its exception in `src/styles/custom.css`.

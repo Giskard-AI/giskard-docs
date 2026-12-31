@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-An **Evaluation** runs an agent against all scenarios in a dataset, applies the configured checks to each response, and produces a per-scenario result. You can also run and review evaluations from the [Hub UI evaluations page](/hub/ui/evaluations).
+An **Evaluation** runs an agent against all scenarios in a dataset, applies the configured checks to each response, and produces a per-scenario result. You can also run and review evaluations from the [Hub UI evaluations page](/hub/evaluations).
 
 ## Remote evaluations
 

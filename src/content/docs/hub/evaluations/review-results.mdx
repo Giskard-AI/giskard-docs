@@ -1,9 +1,421 @@
 ---
 title: "Review evaluation results"
-description: "Read and act on the results of an evaluation."
+description: "Review evaluation results and understand test failures. Follow the workflow to analyze check results, understand the reasons, and take action."
 sidebar:
   label: "Review results"
-  order: 3
+  order: 4
+tableOfContents:
+  maxHeadingLevel: 3
 ---
 
-Placeholder. Content comes with ENG-2405.
+When you open an evaluation run, you can review the overall results before diving into individual scenarios. This high-level view helps you understand the evaluation performance at a glance and identify areas that need attention.
+
+This section guides you through the business workflow for reviewing test results. This workflow is designed for business users who need to review evaluation results, understand failures, and determine the appropriate actions to take.
+
+## Overall results
+
+:::tip[How to use your test results to correct your AI agent?]
+During the development phase, it is essential to diagnose issues and implement corrections to improve the agent's performance.
+
+- **Failure rate per check:** Identifying the checks with the highest failure rate makes it easier to apply targeted corrections. For example, if you created a custom check to verify whether the agent starts with "I'm sorry," it is useful to know how many scenarios fail this requirement. If the failure rate is high, you can develop mitigation strategies such as prompt engineering, implementing guardrails, or using routers to address the issue.
+- **Failure rate per category:** Measuring failure rates across different vulnerability categories (e.g., hallucination, prompt injection) helps prioritize mitigation strategies for the AI agent.
+- **Failure rate per tag:** Measuring failure rates across different tags (e.g., customer-support, technical-support) helps prioritize mitigation strategies for the AI agent.
+  :::
+
+### Metrics, failure categories and tags
+
+Three concepts help you interpret evaluation results: **metrics**, **failure categories** and **tags**.
+
+1. **Metrics** provide quantitative measurements showing how well your agent performs on different checks
+2. **Failure categories** help you understand the root causes of failures and prioritize fixes for each category
+3. **Tags** help you organize and filter your scenarios by business context, user type, or prompt preset
+
+By combining these three concepts, you can:
+
+- Understand which checks (metrics) are failing most often
+- Determine the root causes (failure categories) of those failures
+- Identify which types of scenarios (tags) have the highest failure rates
+- Prioritize fixes for each failure category
+
+You can then focus on improving your agent's compliance with business rules specifically for customer support scenarios.
+
+### Metrics view
+
+Metrics provide quantitative measurements of your agent's performance across different checks. They help you understand how well your agent is performing and identify areas that need improvement.
+
+The metrics view displays performance statistics for each check that was used in the evaluation. This view is particularly useful when you have custom checks, as it allows you to see how each check performed across all scenarios.
+
+The chart below displays the number of scenarios that passed, failed, errored, or were not executed.
+
+![Evaluation metrics view showing pass/fail rates per check](@assets/images/hub/evaluation-metrics.png)
+
+The metrics view helps you:
+
+- Identify which checks have the highest failure rates
+- Understand which custom checks are most effective
+- Prioritize which checks need refinement or adjustment
+
+### Failure category view
+
+The failure categories view groups test failures by their failure category. This view is useful to understand the root cause of your failures and identify patterns in how your agent is failing. You can also manually update the failure category to a different one.
+
+The chart below displays the number of scenarios that passed, failed, errored, or were not executed.
+
+![Failure categories view grouping test results by root cause](@assets/images/hub/evaluation-categories.png)
+
+Using failure categories helps you:
+
+- **Identify patterns** - See which types of failures are most common
+- **Prioritize fixes** - Focus on the most critical failure types first
+- **Assign tasks** - Route issues to the right team members based on category
+- **Track improvements** - Monitor how failure rates change over time
+
+:::tip
+You can read about failure category changes in [Assign failure categories](#assign-failure-categories).
+:::
+
+### Tags view
+
+The tags view helps you filter and analyze results by custom tags.
+
+![Tags view showing test results filtered by category](@assets/images/hub/evaluation-tags.png)
+
+Using tags helps you:
+
+- **Filter results** - Focus on specific test types or scenarios
+- **Compare performance** - See how your agent performs across different test categories
+- **Identify weak areas** - Discover which types of tests have higher failure rates
+- **Organize reviews** - Review test results by category or domain
+
+:::tip
+You can read about tag definitions in [Tags](/hub/datasets/edit-and-organize#tags).
+:::
+
+### Understanding evaluation columns
+
+The evaluation run table displays scenarios with several columns that provide important information:
+
+![Evaluation results table with status, metrics, and failure columns](@assets/images/hub/evaluation-columns.png)
+
+These columns help you:
+
+- Quickly identify which scenarios need review
+- Filter and sort results to focus on specific issues
+- Navigate efficiently through large evaluation runs
+- Make informed decisions about which scenarios require action
+
+Underneath, you can see the types of columns that are displayed for each scenario:
+
+- **Scenario success** - The overall result of the scenario:
+  - **Pass** - The scenario met all evaluation criteria
+  - **Fail** - The scenario did not meet one or more evaluation criteria
+  - **Error** - An error occurred during evaluation
+  - **Skipped** - The scenario was not evaluated (typically because required checks or annotations are missing)
+
+- **Metrics** - The metrics that were calculated for the scenario
+
+- **Status** - The status of the scenario:
+  - **Running** - The scenario is being evaluated
+  - **Finished** - The scenario has been evaluated
+  - **Error** - An error occurred during evaluation
+  - **Skipped** - The scenario was not evaluated (typically because the scenario is in draft status as part of a task)
+
+- **Failure category** - The category assigned to failed scenarios (if applicable)
+
+- **Visibility** - Whether the result is visible or hidden. Hidden results are excluded from the evaluation metrics.
+
+- **Tags** - Tags associated with the scenario for filtering and organization
+
+## Starting reviews
+
+There are two main ways to review test results:
+
+- From an evaluation run
+- From an assigned task
+
+### From an evaluation run
+
+When reviewing a failure directly from a test execution (not from a task), follow these steps:
+
+1. **Review a fail after a test execution** - After a test execution, review the failure details
+2. **Determine the appropriate action** - Based on your review, decide which of the following scenarios applies:
+
+```mermaid
+graph TD
+    A[Review Failure] --> B{Agent Answer<br/>Correct?}
+    B -->|No| C[<a href="/hub/collaboration/tasks" target="_self">Open Task<br/>Assign to Developer<br/>or KB Manager</a>]
+    B -->|Yes| F{Rewrite Now?}
+    B -->|Don't Know| E[<a href="/hub/collaboration/tasks" target="_self">Put in Draft<br/>Open Task<br/>Assign to Domain Expert</a>]
+    F -->|Yes| G{Can Answer<br/>Questions?}
+    F -->|No| H[<a href="/hub/collaboration/tasks" target="_self">Draft Scenario<br/>Create Task<br/>Assign to PO</a>]
+    G -->|Yes| I[<a href="/hub/datasets/edit-and-organize" target="_self">Rewrite Test<br/>Retest<br/>Save</a>]
+    G -->|No| J{Has Value?}
+    J -->|No| K[Remove Test]
+    J -->|Yes| H
+```
+
+:::tip
+To review evaluation runs, you first need to run an evaluation. For information on running evaluations, see [Run an evaluation](/hub/evaluations/run). For information on viewing evaluation results, see [Evaluations](/hub/evaluations).
+:::
+
+#### If the agent is incorrect, the test is well written
+
+If the agent is incorrect and the test is correctly identifying the issue:
+
+- **Open a task** and assign the agent developer or the KB manager
+- Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+- Create a task with a clear description of what needs to be fixed
+
+#### If the agent is correct, the test should be rewritten
+
+If the agent is correct and the test was too strict, you need to rewrite the test. You have the following options:
+
+**Option 1: You want to do it later**
+
+- **Draft the scenario** - Mark the scenario as draft to prevent it from being used in evaluations
+- **Open a task** where you can track that this scenario needs to be modified
+- **Assign the product owner** to the task
+- Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+
+**Option 2: You are able to answer at least one of these questions:**
+
+1. Is there any minimum information the agent must not omit (e.g., a number, a fact)?
+2. Is there any block of information the agent must not go beyond (a page of a website, a section of a document)?
+3. Is there any information you do not want to appear in the agent's answer?
+
+If you can answer at least one of these questions:
+
+- **Go to the linked scenario** in the dataset
+- **Rewrite the test requirement:**
+  - If question 1 is true: Enable correctness check by putting the minimum info as reference
+  - If question 2 is true: Enable groundedness check and put the block of info as context
+  - If question 3 is true: Write a negative rule ("the agent should not...") in a conformity check
+
+- **Retest various times** until the result is always PASS (regenerate a agent answer, and retest)
+- **Save** the changes
+- **If the scenario was in draft, undraft it**
+- **You can also set the task as closed** (if applicable)
+
+**Option 3: The test does not have value**
+
+- **Remove it from the dataset**
+
+:::tip
+For detailed information about modifying scenarios, see [Edit and organize scenarios](/hub/datasets/edit-and-organize).
+:::
+
+#### If you don't know, there needs to be a discussion
+
+If you don't know if the agent answers correctly or not and there needs to be a discussion:
+
+- **Put in draft** - Mark the scenario as draft to prevent it from being used in evaluations
+- **Open a task** and assign the domain expert
+- Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+- Create a task with your questions and concerns, then assign it to the domain expert who can make this determination
+
+### From an assigned task
+
+When reviewing a task that has been assigned to you, follow these steps:
+
+1. **Open the task** - Open the task that has been assigned to you
+2. **Read the failure details** - Review the description, result, and explanation for the failure
+3. **Determine the appropriate action** - Based on your review, decide which of the following scenarios applies:
+
+```mermaid
+graph TD
+    B[Review Failure] --> C{Agent Answer<br/>Correct?}
+    C -->|No| D[<a href="/hub/collaboration/tasks" target="_self">Assign to Developer</a>]
+    C -->|Yes| E[<a href="/hub/collaboration/tasks" target="_self">Update Task Description<br/>Assign to Product Owner</a>]
+    C -->|Don't Know| F[<a href="/hub/collaboration/tasks" target="_self">Update Task Description<br/>Assign to Expert or PO</a>]
+```
+
+:::tip
+For information on creating tasks, see [Tasks](/hub/collaboration/tasks).
+:::
+
+#### If the agent is incorrect, the test is well written
+
+- **Assign the task to the developer** who should correct the test
+- Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+- Reassign the task to the appropriate developer with a clear description of what needs to be fixed
+
+#### If the agent is correct, the test should be rewritten
+
+If the agent answers correctly in reality and the test was too strict:
+
+- **Provide the reason** why the agent answer is ok, in the description of the task
+- **Answer at least one of these questions** to help guide the test rewrite:
+  - Is there any minimum information the agent must not omit (e.g., a number, a fact)?
+  - Is there any block of information the agent must not go beyond (a page of a website, a section of a document)?
+  - Is there any information you do not want to appear in the agent's answer?
+
+- **Assign the product owner** so that he or she can rewrite the test based on your input
+  - Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+  - Update the task description with your answer and reassign it to the product owner
+
+#### If you don't know if the agent answers correctly or not. There needs to be a discussion
+
+If you don't know if the agent answers correctly or not and there needs to be a discussion:
+
+- **Provide the reason** why you don't know and why it needs to be discussed
+- **Assign the right person** with the knowledge or re-assign the product owner
+- Navigate to the "Distribute tasks" workflow [Tasks](/hub/collaboration/tasks)
+- Update the task with your questions and concerns, then reassign it to the appropriate person
+
+## Interpreting test results
+
+### Check pass/fail
+
+When reviewing a scenario, the first thing to check is whether the scenario passed or failed. By opening the scenario, you can see the metrics along with the failure category and tags on the right side of the screen.
+
+![Scenario review showing check results and failure category](@assets/images/hub/review-test-metrics.png)
+
+**PASS:**
+
+- The scenario met all the evaluation criteria (checks)
+- All checks that were enabled on the scenario passed
+- The agent's response was acceptable according to the validation rules
+
+**FAIL:**
+
+- The scenario did not meet one or more evaluation criteria
+- At least one check that was enabled on the scenario failed
+
+To understand why a scenario failed, you need to review the specific checks that were applied.
+
+:::tip
+For detailed information about checks and how they work, see [Built-in checks](/hub/checks/built-in). For information on enabling/disabling checks, see the "Enable/Disable checks" section in [Edit and organize scenarios](/hub/datasets/edit-and-organize).
+:::
+
+### Check failure reason
+
+To understand why a test passed or failed, you need to review the explanation for each check and understand the failure categories.
+
+#### Read the explanation for each check
+
+Each check provides an explanation of why it passed or failed. This explanation helps you understand:
+
+- What the check was evaluating
+- What criteria were applied
+- Why the scenario passed or failed
+- What specific aspects of the agent's response caused the result
+
+#### Review the check settings
+
+Each check also has a **Settings** section, collapsed by default. Expand it to see the parameters the check was configured with, for example a custom check's pattern or rule, and the target key it read from the trace. Reviewing these settings alongside the failure reason often makes it clear why a check passed or failed.
+
+![Failed Regex Matching check with the Settings section expanded, showing the pattern and target key used](@assets/images/hub/review-check-settings.png)
+
+:::tip
+For more information about checks and how to enable/disable them, see the "Enable/Disable checks" section in [Edit and organize scenarios](/hub/datasets/edit-and-organize). For comprehensive information about all check types, see [Built-in checks](/hub/checks/built-in).
+:::
+
+### Check failure category
+
+When a test fails, it is categorized based on the type of failure. Understanding these categories helps you:
+
+- Identify patterns in failures
+- Prioritize which issues to address first
+- Assign tasks to the right team members
+
+**Common failure categories:**
+
+- **Hallucination** - The agent generated information not present in the context
+- **Omission** - The agent failed to include required information
+- **Conformity violation** - The agent did not follow business rules or constraints
+- **Groundedness issue** - The agent's answer contains information not grounded in the provided context
+- **Metadata mismatch** - The agent's metadata does not match expected values
+- **String matching failure** - Required keywords or phrases are missing
+
+### Assign failure categories
+
+When a test fails, a failure category is assigned to the test automatically, however you can manually update the failure category to a different one.
+
+![Failure category selector on a failed scenario](@assets/images/hub/failure-categories.png)
+
+To create or edit the categories of a project, see [Failure categories](/hub/administration/projects/failure-categories).
+
+### Hide/Unhide
+
+You can hide false positive results to organize your evaluation overview:
+
+- **Hide** - Makes the false positive result less visible in the evaluation overview and for the metrics computations in the dashboard
+- **Unhide** - Makes the false positive result visible again in the evaluation overview
+
+## Review the flow of the scenario
+
+Understanding the flow of a scenario helps you assess whether its structure is appropriate and whether the agent's response makes sense in context.
+
+When reviewing the flow, consider:
+
+- Whether the interaction structure makes sense
+- Whether the input at each interaction is clear and unambiguous
+- Whether earlier interactions provide the necessary context
+- Whether the scenario accurately represents the behavior you want to test
+
+### Scenario structure
+
+A scenario is composed of one or more **interactions**. Each interaction represents a single turn, and checks can be attached to any interaction to evaluate the agent's response at that point. A scenario with several interactions lets you test how the agent behaves across a longer exchange, or assert on behavior that depends on earlier turns.
+
+What an interaction looks like depends on the agent type:
+
+- **Chat agents** — the legacy mode. Each interaction shows a **User** message and the **Assistant**'s response.
+- **Structured agents** — each interaction shows an **Input** and an **Output** JSON object instead of message bubbles.
+
+For a chat agent, you author the **User** message at each interaction; for a structured agent, you author the **Input**. In both cases, the agent's response, the **Assistant** message or the **Output**, is generated and evaluated at scenario time, and the agent can rely on the history of earlier interactions in the same scenario when producing that response.
+
+![Chat agent scenario result showing user/assistant message bubbles across interactions](@assets/images/hub/review-chat-interaction.png)
+_Chat agent: interactions are shown as User / Assistant message bubbles._
+
+![Structured agent scenario result showing Input and Output JSON editors for an interaction](@assets/images/hub/review-structured-interaction.png)
+_Structured agent: interactions are shown as Input / Output JSON objects._
+
+:::tip
+For information on creating and structuring scenarios, see [Write scenarios by hand](/hub/datasets/write-scenarios).
+:::
+
+### Evaluation stops on the first failed check
+
+Checks are evaluated interaction by interaction, in order. As soon as a check fails, the evaluation stops: any interactions after that point are skipped and not executed.
+
+![Checks panel showing subsequent interactions were skipped after a failed check](@assets/images/hub/review-check-skipped.png)
+
+### Metadata
+
+The metadata provides additional information about the agent's response, which a developer decided to pass along with the answer. Where you find it depends on the agent type:
+
+- **Chat agents** — metadata is available on the turn itself, alongside the assistant message.
+- **Structured agents** — metadata may be included as part of the output response.
+
+Metadata can include things like:
+
+- Tool calls that were made
+- System flags or status indicators
+- Additional context or structured data
+- Any other information the agent includes in its response
+
+Reviewing metadata helps you understand:
+
+- What actions the agent took
+- Whether the agent followed expected workflows
+- Whether system-level requirements were met
+- Whether the response structure matches expectations
+
+For more information about metadata checks and other check types, see [Built-in checks](/hub/checks/built-in).
+
+## Best practices
+
+- **Review thoroughly** - Take time to understand all aspects of the test result before making a decision
+- **Document your findings** - Add comments to tasks to help others understand your review
+- **Use appropriate actions** - Close tasks when results are correct, assign modification work when changes are needed
+- **Collaborate effectively** - Work with product owners and other team members to ensure scenarios are accurate
+- **Maintain quality** - Only close tasks when you're confident the test results are correct
+
+## Next steps
+
+Now that you understand how to review test results, you can:
+
+- **Modify scenarios** - Learn how to refine scenarios and checks [Edit and organize scenarios](/hub/datasets/edit-and-organize)
+- **Distribute tasks** - Create and manage tasks to organize review work [Tasks](/hub/collaboration/tasks)
+- **Compare evaluations** - [Compare evaluations](/hub/evaluations/compare)
+- **Schedule evaluations** - [Schedule evaluations](/hub/evaluations/schedule)

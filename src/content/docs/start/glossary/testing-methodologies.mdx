@@ -25,32 +25,32 @@ AI agents and LLMs require testing approaches that go beyond traditional softwar
   />
   <LinkCard
     title="LLM Scan"
-    href="/hub/ui/scan"
+    href="/hub/scans"
     description="Giskard's automated vulnerability detection system that identifies security issues and business logic failures."
   />
   <LinkCard
     title="RAG Evaluation"
-    href="/hub/ui/datasets/knowledge-base"
+    href="/hub/datasets/generate-from-knowledge-base"
     description="A comprehensive testing framework for Retrieval-Augmented Generation systems."
   />
   <LinkCard
     title="Adversarial Testing"
-    href="/hub/ui/datasets"
+    href="/hub/datasets"
     description="Testing methodology that intentionally tries to break or exploit models using carefully crafted inputs."
   />
   <LinkCard
     title="Human-in-the-Loop"
-    href="/hub/ui/annotate"
+    href="/hub/collaboration/tasks"
     description="Combining automated testing with human expertise and judgment."
   />
   <LinkCard
     title="Regression Testing"
-    href="/hub/ui/evaluations/compare"
+    href="/hub/evaluations/compare"
     description="Ensuring that new changes don't break existing functionality."
   />
   <LinkCard
     title="Continuous Red Teaming"
-    href="/hub/ui/continuous-red-teaming"
+    href="/hub/evaluations/continuous-red-teaming"
     description="Automated, ongoing security testing that continuously monitors for new threats and vulnerabilities."
   />
 </CardGrid>
@@ -65,15 +65,15 @@ Define what you're testing and why. Identify the agent's critical use cases, the
 
 ### 2. Execution phase
 
-Run your test suite using a combination of automated and manual approaches. Start with an [automated red teaming scan](/hub/ui/scan) to establish a security baseline, then build out [test datasets](/hub/ui/datasets) covering functional, adversarial, and domain-specific scenarios. Use the [annotation workflow](/hub/ui/annotate) to assign evaluation criteria to each test case.
+Run your test suite using a combination of automated and manual approaches. Start with an [automated red teaming scan](/hub/scans) to establish a security baseline, then build out [test datasets](/hub/datasets) covering functional, adversarial, and domain-specific scenarios. Use the [annotation workflow](/hub/collaboration/tasks) to assign evaluation criteria to each test case.
 
 ### 3. Analysis phase
 
-Review [evaluation results](/hub/ui/evaluations) across metrics, failure categories, and tags to identify patterns. [Compare evaluations](/hub/ui/evaluations/compare) across agent versions to detect regressions. Focus remediation on the failure categories with the highest impact on your use case.
+Review [evaluation results](/hub/evaluations) across metrics, failure categories, and tags to identify patterns. [Compare evaluations](/hub/evaluations/compare) across agent versions to detect regressions. Focus remediation on the failure categories with the highest impact on your use case.
 
 ### 4. Remediation and continuous monitoring
 
-Address identified vulnerabilities through prompt engineering, guardrails, model selection, or knowledge base updates. Re-evaluate to verify fixes. Then [schedule automated evaluations](/hub/ui/evaluations/schedule) and enable [continuous red teaming](/hub/ui/continuous-red-teaming) so that new failures are caught as your agent, data, and models evolve.
+Address identified vulnerabilities through prompt engineering, guardrails, model selection, or knowledge base updates. Re-evaluate to verify fixes. Then [schedule automated evaluations](/hub/evaluations/schedule) and enable [continuous red teaming](/hub/evaluations/continuous-red-teaming) so that new failures are caught as your agent, data, and models evolve.
 
 ## Best practices
 
