@@ -9,7 +9,7 @@ Start an [Autonomous Agent Audit](/hub/ui/autonomous-agent-audit) to test your a
 
 ## Before you start
 
-[Create a project](/hub/ui/setup/projects) and [connect the agent](/hub/agents) you want to audit. Check that the Hub can reach the agent's endpoint.
+[Create a project](/hub/ui/setup/projects) and [connect the agent](/hub/ui/setup/agents) you want to audit. Check that the Hub can reach the agent's endpoint.
 
 ## How to launch an audit
 
