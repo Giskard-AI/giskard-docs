@@ -86,7 +86,7 @@ The shape of `input` and `output` follows the dataset schema:
 Each check is an object with an `identifier` (for example `hub_correctness`, `hub_conformity`) and an `override_spec` holding that check's configuration. Datasets exported from the Hub carry a fuller internal shape for checks and import back without changes.
 
 :::tip
-For the full list of built-in checks and how each one works, see [Available checks](/hub/ui/annotate/overview#available-checks).
+For the full list of built-in checks and how each one works, see [Built-in checks](/hub/checks/built-in).
 :::
 
 Chat example:

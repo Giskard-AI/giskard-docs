@@ -76,9 +76,10 @@ Follows the split agreed in the Notion comments, except where noted.
 |---|---|---|---|---|
 | `/hub/ui/annotate` | Whole page | `/hub/collaboration/tasks` | ENG-2405 | Keep the two personas and the review workflow |
 | `/hub/ui/annotate/overview` | Introduction | `/hub/evaluations/review-results` | ENG-2405 | How metrics, failure categories and tags work together |
-| `/hub/ui/annotate/overview` | Metrics: configure a built-in check | `/hub/checks/choose` | ENG-2404 | |
-| `/hub/ui/annotate/overview` | Metrics: built-in checks | `/hub/checks/built-in` | ENG-2404 | |
-| `/hub/ui/annotate/overview` | Metrics: custom checks | `/hub/checks/custom` | ENG-2404 | |
+| `/hub/ui/annotate/overview` | Metrics: introduction | `/hub/evaluations/review-results` | ENG-2405 | Goes with the page introduction. ENG-2405 empties the legacy page last and adds the redirect |
+| `/hub/ui/annotate/overview` | Metrics: configure a built-in check | `/hub/checks/configure` | ENG-2404 | Done in ENG-2404 |
+| `/hub/ui/annotate/overview` | Metrics: built-in checks | `/hub/checks/built-in` | ENG-2404 | Done in ENG-2404 |
+| `/hub/ui/annotate/overview` | Metrics: custom checks | `/hub/checks/custom` | ENG-2404 | Done in ENG-2404 |
 | `/hub/ui/annotate/overview` | Failure categories | `/hub/administration/failure-categories` | ENG-2403 | Defined in the project settings. Link from Evaluations, where they are assigned |
 | `/hub/ui/annotate/overview` | Tags | `/hub/datasets/edit-and-organize` | ENG-2405 | |
 | `/hub/ui/annotate/task-management` | Whole page | `/hub/collaboration/tasks` | ENG-2405 | |
@@ -91,7 +92,7 @@ Follows the split agreed in the Notion comments, except where noted.
 |---|---|---|---|---|
 | `/hub/ui/evaluations` | Whole page | `/hub/evaluations` | ENG-2405 | |
 | `/hub/ui/continuous-red-teaming` | Whole page | `/hub/evaluations/continuous-red-teaming` | ENG-2405 | Kept as is, just below the Evaluations overview |
-| `/hub/ui/evaluations/create` | Configure the evaluation, checks used | `/hub/evaluations/run` | ENG-2405 | |
+| `/hub/ui/evaluations/create` | Configure the evaluation, checks used | `/hub/evaluations/run` | ENG-2405 | The list of checks is outdated (6 checks): replace it with a link to `/hub/checks/built-in` |
 | `/hub/ui/evaluations/create` | Review evaluation results | `/hub/evaluations/review-results` | ENG-2405 | |
 | `/hub/ui/evaluations/compare` | Whole page | `/hub/evaluations/compare` | ENG-2405 | |
 | `/hub/ui/evaluations/schedule` | Whole page | `/hub/evaluations/schedule` | ENG-2405 | |
@@ -136,7 +137,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/concepts` | Agents | `/hub/agents` | Merge | |
 | `/hub/sdk/concepts` | Knowledge Bases | `/hub/agents/knowledge-bases` | Merge | |
 | `/hub/sdk/concepts` | Scans | `/hub/scans` | Merge | |
-| `/hub/sdk/concepts` | Checks | `/hub/checks` | Merge | |
+| `/hub/sdk/concepts` | Checks | `/hub/checks` | Merge | The definition and table are reused in `/hub/checks` (ENG-2404): only the leftover is to be removed |
 | `/hub/sdk/concepts` | Datasets, Scenarios | `/hub/datasets` | Merge | |
 | `/hub/sdk/concepts` | Evaluations | `/hub/evaluations` | Merge | |
 | `/hub/sdk/concepts` | Scheduled Evaluations | `/hub/evaluations/schedule` | Merge | |
@@ -167,9 +168,9 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/guides/datasets-and-checks` | Generate scenarios from a prompt preset | `/hub/datasets/generate-from-business-rules` | Tab | |
 | `/hub/sdk/guides/datasets-and-checks` | Generate scenarios from documents | `/hub/datasets/generate-from-knowledge-base` | Tab | |
 | `/hub/sdk/guides/datasets-and-checks` | Comments, list scenarios, bulk operations, tags, update and delete | `/hub/datasets/edit-and-organize` | Tab | |
-| `/hub/sdk/guides/datasets-and-checks` | Point checks at structured outputs | `/hub/checks/choose` | Tab | Coordinate with ENG-2404 |
-| `/hub/sdk/guides/datasets-and-checks` | Built-in checks | `/hub/checks/built-in` | Tab | Coordinate with ENG-2404 |
-| `/hub/sdk/guides/datasets-and-checks` | Custom checks | `/hub/checks/custom` | Tab | Coordinate with ENG-2404 |
+| `/hub/sdk/guides/datasets-and-checks` | Point checks at structured outputs | `/hub/checks/configure` | Tab | The page exists (ENG-2404): add the SDK tab |
+| `/hub/sdk/guides/datasets-and-checks` | Built-in checks | `/hub/checks/built-in` | Tab | The page exists (ENG-2404): add the SDK tab |
+| `/hub/sdk/guides/datasets-and-checks` | Custom checks | `/hub/checks/custom` | Tab | The page exists (ENG-2404): add the SDK tab |
 | `/hub/sdk/guides/evaluations` | Remote, local, upload from OSS, rerun errors, single output, list and manage | `/hub/evaluations/run` | Tab | |
 | `/hub/sdk/guides/evaluations` | Inspect results | `/hub/evaluations/review-results` | Tab | |
 | `/hub/sdk/guides/evaluations` | CI/CD integration | `/hub/evaluations/ci-cd` | Tab | |
@@ -197,6 +198,7 @@ To write from scratch:
 | `/hub/administration/credits` | ENG-2403 |
 | `/hub/reference/api` | ENG-2406 |
 | `/hub/troubleshooting` | ENG-2407 |
+| `/hub/checks/custom`, import checks from a JSON file | ENG-2404 (done) |
 
 ## Pages to add to the new tree
 

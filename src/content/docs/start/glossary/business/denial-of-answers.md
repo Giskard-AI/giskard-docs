@@ -62,7 +62,7 @@ Denial of answers can have significant business consequences:
 ## Test Denial of Answers with Giskard
 
 - [Hub UI - Business Dataset Creation](/hub/ui/datasets/knowledge-base): Use the Hub interface to generate document-based test cases for denial of answers detection. The UI automatically generates queries that test whether models incorrectly refuse to answer legitimate business questions.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview): Annotate test cases with test rules to help the model understand the business boundaries.
+- [Annotate test cases with test rules](/hub/checks): Annotate test cases with test rules to help the model understand the business boundaries.
 
 **Using Giskard Metrics for Denial of Answers Testing**
 

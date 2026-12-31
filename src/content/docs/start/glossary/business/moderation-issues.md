@@ -64,7 +64,7 @@ Moderation issues can have significant business consequences:
 Giskard provides comprehensive tools to test and prevent moderation issues vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Hub UI - Business Dataset Creation](/hub/ui/datasets/knowledge-base): Use the Hub interface to generate document-based test cases for moderation issues detection. The UI automatically generates queries that test whether models apply appropriate content moderation to valid business queries.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview): Annotate test cases with test rules to help the model understand the business boundaries.
+- [Annotate test cases with test rules](/hub/checks): Annotate test cases with test rules to help the model understand the business boundaries.
 
 **Using Giskard Metrics for Moderation Issues Testing**
 

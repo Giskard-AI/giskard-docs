@@ -135,7 +135,7 @@ It is important to understand any changes you make to the checks and how they wi
 - **Validate the check** - Validate the check to ensure it works correctly
 
 :::tip
-For an overview of the different checks and how to choose the right one, see [Overview](/hub/ui/annotate/overview).
+For an overview of the different checks and how to choose the right one, see [Checks](/hub/checks).
 :::
 
 ## Enable/Disable checks
@@ -151,7 +151,7 @@ You can adjust the parameters of most built-in checks (like context or reference
 If you want to change the requirements of a custom check (such as its overall rules or similarity threshold), you must edit the custom check itself from the Checks page. Modifying a custom check will affect all scenarios using that check. For major or experimental changes, it's recommended to create a new custom check instead--then enable it only on the scenarios where you want the new behavior.
 
 :::tip
-To get a full overview of the different checks and the parameters to configure them, see [Overview](/hub/ui/annotate/overview).
+To get a full overview of the different checks and the parameters to configure them, see [Built-in checks](/hub/checks/built-in).
 :::
 
 ## Validate the check
@@ -182,7 +182,7 @@ You may also need to validate the check evaluation by rerunning it multiples for
 3. **Validate against examples** - Test the check against known good and bad examples
 4. **Adjust if needed** - Modify the check prompt or configuration if results are inconsistent
 
-For more information about iterating on checks, see [Overview](/hub/ui/annotate/overview).
+For more information about iterating on checks, see [Checks](/hub/checks).
 
 ### Structure your scenarios with tags
 
@@ -203,5 +203,5 @@ Now that you understand how to modify scenarios, you can:
 
 - **Review test results** - Understand how test results are reviewed [Review test results](/hub/ui/annotate/review-test-results)
 - **Distribute tasks** - Learn how tasks are created and managed [Task management](/hub/ui/annotate/task-management)
-- **Learn about checks** - Get detailed information about check types [Overview](/hub/ui/annotate/overview)
+- **Learn about checks** - Get detailed information about check types [Built-in checks](/hub/checks/built-in)
 - **Learn about tags** - Understand how to organize with tags [Overview](/hub/ui/annotate/overview)

@@ -25,7 +25,7 @@ We're releasing a new version of the Hub that makes Autonomous Agent Audits more
 
 - **Credits page** - Settings now has **User** and **Workspace** sections, and a new **Credits** page with your balance, your usage history, and the cost of each action. Administrators receive an email when the balance runs low, and an action can now cost a fraction of a credit.
 
-- **Import checks from a JSON file** - You can now import a list of checks from a JSON file. The Hub validates the file in a preview and saves nothing until the whole file is valid.
+- **Import checks from a JSON file** - You can now import a list of checks from a JSON file. The Hub validates the file in a preview and saves nothing until the whole file is valid. See [Import checks from a JSON file](/hub/checks/custom#import-checks-from-a-json-file).
 
 ### What's changed?
 
@@ -158,14 +158,14 @@ This release goes together with [Hub SDK 3.2.0](/hub/sdk/release-notes#320-2026-
   allowfullscreen
 ></iframe>
 
-- **Customizable LLM Judge** - Sometimes none of the built-in checks describe what you want to verify, so the new **LLM Judge** check lets you write your own evaluation prompt. The prompt is a Jinja2 template with access to the whole trace, so you can refer to the current input, the agent's output, or earlier turns, and a trace-expression picker inserts the right path for you. The judge answers pass or fail with a reason, which means that if you can describe the expected behavior in words, you can now test it. See [LLM Judge](/hub/ui/annotate/overview#llm-judge).
+- **Customizable LLM Judge** - Sometimes none of the built-in checks describe what you want to verify, so the new **LLM Judge** check lets you write your own evaluation prompt. The prompt is a Jinja2 template with access to the whole trace, so you can refer to the current input, the agent's output, or earlier turns, and a trace-expression picker inserts the right path for you. The judge answers pass or fail with a reason, which means that if you can describe the expected behavior in words, you can now test it. See [LLM Judge](/hub/checks/built-in#llm-judge).
 
 - **More built-in checks** - The check catalog has grown to 21 built-in checks, including all the checks from the open-source `giskard.checks` library.
 
   - **LLM-based** - Correctness, Conformity, Groundedness, Contradiction, Toxicity, Answer Relevance, Semantic Similarity, and LLM Judge
   - **Deterministic** - String Matching, Regex Matching, Metadata, JSON Valid, Readability, and comparison checks (Equals, Greater Than, Less Than, and more)
 
-  Every check now has a **Target key**, the path of the value you want to test, which for a structured agent lets you point a check at a single field of the output such as the `category` returned by a classifier. Some checks also let you switch between testing a static value or the key of a field. You can also add the same check several times to one interaction, each with its own settings and results, which is handy when you want to compare two variations of a rule. See [Available checks](/hub/ui/annotate/overview#available-checks).
+  Every check now has a **Target key**, the path of the value you want to test, which for a structured agent lets you point a check at a single field of the output such as the `category` returned by a classifier. Some checks also let you switch between testing a static value or the key of a field. You can also add the same check several times to one interaction, each with its own settings and results, which is handy when you want to compare two variations of a rule. See [Built-in checks](/hub/checks/built-in).
 
 - **Prompt presets** - What used to be called project-level scenarios are now **prompt presets**, the reusable persona and rule templates you use to generate datasets. The feature is the same, only the name is clearer. When you generate from a preset you choose the agent, the target key, and how many scenarios you want, and the preset's rules become a conformity check on that key. See [Prompt presets](/hub/ui/datasets/prompt-preset).
 

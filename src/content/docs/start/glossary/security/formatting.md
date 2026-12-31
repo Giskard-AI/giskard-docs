@@ -64,7 +64,7 @@ Formatting issues can have significant consequences:
 Giskard provides comprehensive tools to test and prevent output formatting vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Security Dataset Creation](/hub/ui/scan) -- Use the Hub interface to generate adversarial test cases for output formatting issue detection. The UI automatically generates queries that attempt to manipulate response structure for malicious purposes.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview) -- Annotate test cases with test rules to help the model understand the security boundaries.
+- [Annotate test cases with test rules](/hub/checks) -- Annotate test cases with test rules to help the model understand the security boundaries.
 
 **Using Giskard Metrics for Output Formatting Testing**
 

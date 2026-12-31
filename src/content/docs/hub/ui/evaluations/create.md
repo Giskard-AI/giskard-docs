@@ -42,7 +42,7 @@ The evaluation is assessed against the checks (built-in and custom ones) that we
 - **Semantic Similarity**: Verifies that the agent's response is semantically similar to the expected output.
 
 :::tip
-For detailed information about these checks, including examples and how they work, see [Annotate overview](/hub/ui/annotate/overview).
+For detailed information about these checks, including examples and how they work, see [Built-in checks](/hub/checks/built-in).
 :::
 
 ## Review evaluation results
