@@ -15,7 +15,7 @@ The server works with any MCP client that supports the HTTP transport, for examp
 You need two values:
 
 - **Hub Base URL**: For the Giskard self-serve SaaS, this is `https://saas.giskard.cloud/`. If your organization uses an enterprise Hub, cloud or on-premise, use the URL of that instance.
-- **Hub API Key**: Create one in the Hub settings. See [Finding your API key](/hub/sdk/quickstart#finding-your-api-key).
+- **Hub API Key**: Create one in the Hub settings. See [API keys](/hub/administration/api-keys).
 
 Set them as environment variables:
 

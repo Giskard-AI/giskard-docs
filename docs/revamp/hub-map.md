@@ -197,10 +197,10 @@ To write from scratch:
 | `/hub/quickstart/create-account` | ENG-2400 |
 | `/hub/quickstart/launch-audit` | ENG-2400 |
 | `/hub/agents/websocket-agents` | ENG-2401 |
-| `/hub/administration/preferences` | ENG-2403 |
-| `/hub/administration/notifications` | ENG-2403 |
-| `/hub/administration/api-keys` | ENG-2403 |
-| `/hub/administration/credits` | ENG-2403 |
+| `/hub/administration/preferences` | ENG-2403 (done) |
+| `/hub/administration/notifications` | ENG-2403 (done) |
+| `/hub/administration/api-keys` | ENG-2403 (done) |
+| `/hub/administration/credits` | ENG-2403 (done) |
 | `/hub/reference/api` | ENG-2406 |
 | `/hub/troubleshooting` | ENG-2407 |
 
@@ -212,9 +212,9 @@ These destinations are not in the tree yet. The card that moves the content crea
 |---|---|
 | `/hub/evaluations/continuous-red-teaming` | ENG-2405 |
 | `/hub/scans/vulnerability-categories/...` (11 pages) | ENG-2405 |
-| `/hub/administration/projects/settings` | ENG-2403 |
-| `/hub/administration/projects/failure-categories` | ENG-2403 |
-| `/hub/administration/projects/prompt-presets` | ENG-2403 |
+| `/hub/administration/projects/settings` | ENG-2403 (done) |
+| `/hub/administration/projects/failure-categories` | ENG-2403 (done) |
+| `/hub/administration/projects/prompt-presets` | ENG-2403 (done) |
 
 Idea for later: gather the 11 vulnerability categories in one page.
 

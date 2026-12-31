@@ -7,29 +7,25 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 This section provides guidance on managing users in the Hub.
 
-The Hub allows you to set access rights at two levels: global and scoped for both users and groups. To begin, click on the "Settings" icon on the left panel, then open **User Management**.
+The Hub allows you to set access rights at two levels: global and scoped for both users and groups. To begin, click your name at the bottom of the sidebar, then **Settings**, then **User Management**.
 
 ## Configure users and groups
 
 <Tabs>
   <TabItem label="User-level permissions">
-    To manage user-level permissions, click the Settings icon in the left panel, open **User Management**, then select **Users**.
+    To manage user-level permissions, open **User Management** in the settings, then select **Users**.
 
     ![Users settings page with the Invite user button and user cards](@assets/images/hub/access-settings.png)
 
-    From **Invite user**, you can assign groups and global or scoped permissions before the person logs in. You can still change them later from the user card.
-
-    ![Invite user dialog with email, name, groups, and global permissions](@assets/images/hub/access-settings-invite.png)
+    From **Invite user**, enter the person's email, first name and last name. You can also assign groups and global or scoped permissions before they log in, and change them later from the user card. They receive an invitation link that is valid for 7 days. If email is turned off on your Hub, no email is sent: set their password in the Keycloak admin console and share it with them.
 
   </TabItem>
   <TabItem label="Group-level permissions">
-    To manage group-level permissions, click the Settings icon in the left panel, open **User Management**, then select **Groups**.
+    To manage group-level permissions, open **User Management** in the settings, then select **Groups**.
 
     ![Groups settings page with the Create group button and group cards](@assets/images/hub/access-settings-group.png)
 
     After creating a group and users, you can then navigate back to the **Users** tab from the left panel. You can then select a user you want to add to a group, click the three vertical dots on the right side of the user box, and click on **Edit groups**.
-
-    ![User list with the overflow menu open on Edit groups](@assets/images/hub/access-settings-group-user.png)
 
     This will open a dialog titled **Editing groups for** the user, where you can select the group you want to add the user to.
 
@@ -42,7 +38,7 @@ The Hub allows you to set access rights at two levels: global and scoped for bot
 
 ## Configure Global Permissions
 
-Global permissions apply access rights across all projects. You can configure Create, Read, Edit, and Delete permissions for each entity. This is available for: Project, Check, Dataset, Agent, Knowledge Base, Evaluation, Scan, Task, and User Management. Additionally, for features like the Playground, API Key Authentication, and Audit, you can enable or disable the users' right to use it.
+Global permissions apply access rights across all projects. You can configure Create, Read, Edit, and Delete permissions for each entity. This is available for: Project, Check, Dataset, Agent, Knowledge Base, Evaluation, Scan, Red Team Audit, Task, and User Management. Additionally, for features like the Playground, API Key Authentication, Audit, and Billing, you can enable or disable the users' right to use it. **Audit** gives access to the [event log](/hub/administration/event-log). **Billing** only appears on Hubs that use [credits](/hub/administration/credits).
 
 The rights are as follows:
 
