@@ -36,9 +36,9 @@ For each legacy page, or each section of a mixed page, it says where the content
 
 | Legacy page | Section | New location | Card | Note |
 |---|---|---|---|---|
-| `/hub/ui/autonomous-agent-audit` | Whole page | `/hub/audits` | ENG-2402 | |
-| `/hub/ui/autonomous-agent-audit/launch-audit` | Whole page | `/hub/audits/launch` | ENG-2402 | |
-| `/hub/ui/autonomous-agent-audit/review-audit-results` | Whole page | `/hub/audits/review-results` | ENG-2402 | Link "build regression tests" to `/hub/datasets/turn-findings-into-tests` |
+| `/hub/ui/autonomous-agent-audit` | Whole page | `/hub/audits` | ENG-2402 | Done in ENG-2402. Links to scans, evaluations and annotate stay on the legacy pages until ENG-2405 |
+| `/hub/ui/autonomous-agent-audit/launch-audit` | Whole page | `/hub/audits/launch` | ENG-2402 | Done in ENG-2402 |
+| `/hub/ui/autonomous-agent-audit/review-audit-results` | Whole page | `/hub/audits/review-results` | ENG-2402 | Done in ENG-2402. Links to scans, evaluations and annotate stay on the legacy pages until ENG-2405 |
 | `/hub/ui/scan` | Whole page | `/hub/scans` | ENG-2405 | |
 | `/hub/ui/scan/launch-scan` | Whole page | `/hub/scans/launch` | ENG-2405 | |
 | `/hub/ui/scan/review-scan-results` | Security grade, attack details, vulnerabilities, false positives | `/hub/scans/review-results` | ENG-2405 | |
@@ -156,8 +156,8 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Knowledge bases: create, retrieve, update, search, list, delete | `/hub/agents/knowledge-bases` | Tab | |
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Using a knowledge base for dataset generation | `/hub/datasets/generate-from-knowledge-base` | Tab | |
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Using a knowledge base in a vulnerability scan | `/hub/scans/launch` | Tab | |
-| `/hub/sdk/guides/autonomous-agent-audit` | Before you start, launch, monitor, list and delete | `/hub/audits/launch` | Tab | |
-| `/hub/sdk/guides/autonomous-agent-audit` | Retrieve the output dataset and evaluation | `/hub/audits/review-results` | Tab | |
+| `/hub/sdk/guides/autonomous-agent-audit` | Before you start, launch, monitor, list and delete | `/hub/audits/launch` | Tab | The page exists (ENG-2402). Add the SDK tab |
+| `/hub/sdk/guides/autonomous-agent-audit` | Retrieve the output dataset and evaluation | `/hub/audits/review-results` | Tab | The page exists (ENG-2402). Add the SDK tab |
 | `/hub/sdk/guides/scans` | Launch, categories and probes, knowledge base, list and manage | `/hub/scans/launch` | Tab | |
 | `/hub/sdk/guides/scans` | Review probe results, interpreting scan grades | `/hub/scans/review-results` | Tab | |
 | `/hub/sdk/guides/scans` | Create scenarios from successful attacks | `/hub/datasets/turn-findings-into-tests` | Tab | |

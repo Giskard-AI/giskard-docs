@@ -10,7 +10,7 @@ sidebar:
 
 An **Autonomous Agent Audit** tests your AI agent for security vulnerabilities, safety risks, and quality issues using autonomous red teaming agents. It explores how your agent behaves, builds a risk model for its use case, and runs targeted attacks to find weaknesses.
 
-Use `hub.red_team_audits` to run audits from Python, or [launch and review them in the Hub UI](/hub/ui/autonomous-agent-audit).
+Use `hub.red_team_audits` to run audits from Python, or [launch and review them in the Hub UI](/hub/audits).
 
 ## Before you start
 
@@ -43,7 +43,7 @@ A Light audit (`mode="light"`) tests a prioritized subset of the risk scenarios 
 
 ### Provide existing evaluations
 
-Pass `input_evaluation_ids` to give attacker agents leads to investigate further. You can use any evaluation from the same project, such as results from another scanner that you [uploaded as a Hub evaluation](/hub/ui/autonomous-agent-audit/launch-audit#use-results-from-other-testing-tools), or an evaluation on an internal dataset of known failure cases:
+Pass `input_evaluation_ids` to give attacker agents leads to investigate further. You can use any evaluation from the same project, such as results from another scanner that you [uploaded as a Hub evaluation](/hub/audits/launch#use-results-from-other-testing-tools), or an evaluation on an internal dataset of known failure cases:
 
 ```python
 audit = hub.red_team_audits.create(
@@ -105,6 +105,6 @@ Deleting an audit that is still running cancels it first.
 
 ## Next steps
 
-- [Review the report in the Hub UI](/hub/ui/autonomous-agent-audit/review-audit-results).
+- [Review the report in the Hub UI](/hub/audits/review-results).
 - [Run evaluations](/hub/sdk/guides/evaluations) using your audit's regression dataset.
 - [Run vulnerability scans](/hub/sdk/guides/scans) for testing with selected categories or probes.
