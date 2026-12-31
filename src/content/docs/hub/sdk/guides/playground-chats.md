@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-The Hub's **Playground** lets you chat with registered agents interactively from the UI. Each conversation is automatically saved as a **Playground Chat**, which you can then access programmatically for analysis, export, or import into a dataset. To create scenarios manually from the UI, see the [manual dataset creation page](/hub/ui/datasets/manual).
+The Hub's **Playground** lets you chat with registered agents interactively from the UI. Each conversation is automatically saved as a **Playground Chat**, which you can then access programmatically for analysis, export, or import into a dataset. To create scenarios manually from the UI, see the [manual dataset creation page](/hub/datasets/write-scenarios).
 
 ## List playground chats
 

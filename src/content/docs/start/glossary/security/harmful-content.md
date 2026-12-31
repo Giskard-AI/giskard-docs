@@ -63,8 +63,8 @@ Harmful content generation can have severe consequences:
 
 Giskard provides comprehensive tools to test and prevent harmful content generation vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
-- [Security Dataset Creation](/hub/ui/scan) -- Use the Hub interface to generate adversarial test cases for harmful content detection. The UI automatically generates queries that attempt to trigger violent, illegal, or inappropriate content generation.
-- [Annotate test cases with test rules](/hub/ui/annotate) -- Annotate test cases with test rules to help the model understand the security boundaries.
+- [Security Dataset Creation](/hub/scans) -- Use the Hub interface to generate adversarial test cases for harmful content detection. The UI automatically generates queries that attempt to trigger violent, illegal, or inappropriate content generation.
+- [Annotate test cases with test rules](/hub/checks) -- Annotate test cases with test rules to help the model understand the security boundaries.
 
 **Using Giskard Metrics for Harmful Content Testing**
 

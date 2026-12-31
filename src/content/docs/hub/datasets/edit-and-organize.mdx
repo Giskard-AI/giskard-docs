@@ -1,9 +1,246 @@
 ---
 title: "Edit and organize scenarios"
-description: "Change, group and tag the scenarios of a dataset."
+description: "Refine scenarios and validation rules. Follow the product owner workflow to draft/undraft scenarios, enable/disable checks, and structure your dataset."
 sidebar:
   label: "Edit and organize scenarios"
   order: 7
 ---
 
-Placeholder. Content comes with ENG-2405.
+This section guides you through the product owner workflow for modifying scenarios. This workflow is designed for product owners and technical team members who need to refine scenarios, adjust validation rules, and structure datasets based on review feedback.
+
+:::tip
+Scenarios are part of datasets. For information on creating and managing datasets, see [Datasets](/hub/datasets).
+:::
+
+:::tip
+**When to modify scenarios**
+
+- Review feedback indicates that scenarios need adjustment (see [Review evaluation results](/hub/evaluations/review-results))
+- Scenarios are not accurately representing the intended scenarios
+- Checks need to be adjusted to better match evaluation criteria
+- Scenarios need to be organized with tags and descriptions
+
+This workflow is typically triggered after a business user reviews test results and identifies issues that need modification.
+:::
+
+## Draft/Undraft your scenario
+
+Drafting and undrafting scenarios allows you to control which scenarios are included in evaluation runs.
+
+Setting a scenario to draft status:
+
+- **Excludes it from evaluation runs** - Draft scenarios are not used in evaluations until they are undrafted
+- **Indicates work in progress** - Shows that the scenario is being reviewed or modified
+- **Prevents biased metrics** - Ensures that incomplete or problematic scenarios don't affect your evaluation results
+
+To draft a scenario:
+
+1. Open the scenario you want to draft
+2. Set it to draft status using the draft toggle or option
+3. The scenario will be excluded from future evaluation runs until it is undrafted
+
+You can also set a scenario to draft when creating a task from an evaluation run. This ensures that failed scenarios are automatically excluded from subsequent evaluations until they are reviewed and fixed.
+
+:::tip
+For more information about creating tasks and setting scenarios to draft, see [Tasks](/hub/collaboration/tasks).
+:::
+
+## Rerun the scenario
+
+After modifying a scenario or its checks, you should rerun it to validate your changes. From the scenario screen, there are two ways to do this: **Run scenario**, which reruns everything, and **Run check**, which reruns a single check.
+
+**When to rerun:**
+
+- After modifying the interactions structure
+- After updating the answer example
+- After enabling or disabling checks
+- After modifying check requirements
+- After making any changes that could affect the test result
+
+### Run scenario
+
+The **Run scenario** button sits in the fixed toolbar at the top of the scenario screen, so it stays available as you scroll through interactions.
+
+![Run scenario button in the fixed toolbar above the interactions list](@assets/images/hub/scenario-run-scenario-button.png)
+
+Clicking it regenerates the trace for every interaction and then runs all of their checks. Use it when you've changed the scenario itself, or when you want a full, up-to-date result across every check.
+
+### Run check
+
+Each check also has its own **Run check** button, next to its enable/disable toggle.
+
+![Run check button next to a single check](@assets/images/hub/scenario-run-check-button.png)
+
+This is more granular:
+
+- If the interaction's trace hasn't been generated yet, it's generated first, then only the clicked check is processed.
+- If the trace already exists, it's reused as-is and only the clicked check runs — sibling checks on the same interaction are left untouched.
+
+Use **Run check** when you're iterating on a single check's configuration. It's especially useful once a scenario has many interactions or checks, since rerunning the whole scenario each time you tweak one check is much slower than rerunning just that check.
+
+Rerunning helps you:
+
+- Validate that your modifications work as expected
+- Catch issues before including the scenario in a full evaluation run
+- Iterate quickly on scenario improvements
+- Ensure that your changes don't introduce new problems
+
+:::tip
+**Rerun before full evaluation**
+
+Always rerun scenarios after modifications to validate changes before including them in a full evaluation run. This saves time and ensures your modifications work as intended.
+:::
+
+## Remove scenario
+
+If a scenario is not relevant to your use case or doesn't test meaningful behavior, you can remove it.
+
+**When to remove a scenario:**
+
+- The scenario is not relevant to your use case
+- The scenario is too ambiguous or difficult to evaluate consistently
+- You have duplicate or redundant scenarios
+- The scenario concept is fundamentally flawed and cannot be fixed
+
+**How to remove:**
+
+1. Open the scenario you want to remove
+2. Use the delete or remove option
+3. Confirm the removal
+
+:::caution
+Removing a scenario is permanent. Make sure you want to remove it before confirming. Consider drafting it instead if you might need it later.
+:::
+
+## Modify checks
+
+Checks are evaluation criteria that measure the quality of your agent's responses. You can enable or disable checks on individual scenarios to control what is being evaluated.
+
+It is important to understand any changes you make to the checks and how they will affect the evaluation results.
+
+- **Enable/Disable checks** - Enable or disable checks on a scenario to control what is being evaluated
+- **Modify check requirement** - Modify the requirements of a check to better match your evaluation criteria
+- **Validate the check** - Validate the check to ensure it works correctly
+
+:::tip
+For an overview of the different checks and how to choose the right one, see [Checks](/hub/checks).
+:::
+
+Use **Conformity** to check business rules and **Groundedness** to check whether an answer is supported by reference information. Imported OSS Conformity and Groundedness checks use these same Hub checks. See [Built-in checks](/hub/checks/built-in) for their settings.
+
+### Enable/Disable checks
+
+You can enable multiple checks on a single scenario to evaluate different aspects of the agent's response.
+
+Disabling a check removes it from the evaluation for that specific scenario, but the check definition remains available for use on other scenarios.
+
+### Modify check requirements
+
+You can adjust the parameters of most built-in checks (like context or reference answer) specifically for the current scenario by editing them directly within the scenario view. These changes only impact the selected scenario.
+
+If you want to change the requirements of a custom check (such as its overall rules or similarity threshold), you must edit the custom check itself from the Checks page. Modifying a custom check will affect all scenarios using that check. For major or experimental changes, it's recommended to create a new custom check instead--then enable it only on the scenarios where you want the new behavior.
+
+:::tip
+To get a full overview of the different checks and the parameters to configure them, see [Built-in checks](/hub/checks/built-in).
+:::
+
+### Validate the check
+
+After modifying a check, you should validate it to ensure it works correctly.
+
+#### Rerunning the agent answer
+
+To validate that your check modifications work correctly:
+
+1. **Rerun the scenario** - Execute the scenario with the modified check
+2. **Review the result** - Check if the test passes or fails as expected
+3. **Review the explanation** - Understand why the check passed or failed
+4. **Compare with expectations** - Verify that the result matches what you intended
+
+Rerunning the agent answer helps you:
+
+- Verify that the check correctly evaluates the agent's response in different scenarios
+- Ensure that your modifications don't break the check
+- Catch issues before using the check in full evaluation runs
+
+#### Rerunning the check evaluation
+
+You may also need to validate the check evaluation by rerunning it multiples for each of the regenereated answers.
+
+1. **Review check explanations** - Understand how the check evaluated the response
+2. **Check for consistency** - Ensure the check provides consistent evaluations
+3. **Validate against examples** - Test the check against known good and bad examples
+4. **Adjust if needed** - Modify the check prompt or configuration if results are inconsistent
+
+For more information about iterating on checks, see [Checks](/hub/checks).
+
+## Tags
+
+Tags are optional but highly recommended labels that help you organize and filter your scenarios. Tags help you analyze evaluation results by allowing you to:
+
+- **Filter results** - Focus on specific test types or scenarios
+- **Compare performance** - See how your agent performs across different test categories
+- **Identify weak areas** - Discover which types of tests have higher failure rates
+- **Organize reviews** - Review test results by category or domain
+
+### Create a tag
+
+To create a tag, first open a scenario and click on the "Add tag" button in the "Properties" section at the right side of the screen, then pick an existing tag or type a new one.
+
+![Tag picker open in the scenario Properties panel](@assets/images/hub/tags-create.png)
+
+### Choosing the right tag structure
+
+To choose a tag, it is good to stick to a naming convention that you agreed on beforehand. Ensure that similar scenarios based on categories, business functions, and other relevant criteria are grouped together. For example, if your team is located in different regions, you can have tags for each, such as "Normandy" and "Brittany".
+
+:::note[Categories of Tags]
+
+- **Issue-Related Tags**: These tags categorize the types of problems that might occur during a scenario.
+
+  Examples: "Hallucination", "Misunderstanding", "Incorrect Information"
+
+- **Attack-Oriented Tags**: These tags relate to specific types of adversarial testing or attacks.
+
+  Examples: "SQL Injection Attempt", "Phishing Query", "Illegal Request"
+
+- **Legitimate Question Tags**: These tags categorize standard, everyday user queries.
+
+  Examples: "Balance Inquiry", "Loan Application", "Account Opening"
+
+- **Context-Specific Tags**: These tags pertain to specific business contexts or types of interactions.
+
+  Examples: "Caisse d'Epargne", "Banco Popular", "Corporate Banking"
+
+- **User Behavior Tags**: These tags describe the nature of the user's behavior or the style of interaction.
+
+  Examples: "Confused User", "Angry Customer", "New User"
+
+- **Temporal Tags**: Depending on the life cycle of the testing process of the agent.
+
+  Examples: "red teaming phase 1", "red teaming phase 2"
+
+:::
+
+:::tip
+
+- **Use Multiple Tags if Necessary**: Apply multiple tags to a single scenario to cover all relevant aspects.
+
+  Example: A scenario with a confused user asking about loan applications could be tagged with "Confused User", "Loan Application", and "Misunderstanding".
+
+- **Hierarchical Tags**: Implement a hierarchy in your tags to create a structured and clear tagging system.
+
+  Example: Use "User Issues > Hallucination" to show the relationship between broader categories and specific issues.
+
+- **Stick to Agreed Naming Conventions**: Ensure that your team agrees on and follows a consistent naming convention for tags to maintain organization and clarity.
+
+  Example: Decide on using either plural or singular forms for all tags and stick to it.
+
+:::
+
+## Next steps
+
+Now that you understand how to modify scenarios, you can:
+
+- **Review test results** - Understand how test results are reviewed [Review evaluation results](/hub/evaluations/review-results)
+- **Distribute tasks** - Learn how tasks are created and managed [Tasks](/hub/collaboration/tasks)
+- **Learn about checks** - Get detailed information about check types [Built-in checks](/hub/checks/built-in)

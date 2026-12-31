@@ -1,9 +1,49 @@
 ---
 title: "Compare evaluation runs"
-description: "Compare the results of two evaluation runs."
+description: "Compare LLM evaluation results across agent versions, datasets, and time periods. Identify regressions and track improvements."
 sidebar:
   label: "Compare runs"
-  order: 4
+  order: 5
 ---
 
-Placeholder. Content comes with ENG-2405.
+Comparing evaluations is a crucial part of maintaining and improving your LLM agents over time. By comparing results across different versions, datasets, or time periods, you can:
+
+- **Detect regressions**: Identify when agent performance has degraded
+- **Track improvements**: Measure the impact of changes and optimizations
+- **Maintain quality standards**: Ensure consistent performance across deployments
+- **Make data-driven decisions**: Use metrics to guide development priorities
+
+In this section, we will walk you through how to compare evaluations in Giskard Hub.
+
+## How to compare evaluations
+
+On the Evaluation History page, select two or three runs, then click Compare in the table toolbar. The page will display a comparison of the selected evaluations.
+
+![Side-by-side comparison of two evaluation runs](@assets/images/hub/comparison-overview.png)
+
+## Understanding the comparison view
+
+First, it shows the success rate - the percentage of scenarios that the checks passed in each evaluation. It also displays the percentage of each specific check. Then it presents a Scenario results table listing the scenarios, which can be filtered by whether the compared runs look different or the same.
+
+## Scenario-level analysis
+
+Clicking on a scenario will show a detailed comparison.
+
+![Scenario-level comparison showing response differences](@assets/images/hub/comparison-detail.png)
+
+Within this comparison you can explore the performance of the agent on a specific scenario and metrics.
+
+:::tip[How to use your test results to correct your AI agent?]
+During this process you might uncover patterns and issues that you can address in your agent.
+
+For example, if you created a custom check to verify whether the agent starts with "I'm sorry," it is useful to know how many scenarios fail this requirement.
+If the failure rate is high, you can chose to adjust the evaluation, create more representative scenarios or adjust your Agent deployment.
+
+If you need more information on setting up efficient evaluations for your agent, check out the [Tasks](/hub/collaboration/tasks) section.
+:::
+
+## Next steps
+
+Now that you have compared evaluations, you can take action on the results.
+
+- **Schedule evaluations** - [Schedule evaluations](/hub/evaluations/schedule)

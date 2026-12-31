@@ -1,9 +1,58 @@
 ---
 title: "Datasets overview"
-description: "What a dataset is in Giskard Hub and how to build one."
+description: "Create, manage, and organize test datasets for LLM agent evaluations. Import existing scenarios, generate synthetic data, and build custom scenarios."
 sidebar:
   label: "Overview"
   order: 1
 ---
 
-Placeholder. Content comes with ENG-2405.
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+A **dataset** is a collection of scenarios used to evaluate your agents. We allow manual scenario creation for fine-grained control,
+but since generative AI agents can encounter an infinite number of scenarios, automated scenario generation is often necessary, especially when you don't have any scenarios to import.
+
+In this section, we will walk you through how to create scenarios and datasets using the Hub interface. In general, we cover four different ways to create datasets:
+
+<CardGrid>
+  <LinkCard
+    title="Create manual scenarios"
+    description="Design your own scenarios using full control over the scenario creation process and explore them in the playground."
+    href="/hub/datasets/write-scenarios"
+  />
+  <LinkCard
+    title="Import scenarios"
+    description="Import existing scenario datasets from a JSON, JSONL or CSV file, obtained from another tool, like Giskard Open Source."
+    href="/hub/datasets/import"
+  />
+  <LinkCard
+    title="Generate prompt preset scenarios"
+    description="Create targeted, business-specific scenarios using prompt presets. Test your agents with specific personas and business rules without editing your agent's core functionality."
+    href="/hub/datasets/generate-from-business-rules"
+  />
+  <LinkCard
+    title="Generate knowledge base scenarios"
+    description="Detect business failures, by generating synthetic scenarios to detect business failures, like hallucinations or denial to answer questions, using document-based queries and knowledge bases."
+    href="/hub/datasets/generate-from-knowledge-base"
+  />
+</CardGrid>
+
+## Dataset creation workflow
+
+```mermaid
+graph LR
+    A[Create Dataset] --> B{Source}
+    B --> C[<a href="/hub/datasets/write-scenarios" target="_self">Create Manually</a>]
+    B --> D[<a href="/hub/datasets/import" target="_self">Import Existing</a>]
+    B --> E[<a href="/hub/datasets/generate-from-knowledge-base" target="_self">Knowledge Base Scenarios</a>]
+    B --> F[<a href="/hub/datasets/generate-from-business-rules" target="_self">Prompt Preset Scenarios</a>]
+    B --> G[<a href="/hub/scans" target="_self">From Scan</a>]
+    C --> H[<a href="/hub/collaboration/tasks" target="_self">Review Scenarios</a>]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+```
+
+:::tip
+For advanced automated discovery of weaknesses such as prompt injection or hallucinations, check out our [Vulnerability Scanner](/hub/scans), which uses automated agents to generate tests for common security and robustness issues.
+:::

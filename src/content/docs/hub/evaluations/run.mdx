@@ -1,9 +1,35 @@
 ---
 title: "Run an evaluation"
-description: "Evaluate an agent on a dataset."
+description: "Run and manage LLM agent evaluations through the Giskard Hub UI. Execute tests, schedule automated runs, and analyze results with metrics."
 sidebar:
   label: "Run an evaluation"
-  order: 2
+  order: 3
 ---
 
-Placeholder. Content comes with ENG-2405.
+On the Evaluation History page, click on the "Run evaluation" button in the upper right corner of the screen.
+
+![Evaluation runs list with run evaluation button](@assets/images/hub/evaluation-list.png)
+
+## Configure the evaluation
+
+Next, set the parameters for the evaluation:
+
+- `Name`: A generated name is filled in for you; you can change it.
+
+- `Agent`: Select the agent you wish to evaluate.
+
+- `Dataset`: Choose the dataset you want to use for the evaluation.
+
+- `Tags` (optional): Limit the evaluation to a specific subset of the dataset by applying tags.
+
+- `Number of runs per scenario`: Choose how many times to run each scenario (1–5). The evaluation stops at the first failure; if all runs pass, the scenario is considered successful.
+
+![Evaluation configuration form with agent and dataset selection](@assets/images/hub/evaluation-run.png)
+
+## Checks used in the evaluation
+
+The evaluation is assessed against the checks (built-in and custom ones) that were enabled in each scenario. For the full list and how each check works, see [Built-in checks](/hub/checks/built-in).
+
+## Next steps
+
+- [Review evaluation results](/hub/evaluations/review-results)
