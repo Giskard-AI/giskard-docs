@@ -70,7 +70,14 @@ export default defineConfig({
                 {
                     label: 'More',
                     items: [
-                        { slug: 'hub/release-notes' },
+                        {
+                            label: 'Release notes',
+                            collapsed: true,
+                            items: [
+                                { slug: 'hub/release-notes', label: 'Hub' },
+                                { slug: 'hub/release-notes/sdk', label: 'SDK' },
+                            ],
+                        },
                         { slug: 'hub/troubleshooting' },
                         { slug: 'hub/support' },
                     ],

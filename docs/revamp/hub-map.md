@@ -103,11 +103,11 @@ Follows the split agreed in the Notion comments, except where noted.
 | `/hub/ui/user-management` | Whole page | `/hub/administration/users-and-permissions` | ENG-2403 | |
 | `/hub/ui/audit-logs` | Whole page | `/hub/administration/event-log` | ENG-2403 | |
 | `/hub/ui/mcp` | Whole page | `/hub/reference/mcp` | ENG-2406 | Done in ENG-2406 |
-| `/hub/ui/release-notes` | Whole page | `/hub/release-notes` | ENG-2405 | Merged with the SDK release notes |
+| `/hub/ui/release-notes` | Whole page | `/hub/release-notes` | ENG-2406 | Done in ENG-2406. The SDK release notes have their own page, `/hub/release-notes/sdk` |
 
 ## Legacy: SDK
 
-ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that another card writes first.
+ENG-2392 moves every row in this part, except the rows marked ENG-2406. "Tab" means an SDK tab in a page that another card writes first.
 
 ### Reference
 
@@ -125,7 +125,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/quickstart` | Read the results | `/hub/evaluations/review-results` | Tab | |
 | `/hub/sdk/reference` | Whole page | `/hub/reference/sdk` | Reference | 4,000+ lines: needs its own page below SDK. See "Paths written in the code" |
 | `/hub/sdk/migration` | Whole page | Removed | | About Hub v2, no longer relevant. Redirect to `/hub/reference/sdk` and update the pages that link to it |
-| `/hub/sdk/release-notes` | Whole page | `/hub/release-notes` | Merge | |
+| `/hub/sdk/release-notes` | Whole page | `/hub/release-notes/sdk` | Moved | Done in ENG-2406 |
 
 ### Core concepts
 
@@ -205,6 +205,7 @@ These destinations are not in the tree yet. The card that moves the content crea
 | New page | Card |
 |---|---|
 | `/hub/evaluations/continuous-red-teaming` | ENG-2405 |
+| `/hub/release-notes/sdk` | ENG-2406 (done) |
 | `/hub/scans/vulnerability-categories/...` (11 pages) | ENG-2405 |
 | `/hub/administration/failure-categories` | ENG-2403 |
 
