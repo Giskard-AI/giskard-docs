@@ -47,6 +47,7 @@
   "/hub/ui/release_notes/2025-12-17": "/hub/ui/release-notes",
   "/hub/ui/release_notes/2026-02-03": "/hub/ui/release-notes",
   "/hub/ui/release_notes": "/hub/ui/release-notes",
+  "/hub/agents/knowledge-bases": "/hub/knowledge-bases",
   "/hub/ui/setup": "/hub/agents",
   "/hub/ui/setup/agents": "/hub/agents",
   "/hub/ui/setup/knowledge-bases": "/hub/knowledge-bases",
