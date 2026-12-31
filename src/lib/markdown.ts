@@ -12,6 +12,18 @@ import remarkMdx from 'remark-mdx';
 
 export const SITE = 'https://docs.giskard.ai';
 
+// Nodes whose children sit inside a line, not on lines of their own
+const INLINE_PARENTS = new Set([
+	'paragraph',
+	'heading',
+	'emphasis',
+	'strong',
+	'delete',
+	'link',
+	'tableCell',
+	'mdxJsxTextElement',
+]);
+
 // Parsed Markdown and MDX nodes, loosely typed
 type Node = any;
 
@@ -145,10 +157,16 @@ export function toMarkdown(source: string, isMdx: boolean): string {
 			const from = child.position.start.offset;
 			const lineStart = source.lastIndexOf('\n', from - 1) + 1;
 			const prefix = source.slice(lineStart, from).replace(/[^>\s]/g, ' ');
-			result += source.slice(cursor, from) + indent(render(child), prefix);
+			// Only blocks carry the indentation onto their following lines
+			const content = INLINE_PARENTS.has(node.type)
+				? render(child)
+				: indent(render(child), prefix);
+			result += source.slice(cursor, from) + content;
 			cursor = child.position.end.offset;
 		}
 		result += source.slice(cursor, end.offset);
+		// Leading spaces mean nothing inside a paragraph
+		if (node.type === 'paragraph') return result.replace(/\n[ \t]+/g, '\n');
 		return dedent(result, start.column - 1);
 	}
 

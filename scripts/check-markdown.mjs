@@ -46,6 +46,8 @@ const LEFTOVERS = [
   [/<\/?(?:[A-Z][A-Za-z]*|a|div|span|iframe|pre)\b[^>]*>/, "tag"],
   [/\{\/\*/, "MDX comment"],
   [/\]\(\//, "relative link"],
+  // Wrapped paragraphs must not keep or gain source indentation
+  [/^ {16,}(?![-*|>\d ])\S/, "over-indented line"],
 ];
 
 const pages = walk(clientDir);
