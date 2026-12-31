@@ -24,7 +24,7 @@ Documentation site built with [Astro](https://astro.build) + [Starlight](https:/
 ## Project structure
 
 ```
-├── public/               # Static assets (fonts, favicon, og image, llms.txt)
+├── public/               # Static assets (fonts, favicon, og image)
 ├── scripts/
 │   ├── convert-notebooks.mjs   # Converts .ipynb -> .mdx at build time
 │   └── format-code-blocks.mjs  # Formats Python blocks with black
@@ -95,7 +95,7 @@ node scripts/sync-agent-skills.mjs ../giskard-skills <published-commit-or-tag> -
 
 The command discovers every committed `SKILL.md`, reads its current name and description, bundles each skill with its supporting files and license, and recalculates the SHA-256 digests. Fixed archive timestamps make repeated runs reproducible. It does not fetch, commit, or push. Use a commit that is available upstream; uncommitted skill edits are not included. If a skill is removed or renamed, remove its obsolete archive when reviewing the generated changes.
 
-When adding a skill, also update `src/content/docs/oss/agent-skills.mdx` and any relevant setup guides. The Markdown page endpoints and `llms-full.txt` derive their content from those pages automatically; `public/llms.txt` links to the discovery index.
+When adding a skill, also update `src/content/docs/oss/agent-skills.mdx` and any relevant setup guides. The Markdown page endpoints and `llms-full.txt` and `llms.txt` files are generated from those pages. The `llms.txt` introductions, including the link to the discovery index, are written in `src/llms/intro.md`.
 
 ## Deployment
 
