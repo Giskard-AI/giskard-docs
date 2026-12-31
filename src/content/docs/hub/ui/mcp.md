@@ -24,7 +24,7 @@ export GISKARD_HUB_BASE_URL="https://saas.giskard.cloud/"
 export GISKARD_HUB_API_KEY="<your-api-key>"
 ```
 
-The MCP server endpoint is your base URL followed by `/_api/mcp/`. The server authenticates each request with the `X-API-Key` header. The assistant has the same permissions as the user who owns the API key. To control who can use API keys, see [User Management](/hub/ui/user-management#configure-global-permissions).
+The MCP server endpoint is your base URL followed by `/_api/mcp/`. The server authenticates each request with the `X-API-Key` header. The assistant has the same permissions as the user who owns the API key. To control who can use API keys, see [User Management](/hub/administration/user-management#configure-global-permissions).
 
 ## Connect Claude Code
 
