@@ -1,9 +1,63 @@
 ---
 title: "Giskard Hub overview"
-description: "Entry point of the Giskard Hub documentation: quickstart, concepts, administration and reference."
+head:
+  - tag: title
+    content: "AI Agent Testing and Scanning Platform | Giskard"
+description: "Giskard Hub is the platform to audit, scan and evaluate AI agents, review the results with your team, and catch regressions with scheduled runs."
 sidebar:
   label: Overview
   order: 1
 ---
 
-Placeholder. Content comes with ENG-2400.
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+**Giskard Hub is the platform to audit, scan and evaluate AI agents and agentic applications, with your whole team.** It works with LLM-based chatbots, RAG assistants and classification systems.
+
+New to the Hub? Start with the quickstart:
+
+<CardGrid>
+  <LinkCard
+    title="1. Create your account"
+    href="/hub/quickstart/create-account"
+    description="Get your Hub and create your first project."
+  />
+  <LinkCard
+    title="2. Connect your first agent"
+    href="/hub/quickstart/connect-agent"
+    description="Use your coding agent, the Hub UI or the SDK."
+  />
+  <LinkCard
+    title="3. Launch your first audit"
+    href="/hub/quickstart/launch-audit"
+    description="Attack your agent and get a report."
+  />
+</CardGrid>
+
+## Workflow
+
+```mermaid
+graph LR
+    A[<a href="/hub/audits" target="_self">Audit</a>] --> D[<a href="/hub/datasets" target="_self">Create scenarios</a>]
+    B[<a href="/hub/scans" target="_self">Scan</a>] --> D
+    D --> F[<a href="/hub/checks" target="_self">Assign checks</a>]
+    F --> G[<a href="/hub/evaluations" target="_self">Run evaluations</a>]
+    G --> H[<a href="/hub/evaluations/review-results" target="_self">Review results</a>]
+    H --> F
+```
+
+## How things fit together
+
+Everything belongs to a **project**. You can have one project per product, environment or use case.
+
+| In a project | What it is |
+| --- | --- |
+| [Agents](/hub/agents) | The applications you test |
+| [Knowledge bases](/hub/agents/knowledge-bases) | Documents used to generate tests grounded in your content |
+| [Audits](/hub/audits) | Autonomous red teaming of an agent, with a risk report |
+| [Scans](/hub/scans) | Automated probes for known vulnerabilities |
+| [Datasets](/hub/datasets) | Collections of scenarios: interactions and the checks they must pass |
+| [Checks](/hub/checks) | Built-in and custom criteria that judge the agent's answers |
+| [Evaluations](/hub/evaluations) | Runs of an agent against a dataset, on demand or on a schedule |
+| [Tasks](/hub/collaboration/tasks) | Issues to review and follow up with your team |
+
+The project **dashboard**, the first page you see after signing in, shows these resources along with your scheduled evaluations and recent scans.

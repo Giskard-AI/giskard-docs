@@ -1,9 +1,80 @@
 ---
 title: "Launch your first audit"
-description: "Run your first audit on a connected agent."
+description: "Launch a Light audit on your agent with the Hub UI or the Python SDK, follow its progress, and open your first AI Trust report."
 sidebar:
   label: "Launch your first audit"
   order: 3
 ---
 
-Placeholder. Content comes with ENG-2400.
+import { LinkCard, Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+
+An audit attacks your agent to find security, safety and quality issues, then gives you a report with a grade and recommendations. Start with a **Light** audit, which your free credits cover.
+
+:::caution[Before you launch]
+A Light audit takes about 1h30 and sends around 1,000 requests to your agent. Keep the agent reachable, including your tunnel if you use one, and check its rate limits.
+:::
+
+<Tabs syncKey="hub-method">
+<TabItem label="Hub UI">
+
+<Steps>
+
+1. Open **Audits** and click **New audit**.
+
+2. Select your agent and keep the **Light** effort.
+
+3. Choose the report language, then click **Launch audit**.
+
+</Steps>
+
+![The New audit form with a Light effort selected](@assets/images/hub/quickstart-audit-form.png)
+
+</TabItem>
+<TabItem label="Hub SDK">
+
+With the SDK [set up](/hub/quickstart/connect-agent), launch the audit:
+
+```python
+from giskard_hub import HubClient
+
+hub = HubClient()
+
+audit = hub.red_team_audits.create(
+    project_id="<your-project-id>",
+    target_agent_id="<your-agent-id>",
+    name="My first audit",
+    mode="light",
+)
+
+print(audit.id, audit.status)
+```
+
+</TabItem>
+</Tabs>
+
+## Follow the audit
+
+The audit goes through three stages: reconnaissance of your agent, attacks, then the report. You can leave the page and come back to it from **Audits**.
+
+![An audit in progress, with its three stages and the findings so far](@assets/images/hub/quickstart-audit-progress.png)
+
+## Read the report
+
+When the audit is finished, you see the **AI Trust level**, from A to D, and the issues by severity. Click **Download Report** to get the PDF and share it with your team.
+
+![A finished Light audit with its AI Trust level and issues by severity](@assets/images/hub/quickstart-audit-results.png)
+
+A Light audit only tests part of the risk scenarios. Run a full audit to cover them all.
+
+## Next steps
+
+<LinkCard
+  title="Review audit results"
+  href="/hub/audits/review-results"
+  description="Understand the findings and decide what to fix first."
+/>
+<LinkCard
+  title="Turn findings into tests"
+  href="/hub/datasets/turn-findings-into-tests"
+  description="Check that your fixes work, and that issues don't come back."
+/>
