@@ -1,9 +1,29 @@
 ---
 title: "Custom checks in the Hub"
-description: "Define your own checks in Giskard Hub."
+description: "Create your own checks in Giskard Hub on top of the built-in ones, then enable them on many scenarios at once and run them during your evaluations."
 sidebar:
   label: "Custom checks"
   order: 4
 ---
 
-Placeholder. Content comes with ENG-2404.
+Custom checks are built on top of the [built-in checks](/hub/checks/built-in) and can be used to evaluate the quality of your agent's responses.
+
+The advantage of custom checks is that they can be tailored to your specific use case and can be enabled on many scenarios at once.
+
+On the Checks page, you can create custom checks by clicking on the "New check" button in the upper right corner of the screen.
+
+![Custom checks page with new check button](@assets/images/hub/checks-create.png)
+
+Next, set the parameters for the check:
+
+- `Name`: Give your check a name.
+- `Identifier`: A unique identifier for the check. It should be a string without spaces.
+- `Description`: A brief description of the check.
+- `Type`: The type of the check. See the [built-in checks](/hub/checks/built-in) listed above.
+- A set of parameters specific to the check type.
+
+![Custom check setup with name, identifier, and type selection](@assets/images/hub/checks-create-configure.png)
+
+Some checks include an `Agent` field with the placeholder "Select an agent". Since a custom check isn't created within a scenario, the Hub can't know in advance which agent's trace schema to use to suggest fields such as `Target key`. Selecting an agent here lets the Hub populate those fields with the keys available in that agent's trace schema.
+
+Once you have created a custom check, you can apply it to scenarios in your dataset. When you run an evaluation, the custom check will be executed along with the built-in checks that are enabled.
