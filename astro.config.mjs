@@ -65,7 +65,24 @@ export default defineConfig({
                         { label: 'Collaboration', collapsed: true, items: [{ autogenerate: { directory: 'hub/collaboration' } }] },
                     ],
                 },
-                { label: 'Administration', items: [{ autogenerate: { directory: 'hub/administration' } }] },
+                { label: 'Administration', items: [
+                    { label: 'User', items: [
+                        { slug: 'hub/administration/preferences' },
+                        { slug: 'hub/administration/notifications' },
+                        { slug: 'hub/administration/api-keys' },
+                    ] },
+                    { label: 'Workspace', items: [
+                        { label: 'Projects', collapsed: true, items: [
+                            { slug: 'hub/administration/projects' },
+                            { slug: 'hub/administration/projects/settings' },
+                            { slug: 'hub/administration/projects/failure-categories' },
+                            { slug: 'hub/administration/projects/prompt-presets' },
+                        ] },
+                        { slug: 'hub/administration/credits' },
+                        { slug: 'hub/administration/user-management' },
+                        { slug: 'hub/administration/event-log' },
+                    ] },
+                ] },
                 { label: 'Reference', items: [{ autogenerate: { directory: 'hub/reference' } }] },
                 {
                     label: 'More',
