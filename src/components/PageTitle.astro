@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import CopyPage from './CopyPage.astro';
 
 type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
 
@@ -16,7 +17,37 @@ function parentGroup(entries: SidebarEntry[], label = ''): string | undefined {
 }
 
 const category = parentGroup(Astro.locals.starlightRoute.sidebar);
+const is404 = Astro.locals.starlightRoute.entry.id === '404';
 ---
 
 {category && <p class="page-category" data-pagefind-ignore>{category}</p>}
-<Default {...Astro.props}><slot /></Default>
+<div class="page-title-row">
+	{!is404 && <CopyPage />}
+	<Default {...Astro.props}><slot /></Default>
+</div>
+
+<style>
+	/*
+	 * The button floats at the end of the title's first line. The next lines of a
+	 * long title take the full width.
+	 */
+	.page-title-row {
+		display: flow-root;
+		margin-top: 1rem;
+	}
+
+	.page-category + .page-title-row {
+		margin-top: 0.25rem;
+	}
+
+	.page-title-row :global(h1) {
+		margin-top: 0;
+	}
+
+	.page-title-row :global(copy-page) {
+		float: inline-end;
+		margin-inline-start: 1rem;
+		/* Centred on the first line of the title */
+		margin-top: calc((var(--sl-text-h1) * var(--sl-line-height-headings) - 2rem) / 2);
+	}
+</style>
