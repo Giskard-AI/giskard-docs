@@ -37,9 +37,7 @@ Follow the instructions from https://docs.giskard.ai/hub/sdk/quickstart.md and i
 
 ### Finding your API key
 
-Click the user badge in the bottom-left corner of the Hub UI, then copy the **API Key** value:
-
-![Finding your API key in the Hub UI](@assets/images/sdk/api-key.png)
+Click your name at the bottom of the Hub sidebar, then **Settings**, then **API Keys**, and click **New API key**. See [API keys](/hub/administration/api-keys).
 
 ## 1. Install the SDK
 

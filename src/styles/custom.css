@@ -372,6 +372,12 @@ h6 {
   padding-inline-start: 1.5rem !important;
 }
 
+/* 5. One more step for the third level (Administration > Workspace > Projects) */
+.sidebar-content ul>li>details>ul>li>details>ul>li>details>ul a,
+.sidebar-content ul>li>details>ul>li>details>ul>li>details>ul summary {
+  padding-inline-start: 2.5rem !important;
+}
+
 /* Sidebar Improvements: Chevrons & Typography */
 
 /* 1. Remove chevrons from root level groups.

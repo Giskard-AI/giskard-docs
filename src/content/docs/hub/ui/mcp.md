@@ -15,7 +15,7 @@ The server works with any MCP client that supports the HTTP transport, for examp
 You need two values:
 
 - **Hub Base URL**: For the Giskard self-serve SaaS, this is `https://saas.giskard.cloud/`. If your organization uses an enterprise Hub, cloud or on-premise, use the URL of that instance.
-- **Hub API Key**: Click the user badge in the bottom-left corner of the Hub UI and copy the **API Key** value. See [Finding your API key](/hub/sdk/quickstart#finding-your-api-key).
+- **Hub API Key**: Create one in the Hub settings. See [API keys](/hub/administration/api-keys).
 
 Set them as environment variables:
 
@@ -24,7 +24,7 @@ export GISKARD_HUB_BASE_URL="https://saas.giskard.cloud/"
 export GISKARD_HUB_API_KEY="<your-api-key>"
 ```
 
-The MCP server endpoint is your base URL followed by `/_api/mcp/`. The server authenticates each request with the `X-API-Key` header. The assistant has the same permissions as the user who owns the API key. To control who can use API keys, see [User Management](/hub/ui/user-management#configure-global-permissions).
+The MCP server endpoint is your base URL followed by `/_api/mcp/`. The server authenticates each request with the `X-API-Key` header. The assistant has the same permissions as the user who owns the API key. To control who can use API keys, see [User Management](/hub/administration/user-management#configure-global-permissions).
 
 ## Connect Claude Code
 

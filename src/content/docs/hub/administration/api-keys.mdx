@@ -1,0 +1,42 @@
+---
+title: "API keys"
+description: "Create and manage the API keys that let you use the Giskard Hub API and the Python SDK as yourself, from the settings of your Hub account."
+---
+
+API keys let you use the Giskard SDK and Hub API as yourself. New keys start with `gisk_`, and you can have up to 10 keys.
+
+To manage your keys, click your name at the bottom of the sidebar, then **Settings**, then **API Keys**. You need the [API Key Authentication permission](/hub/administration/user-management#configure-global-permissions).
+
+## Create a key
+
+1. Click **New API key**.
+2. Enter a **Key name** to recognise the key later, and choose its **Expiration**: Never, 30 days, 90 days or 1 year. A key that expires stops working at the end of that day, UTC.
+3. Click **Create**, then **Copy key**.
+
+Save the key securely: you can't see it again.
+
+## Keys created for you
+
+Copying some prompts creates an API key, so you don't have to create one yourself:
+
+- The setup prompt, when you [connect an agent with your coding assistant](/hub/quickstart/connect-agent).
+- The import prompt, when you click **Get import prompt** under **Import results from other tools** in the new audit form. It brings in results from garak, promptfoo, DeepTeam or PyRIT.
+
+These keys are valid for 90 days and count towards your 10 keys.
+
+## Key status
+
+- **Active**: the key works.
+- **Expired**: the key has passed its expiration date.
+- **Locked**: the key is temporarily blocked after failed attempts.
+
+## Rotate or revoke a key
+
+Open the menu at the end of the key's row:
+
+- **Rotate now** creates a new key, which you can copy only once. The current key stops working immediately, so update the scripts and integrations that use it.
+- **Revoke** deletes the key. This can't be undone.
+
+## Legacy keys
+
+Keys created before the current API keys page are marked **Legacy**. Rotate a legacy key to get a new one.

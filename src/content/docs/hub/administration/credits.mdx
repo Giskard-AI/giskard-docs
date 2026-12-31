@@ -1,9 +1,47 @@
 ---
 title: "Credits"
-description: "How credits work and what each action costs."
-sidebar:
-  label: "Credits"
-  order: 3
+description: "Understand how Giskard Hub credits work: what each action costs, how to check your balance and past transactions, and how to request more."
 ---
 
-Placeholder. Content comes with ENG-2403.
+Credits pay for actions in the Hub, such as audits, scans and evaluations. New workspaces start with 750 welcome credits. Credits only exist on Hubs that have them turned on.
+
+To open the Credits page, click your name at the bottom of the sidebar, then **Settings**, then **Credits**.
+
+## Your balance
+
+The page shows your **Current balance**, the credits available to spend. **Balance over time** charts it over the last 7, 30 or 90 days, to give you an idea of your consumption.
+
+The sidebar also shows your balance, with a **Low balance** or **Out of credits** label when needed. You can [receive an email](/hub/administration/notifications) when your balance gets low.
+
+## What each action costs
+
+Credits are deducted as soon as an action runs. If the action fails, they are refunded, which can take a few seconds. Before you start an evaluation, a dataset generation, a scan or an audit, the Hub shows its estimated cost, and it doesn't start work that exceeds your balance.
+
+| Action                  | Charged per         | Credits |
+| ----------------------- | ------------------- | ------: |
+| Audit (full)            | Audit               |   5,000 |
+| Audit (light)           | Audit               |     500 |
+| Audit attestation       | Request             |   1,000 |
+| Scan                    | Probe               |       1 |
+| Evaluation              | Scenario × run      |    0.10 |
+| Dataset generation      | Scenario            |    0.05 |
+| Knowledge base creation | Knowledge base      |       1 |
+| Run check               | Call with LLM check |    0.01 |
+
+The **Cost reference** on the Credits page of your Hub shows the current prices.
+
+## Get more credits
+
+Self-service top-up is coming soon. Until then, click **Request credits**. This opens a pre-filled email to the Giskard team: add the number of credits you need, then send it. The team tops up your balance.
+
+You need the [**Billing** permission](/hub/administration/user-management#configure-global-permissions) to request credits. Without it, contact your Hub admin.
+
+## Transactions
+
+With the **Billing** permission, you can also see the history of your credits:
+
+- **Top-ups**: your welcome credits and the credits added on request.
+- **Debits and refunds**: every charged action, and the refunds.
+- **All operations**: every operation, including corrections.
+
+To get the whole history, click **Download full history (JSON)**.

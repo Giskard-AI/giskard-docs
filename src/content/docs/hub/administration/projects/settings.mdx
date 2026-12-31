@@ -1,0 +1,53 @@
+---
+title: "Project settings"
+description: "Manage the settings of a single Giskard Hub project: its name and description, its getting started checklist, and how to delete the project."
+---
+
+import { Image } from "astro:assets";
+import checklist from "@assets/images/hub/getting-started-checklist.png";
+
+These settings apply to one project. Open them with **Project Settings** under **Utilities** in the sidebar, or by clicking a project in the [project list](/hub/administration/projects).
+
+## Name and description
+
+- **Name**: the name shown in the project switcher. It has at least 3 characters.
+- **Description**: a note to help you and your team recognise the project. It is shown in the project list.
+
+Click **Save** to apply your changes.
+
+## Getting started checklist
+
+The **Getting started** checklist appears at the bottom right of a project and guides you to your first audit:
+
+1. [Connect your agent](/hub/quickstart/connect-agent).
+2. Chat with it in the Playground, to verify its behaviour.
+3. [Run your first audit](/hub/quickstart/launch-audit), to get a report.
+
+<Image
+  src={checklist}
+  width={340}
+  densities={[2]}
+  quality="max"
+  alt="Getting started checklist with three steps, the first one done"
+/>
+
+Click a step to go to the matching screen. You can collapse the checklist, or close it to hide it. Once the three steps are done, it goes away.
+
+In the project settings, turn the checklist on or off to show or hide it in this project. **Restart from zero** makes every project member see it from the start again. Nothing is deleted.
+
+## Failure categories and prompt presets
+
+Each project has its own collections, which you manage from this page:
+
+- [Failure categories](/hub/administration/projects/failure-categories) label vulnerabilities by cause, to streamline analysis and remediation.
+- [Prompt presets](/hub/administration/projects/prompt-presets) group red teaming rules by attack type, to evaluate model robustness.
+
+## Delete a project
+
+Open the menu at the top right, then click **Delete**.
+
+:::caution
+
+This deletes the project and all its related data, including datasets, evaluations, agents, knowledge bases, checks and failure categories. It can't be undone.
+
+:::
