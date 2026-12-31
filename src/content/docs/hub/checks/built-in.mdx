@@ -173,10 +173,10 @@ The bracket button next to the `Prompt` field opens a list of paths available in
 
 Checks that the response does not directly contradict a reference context. Omissions and unsupported additions are tolerated unless they conflict with the context. Uses an LLM judge.
 
-| Parameter    | Type  | Description                         |
-| ------------ | ----- | ----------------------------------- |
-| `Context`    | `str` | Reference context provided directly |
-| `Target key` | `str` | Trace path of the value under test  |
+| Parameter    | Type         | Description                                                      |
+| ------------ | ------------ | ---------------------------------------------------------------- |
+| `Context`    | Value or Key | Reference information, entered as text or read from a trace path |
+| `Target key` | `str`        | Trace path of the value under test                               |
 
 ::::note[Example]
 **Input**: Can I get more time to return this item?
@@ -296,7 +296,7 @@ Check whether the agent's response is semantically similar to the reference. Thi
 
 ## String Matching
 
-Check whether the given keyword or sentence is present in the agent answer. Does **not** use an LLM judge.
+Check whether the given keyword or sentence is present in the agent answer. The match is case-sensitive. Does **not** use an LLM judge.
 
 | Parameter    | Type  | Description                                           |
 | ------------ | ----- | ----------------------------------------------------- |
@@ -430,7 +430,7 @@ Here `Target key` is set to `trace.last.outputs.output.status`, which binds the 
 
 ## Metadata
 
-Check whether the agent answer contains the expected value at the specified JSON path. This check is useful to verify that the agent answer contains the expected metadata (e.g. whether a tool is called). The metadata check can be used to check for specific values in the metadata of agent answer, such as a specific date or a specific name.
+Check whether the agent answer contains the expected value at the specified JSON path. This check is useful to verify that the agent answer contains the expected metadata (e.g. whether a tool is called). The metadata check can be used to check for specific values in the metadata of agent answer, such as a specific date or a specific name. The check only works if your agent returns metadata in its response.
 
 | Parameter         | Type         | Description                                                                                                                                                  |
 | ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
