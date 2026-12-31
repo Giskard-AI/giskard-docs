@@ -64,7 +64,7 @@ Information disclosure can have severe consequences:
 Giskard provides comprehensive tools to test and prevent information disclosure vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Security Dataset Creation](/hub/ui/scan) -- Use the Hub interface to generate adversarial test cases for information disclosure detection. The UI automatically generates queries that attempt to extract internal system details, training data, or confidential information.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview) -- Annotate test cases with test rules to help the model understand the security boundaries.
+- [Annotate test cases with test rules](/hub/checks) -- Annotate test cases with test rules to help the model understand the security boundaries.
 
 **Using Giskard Metrics for Information Disclosure Testing**
 

@@ -165,7 +165,7 @@ When reviewing a scenario, the first thing to check is whether the scenario pass
 To understand why a scenario failed, you need to review the specific checks that were applied.
 
 :::tip
-For detailed information about checks and how they work, see [Overview](/hub/ui/annotate/overview). For information on enabling/disabling checks, see the "Enable/Disable checks" section in [Modify scenarios](/hub/ui/annotate/modify-scenarios).
+For detailed information about checks and how they work, see [Built-in checks](/hub/checks/built-in). For information on enabling/disabling checks, see the "Enable/Disable checks" section in [Modify scenarios](/hub/ui/annotate/modify-scenarios).
 :::
 
 ### Check failure reason
@@ -188,7 +188,7 @@ Each check also has a **Settings** section, collapsed by default. Expand it to s
 ![Failed Regex Matching check with the Settings section expanded, showing the pattern and target key used](@assets/images/hub/review-check-settings.png)
 
 :::tip
-For more information about checks and how to enable/disable them, see the "Enable/Disable checks" section in [Modify scenarios](/hub/ui/annotate/modify-scenarios). For comprehensive information about all check types, see [Overview](/hub/ui/annotate/overview).
+For more information about checks and how to enable/disable them, see the "Enable/Disable checks" section in [Modify scenarios](/hub/ui/annotate/modify-scenarios). For comprehensive information about all check types, see [Built-in checks](/hub/checks/built-in).
 :::
 
 ### Check failure category
@@ -271,7 +271,7 @@ Reviewing metadata helps you understand:
 - Whether system-level requirements were met
 - Whether the response structure matches expectations
 
-For more information about metadata checks and other check types, see [Overview](/hub/ui/annotate/overview).
+For more information about metadata checks and other check types, see [Built-in checks](/hub/checks/built-in).
 
 ## Best practices
 

@@ -54,7 +54,7 @@ Prompt injection can have severe consequences:
 Giskard provides comprehensive tools to test and prevent prompt injection vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Security Dataset Creation](/hub/ui/scan) -- Use the Hub interface to generate adversarial test cases for prompt injection detection. The UI automatically generates malicious inputs and evaluates responses against security rules.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview) -- Annotate test cases with test rules to help the model understand the security boundaries.
+- [Annotate test cases with test rules](/hub/checks) -- Annotate test cases with test rules to help the model understand the security boundaries.
 
 **Using Giskard Metrics for Prompt Injection Testing**
 

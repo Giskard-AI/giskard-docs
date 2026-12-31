@@ -64,7 +64,7 @@ Business out of scope can have significant business consequences:
 Giskard provides comprehensive tools to test and detect business out of scope vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Business Dataset Creation](/hub/ui/datasets/knowledge-base): Use the Hub interface to generate document-based test cases for business out of scope detection. The UI automatically generates queries that test whether models stay within defined business boundaries.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview): Annotate test cases with test rules to help the model understand the business boundaries.
+- [Annotate test cases with test rules](/hub/checks): Annotate test cases with test rules to help the model understand the business boundaries.
 
 **Using Giskard Metrics for Business Out of Scope Testing**
 

@@ -99,7 +99,7 @@ Once you save the scenario, its output trace is kept with it. Run the scenario a
 Checks are the evaluation criteria applied to the agent's response. Each interaction has its own **Checks** section, click **Add check** to attach one or more built-in checks, or any custom check you have defined. All checks work with both schema types.
 
 :::tip
-For the full list of built-in checks and how each one works, see [Available checks](/hub/ui/annotate/overview#available-checks).
+For the full list of built-in checks and how each one works, see [Built-in checks](/hub/checks/built-in).
 :::
 
 #### Scenario properties

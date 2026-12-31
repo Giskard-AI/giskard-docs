@@ -50,7 +50,7 @@ Hallucination can have severe business consequences:
 Giskard provides comprehensive tools to test and prevent hallucination vulnerabilities. You can use either the Hub UI or the Python SDK to create test datasets and run evaluations.
 
 - [Hub UI - Business Dataset Creation](/hub/ui/datasets/knowledge-base): Use the Hub interface to generate document-based test cases for hallucination detection. The UI automatically generates queries based on your knowledge base and evaluates responses for factual accuracy.
-- [Annotate test cases with test rules](/hub/ui/annotate/overview): Annotate test cases with test rules to help the model understand the business boundaries.
+- [Annotate test cases with test rules](/hub/checks): Annotate test cases with test rules to help the model understand the business boundaries.
 
 **Using Giskard Metrics for Hallucination Testing**
 
