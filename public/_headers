@@ -22,3 +22,7 @@
 
 /.well-known/agent-skills/*.tar.gz
   Content-Type: application/gzip
+
+# Markdown versions of the pages
+/*.md
+  Content-Type: text/markdown; charset=utf-8

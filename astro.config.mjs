@@ -13,6 +13,8 @@ import starlightImageZoom from "starlight-image-zoom";
 export default defineConfig({
     site: 'https://docs.giskard.ai',
     trailingSlash: 'never',
+    // Keeps the Worker (redirects, Markdown 404) although every page is prerendered
+    output: 'server',
     compressHTML: true,
     markdown: {
         processor: unified(),

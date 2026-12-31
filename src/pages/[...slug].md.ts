@@ -1,35 +1,23 @@
-import type { APIRoute } from 'astro';
-import { getEntry } from 'astro:content';
-import redirectMap from '../redirects.json';
+import type { APIRoute, GetStaticPaths } from 'astro';
+import { getPages, pageMarkdown, type Page } from '../lib/pages';
 
-const redirects: Record<string, string> = redirectMap;
+export const prerender = true;
 
-export const prerender = false;
+// Old slugs are redirected by scripts/generate-redirects.mjs
+export const getStaticPaths = (async () =>
+	(await getPages()).map((page) => ({
+		params: { slug: page.id },
+		props: { page },
+	}))) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ params, redirect }) => {
-	const slug = params.slug || 'index';
-	const target = redirects[`/${slug}`];
-	if (target?.startsWith('/') && !target.startsWith('//')) {
-		return redirect(`${target}.md`, 301);
+export const GET: APIRoute<{ page: Page }> = ({ props: { page } }) => {
+	const lines = ['---', `title: ${JSON.stringify(page.data.title)}`];
+	if (page.data.description) {
+		lines.push(`description: ${JSON.stringify(page.data.description)}`);
 	}
-	const entry = await getEntry('docs', slug);
+	lines.push('---', '', '');
 
-	if (!entry) {
-		return new Response('Not found', { status: 404 });
-	}
-
-	const lines = ['---'];
-	if (entry.data.title) lines.push(`title: "${entry.data.title}"`);
-	if (entry.data.description) lines.push(`description: "${entry.data.description}"`);
-	lines.push('---', '');
-
-	const markdown = lines.join('\n') + (entry.body ?? '');
-
-	return new Response(markdown, {
-		status: 200,
-		headers: {
-			'Content-Type': 'text/markdown; charset=utf-8',
-			'Cache-Control': 'public, max-age=3600',
-		},
+	return new Response(lines.join('\n') + pageMarkdown(page), {
+		headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
 	});
 };

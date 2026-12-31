@@ -776,10 +776,6 @@ iframe[src*="vimeo.com"] {
   color: var(--giskard-accent);
 }
 
-.sl-container > .page-category + h1 {
-  margin-top: 0.25rem;
-}
-
 /* With a category, that line is the one aligned with the side columns */
 @media (min-width: 72rem) {
   main > .content-panel:first-of-type:has(.page-category) {

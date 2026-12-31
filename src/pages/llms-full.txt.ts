@@ -1,14 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getPages, pageMarkdown, pagePath } from '../lib/pages';
 
-export const prerender = false;
+export const prerender = true;
 
 export const GET: APIRoute = async () => {
-	const docs = await getCollection('docs');
-
-	// Sort entries by slug for consistent ordering
-	const sorted = docs.sort((a, b) => a.id.localeCompare(b.id));
-
 	const parts: string[] = [
 		'# Giskard Documentation — Full Content',
 		'',
@@ -18,17 +13,16 @@ export const GET: APIRoute = async () => {
 		'',
 	];
 
-	for (const entry of sorted) {
-		const url = entry.id === 'index' ? '/' : `/${entry.id}`;
+	for (const entry of await getPages()) {
 		parts.push(`${'='.repeat(72)}`);
 		parts.push(`# ${entry.data.title}`);
-		parts.push(`URL: https://docs.giskard.ai${url}`);
+		parts.push(`URL: https://docs.giskard.ai${pagePath(entry)}`);
 		if (entry.data.description) {
 			parts.push(`Description: ${entry.data.description}`);
 		}
 		parts.push(`${'='.repeat(72)}`);
 		parts.push('');
-		parts.push(entry.body ?? '');
+		parts.push(pageMarkdown(entry));
 		parts.push('');
 	}
 
@@ -36,7 +30,6 @@ export const GET: APIRoute = async () => {
 		status: 200,
 		headers: {
 			'Content-Type': 'text/plain; charset=utf-8',
-			'Cache-Control': 'public, max-age=3600',
 		},
 	});
 };
