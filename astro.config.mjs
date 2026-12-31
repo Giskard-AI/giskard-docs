@@ -66,12 +66,12 @@ export default defineConfig({
                     ],
                 },
                 { label: 'Administration', items: [
-                    { label: 'User', items: [
+                    { label: 'User', collapsed: true, items: [
                         { slug: 'hub/administration/preferences' },
                         { slug: 'hub/administration/notifications' },
                         { slug: 'hub/administration/api-keys' },
                     ] },
-                    { label: 'Workspace', items: [
+                    { label: 'Workspace', collapsed: true, items: [
                         { label: 'Projects', collapsed: true, items: [
                             { slug: 'hub/administration/projects' },
                             { slug: 'hub/administration/projects/settings' },

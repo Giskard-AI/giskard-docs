@@ -238,7 +238,6 @@ Some files contain legacy paths. The card that moves the page updates them:
 | `src/components/api/linkifyType.ts` | `/hub/sdk/reference` | ENG-2392 |
 | `scripts/check-mdx-tables.mjs` | `hub/sdk/reference` | ENG-2392 |
 | `scripts/check-redirects.mjs` | `/hub/sdk/guides/datasets-and-checks` | ENG-2392 |
-| `scripts/check-redirects.mjs` | `/hub/ui/setup` | ENG-2401 |
 | `src/redirects.json` | Older redirects that point to legacy pages | The card that moves the target |
 | `public/llms.txt` | All Hub links | ENG-2393 |
 
