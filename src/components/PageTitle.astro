@@ -51,10 +51,17 @@ const is404 = Astro.locals.starlightRoute.entry.id === '404';
 		margin-top: calc((var(--sl-text-h1) * var(--sl-line-height-headings) - 2rem) / 2);
 	}
 
-	/* On phones, leave the title as much of the first line as possible */
+	/* On phones there is no room beside the title: the button goes below it */
 	@media (max-width: 49.99rem) {
+		.page-title-row {
+			display: flex;
+			flex-direction: column-reverse;
+			align-items: flex-start;
+			gap: 0.75rem;
+		}
+
 		.page-title-row :global(copy-page) {
-			margin-inline-start: 0.5rem;
+			margin: 0;
 		}
 	}
 </style>

@@ -66,7 +66,6 @@ const chats = [
 				menu.hidden = !open;
 				trigger.setAttribute('aria-expanded', String(open));
 			};
-			// The icon shows the outcome on phones, where the label is hidden
 			const say = (state: 'copied' | 'failed') => {
 				label.textContent = state === 'copied' ? 'Copied' : 'Copy failed';
 				trigger.dataset.state = state;
@@ -158,8 +157,11 @@ const chats = [
 		border-radius: 0.5rem;
 	}
 
-	.trigger:hover {
-		background: var(--sl-color-gray-6);
+	/* The same hover as the left sidebar */
+	.trigger:hover,
+	.item:hover,
+	.item:focus-visible {
+		background: color-mix(in srgb, var(--giskard-selected-bg) 65%, transparent);
 	}
 
 	svg {
@@ -179,19 +181,10 @@ const chats = [
 		display: block;
 	}
 
-	/* Leave the width to the title on phones. The label stays for screen readers. */
+	/* On phones the button is at the left, so the menu opens towards the right */
 	@media (max-width: 49.99rem) {
-		.trigger {
-			gap: 0.25rem;
-			padding-inline: 0.5rem;
-		}
-
-		.label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
+		.menu {
+			inset-inline: 0 auto;
 		}
 	}
 
@@ -243,11 +236,6 @@ const chats = [
 		background: transparent;
 		border: 0;
 		border-radius: 0.5rem;
-	}
-
-	.item:hover,
-	.item:focus-visible {
-		background: var(--sl-color-gray-6);
 	}
 
 	.name,
