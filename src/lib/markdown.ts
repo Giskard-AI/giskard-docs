@@ -186,6 +186,9 @@ export function toMarkdown(source: string, isMdx: boolean): string {
 				return quote(
 					'**To be determined**\n\nThis page is not ready. Someone still needs to write its content.',
 				);
+			case 'Image':
+				// Like Markdown images, only the description survives
+				return props.alt ?? '';
 			case 'Badge':
 				return `(${props.text})`;
 			case 'Property': {
