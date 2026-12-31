@@ -198,6 +198,7 @@ To write from scratch:
 | `/hub/administration/credits` | ENG-2403 |
 | `/hub/reference/api` | ENG-2406 |
 | `/hub/troubleshooting` | ENG-2407 |
+| `/hub/checks/custom`, import checks from a JSON file | ENG-2404 (done) |
 
 ## Pages to add to the new tree
 

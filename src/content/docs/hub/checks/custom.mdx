@@ -17,13 +17,58 @@ On the Checks page, you can create custom checks by clicking on the "New check" 
 Next, set the parameters for the check:
 
 - `Name`: Give your check a name.
-- `Identifier`: A unique identifier for the check. It should be a string without spaces.
+- `Identifier`: A unique identifier for the check. It always starts with `custom_`, and the rest is filled in from the name until you edit it.
 - `Description`: A brief description of the check.
 - `Type`: The type of the check. See the [built-in checks](/hub/checks/built-in) listed above.
 - A set of parameters specific to the check type.
 
 ![Custom check setup with name, identifier, and type selection](@assets/images/hub/checks-create-configure.png)
 
-Some checks include an `Agent` field with the placeholder "Select an agent". Since a custom check isn't created within a scenario, the Hub can't know in advance which agent's trace schema to use to suggest fields such as `Target key`. Selecting an agent here lets the Hub populate those fields with the keys available in that agent's trace schema.
+Some checks include an `Agent` field with the placeholder "Select an agent for suggestions...". It is only used to suggest key paths for the fields below. Since a custom check isn't created within a scenario, the Hub can't know in advance which agent's trace schema to use to suggest fields such as `Target key`. Selecting an agent here lets the Hub populate those fields with the keys available in that agent's trace schema.
 
 Once you have created a custom check, you can apply it to scenarios in your dataset. When you run an evaluation, the custom check will be executed along with the built-in checks that are enabled.
+
+To change a custom check that scenarios already use, see [Modify check requirements](/hub/ui/annotate/modify-scenarios#modify-check-requirements).
+
+## Import checks from a JSON file
+
+You can also create several checks at once by importing a JSON file. You need the permission to create checks.
+
+1. On the **Checks** page, click **Import**.
+2. In **File to import**, choose a JSON file that contains an array of checks.
+3. The Hub validates the whole file before anything is saved. When the file is valid, **Ready to import** appears with the number of checks. Click **Import checks**.
+
+If the file cannot be imported, the Hub lists the issues. Fix the file and upload it again. No checks have been saved.
+
+Each check in the file is an object with these fields:
+
+| Field              | Description                                                                  |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `identifier`       | Unique in the project, must start with `custom_`                             |
+| `name`             | The display name                                                             |
+| `description`      | Optional                                                                     |
+| `params` or `spec` | `params` with a `type`, or `spec` with a `kind`. Provide exactly one of them |
+
+Checks are always created in the current project.
+
+```json
+[
+  {
+    "identifier": "custom_refund_policy",
+    "name": "Refund policy",
+    "description": "The answer matches the refund policy.",
+    "params": {
+      "type": "hub_correctness",
+      "reference": "Refunds are possible within 30 days."
+    }
+  },
+  {
+    "identifier": "custom_mentions_invoice",
+    "name": "Mentions invoice",
+    "spec": {
+      "kind": "string_matching",
+      "keyword": "invoice"
+    }
+  }
+]
+```
