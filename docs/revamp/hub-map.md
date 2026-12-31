@@ -19,18 +19,18 @@ For each legacy page, or each section of a mixed page, it says where the content
 | `/hub/ui` | Introduction, workflow, dashboard | `/hub` | ENG-2400 | |
 | `/hub/ui` | Create a project | `/hub/administration/projects` | ENG-2403 | Same text as `/hub/ui/setup/projects` |
 | `/hub/ui` | Setup an agent | `/hub/quickstart/connect-agent` | ENG-2400 | Short version of `/hub/ui/setup/agents` |
-| `/hub/ui` | Import a knowledge base | `/hub/agents/knowledge-bases` | ENG-2401 | Merge with `/hub/ui/setup/knowledge-bases` |
+| `/hub/ui` | Import a knowledge base | `/hub/knowledge-bases` | ENG-2401 | Done in ENG-2401 |
 | `/hub/ui` | Need help? | `/hub/support` | ENG-2409 | |
-| `/hub/ui/setup` | Whole page | `/hub/agents` | ENG-2401 | Links and a diagram only, probably nothing to keep except the redirect |
+| `/hub/ui/setup` | Whole page | `/hub/agents` | ENG-2401 | Done in ENG-2401 |
 | `/hub/ui/setup/projects` | Whole page | `/hub/administration/projects` | ENG-2403 | |
-| `/hub/ui/setup/agents` | Introduction: connect with a coding agent | `/hub/agents` | ENG-2401 | |
-| `/hub/ui/setup/agents` | Introduction: agent form | `/hub/agents/manual-setup` | ENG-2401 | |
-| `/hub/ui/setup/agents` | Chat agents | `/hub/agents/chat-agents` | ENG-2401 | |
-| `/hub/ui/setup/agents` | Structured agents | `/hub/agents/structured-agents` | ENG-2401 | |
-| `/hub/ui/setup/agents` | Interaction context | `/hub/agents/manual-setup` | ENG-2401 | Applies to both chat and structured agents |
-| `/hub/ui/setup/agents` | Authentication | `/hub/agents/authentication-and-network` | ENG-2401 | |
-| `/hub/ui/setup/agents` | Connecting a custom API | `/hub/agents/manual-setup` | ENG-2401 | **To confirm:** may need its own page with the wrapper guide (ENG-1755) |
-| `/hub/ui/setup/knowledge-bases` | Whole page | `/hub/agents/knowledge-bases` | ENG-2401 | |
+| `/hub/ui/setup/agents` | Introduction: connect with a coding agent | `/hub/agents` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Introduction: agent form | `/hub/agents/settings` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Chat agents | `/hub/agents/api-format` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Structured agents | `/hub/agents/api-format` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Interaction context | `/hub/agents/settings` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Authentication | `/hub/agents/authentication-and-network` | ENG-2401 | Done in ENG-2401 |
+| `/hub/ui/setup/agents` | Connecting a custom API | `/hub/agents/wrapper` | ENG-2401 | Done in ENG-2401. The wrapper guide is ENG-1755 |
+| `/hub/ui/setup/knowledge-bases` | Whole page | `/hub/knowledge-bases` | ENG-2401 | Done in ENG-2401 |
 
 ### Audits and scans
 
@@ -134,7 +134,7 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 | `/hub/sdk/concepts` | The big picture | `/hub` | Merge | Written by ENG-2400 |
 | `/hub/sdk/concepts` | Projects | `/hub/administration/projects` | Merge | |
 | `/hub/sdk/concepts` | Agents | `/hub/agents` | Merge | |
-| `/hub/sdk/concepts` | Knowledge Bases | `/hub/agents/knowledge-bases` | Merge | |
+| `/hub/sdk/concepts` | Knowledge Bases | `/hub/knowledge-bases` | Merge | |
 | `/hub/sdk/concepts` | Scans | `/hub/scans` | Merge | |
 | `/hub/sdk/concepts` | Checks | `/hub/checks` | Merge | |
 | `/hub/sdk/concepts` | Datasets, Scenarios | `/hub/datasets` | Merge | |
@@ -150,10 +150,10 @@ ENG-2392 moves every row in this part. "Tab" means an SDK tab in a page that ano
 |---|---|---|---|---|
 | `/hub/sdk/guides/projects` | Projects | `/hub/administration/projects` | Tab | |
 | `/hub/sdk/guides/projects` | Prompt Presets | `/hub/datasets/generate-from-business-rules` | Tab | |
-| `/hub/sdk/guides/agents-and-knowledge-bases` | Register, update, test, generate a completion or description, list, delete | `/hub/agents/manual-setup` | Tab | |
-| `/hub/sdk/guides/agents-and-knowledge-bases` | Structured agents | `/hub/agents/structured-agents` | Tab | |
+| `/hub/sdk/guides/agents-and-knowledge-bases` | Register, update, test, generate a completion or description, list, delete | `/hub/agents/settings` | Tab | |
+| `/hub/sdk/guides/agents-and-knowledge-bases` | Structured agents | `/hub/agents/api-format` | Tab | |
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Using a local Python function as an agent | `/hub/evaluations/run` | Tab | Goes with local evaluations |
-| `/hub/sdk/guides/agents-and-knowledge-bases` | Knowledge bases: create, retrieve, update, search, list, delete | `/hub/agents/knowledge-bases` | Tab | |
+| `/hub/sdk/guides/agents-and-knowledge-bases` | Knowledge bases: create, retrieve, update, search, list, delete | `/hub/knowledge-bases` | Tab | |
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Using a knowledge base for dataset generation | `/hub/datasets/generate-from-knowledge-base` | Tab | |
 | `/hub/sdk/guides/agents-and-knowledge-bases` | Using a knowledge base in a vulnerability scan | `/hub/scans/launch` | Tab | |
 | `/hub/sdk/guides/autonomous-agent-audit` | Before you start, launch, monitor, list and delete | `/hub/audits/launch` | Tab | |
@@ -193,7 +193,7 @@ To write from scratch:
 |---|---|
 | `/hub/quickstart/create-account` | ENG-2400 |
 | `/hub/quickstart/launch-audit` | ENG-2400 |
-| `/hub/agents/websocket-agents` | ENG-2401 |
+| `/hub/agents/websocket` | ENG-2297, ENG-2299 |
 | `/hub/administration/credits` | ENG-2403 |
 | `/hub/reference/api` | ENG-2406 |
 | `/hub/troubleshooting` | ENG-2407 |
@@ -207,6 +207,10 @@ These destinations are not in the tree yet. The card that moves the content crea
 | `/hub/evaluations/continuous-red-teaming` | ENG-2405 |
 | `/hub/scans/vulnerability-categories/...` (11 pages) | ENG-2405 |
 | `/hub/administration/failure-categories` | ENG-2403 |
+| `/hub/agents/settings` | ENG-2401 |
+| `/hub/agents/api-format` | ENG-2401 |
+| `/hub/agents/wrapper` | ENG-2401, guide in ENG-1755 |
+| `/hub/knowledge-bases` | ENG-2401 |
 
 Idea for later: gather the 11 vulnerability categories in one page.
 
@@ -219,7 +223,7 @@ Some files contain legacy paths. The card that moves the page updates them:
 | `src/components/api/linkifyType.ts` | `/hub/sdk/reference` | ENG-2392 |
 | `scripts/check-mdx-tables.mjs` | `hub/sdk/reference` | ENG-2392 |
 | `scripts/check-redirects.mjs` | `/hub/sdk/guides/datasets-and-checks` | ENG-2392 |
-| `scripts/check-redirects.mjs` | `/hub/ui/setup`, `/hub/ui/setup/projects` | ENG-2401, ENG-2403 |
+| `scripts/check-redirects.mjs` | `/hub/ui/setup/projects` | ENG-2403 |
 | `src/redirects.json` | Older redirects that point to legacy pages | The card that moves the target |
 | `public/llms.txt` | All Hub links | ENG-2393 |
 

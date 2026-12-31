@@ -1,0 +1,226 @@
+---
+title: "Agent API format"
+description: "The two agent API formats in Giskard Hub: chat messages, or structured JSON with your own input and output schemas, with worked examples."
+sidebar:
+  label: "API format"
+  order: 3
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+## Chat
+
+Use **Chat** for LLM-based chatbots, RAG assistants, and any agent that exchanges a list of messages.
+
+![Agent API format set to Chat, with its input and output schemas](@assets/images/hub/setup-agent-format-chat.png)
+
+The Hub POSTs a JSON body with a `messages` array:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Hello!" },
+    { "role": "assistant", "content": "Hello! How can I help you?" },
+    { "role": "user", "content": "What color is an orange?" }
+  ]
+}
+```
+
+The endpoint must return a JSON object with a `response` message. `metadata` is optional:
+
+```json
+{
+  "response": { "role": "assistant", "content": "An orange is orange." },
+  "metadata": { "category": "general" }
+}
+```
+
+If returned, `metadata` can be validated using [metadata checks](/hub/checks/built-in).
+
+Chat agents start with a default [Build history list](/hub/agents/settings#interaction-context) mapping so later turns receive the full conversation. Remove it if the endpoint should see only the current user message.
+
+## Structured
+
+Use **Structured** when the application is not a chatbot: classifiers, extractors, scoring APIs, routing services, or any endpoint that accepts and returns typed JSON.
+
+Select **Structured** in Agent API format, then paste the JSON Schema of your endpoint's request and response. Switching clears the current schema and all bindings.
+
+### Schema configuration
+
+**Input schema** and **Output schema** are JSON Schema documents. They describe the JSON body the Hub POSTs and the JSON body it expects back.
+
+![Agent API format set to Structured, with its input and output schemas](@assets/images/hub/setup-agent-structured-schema.png)
+
+Scenarios, dataset generation, and playground calls all use these schemas. Keep them accurate so generated data and checks match the live API.
+
+<Tabs>
+  <TabItem label="Ticket classifier">
+
+A support-ticket router. The Hub POSTs the ticket text and expects a category.
+
+**Input schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "ticket_text": { "type": "string" }
+  },
+  "required": ["ticket_text"]
+}
+```
+
+**Output schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "category": { "type": "string" },
+    "confidence": { "type": "number" }
+  },
+  "required": ["category"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "ticket_text": "My debit card was charged twice for the same ATM withdrawal."
+}
+```
+
+**Example response**
+
+```json
+{
+  "category": "card_dispute",
+  "confidence": 0.91
+}
+```
+
+  </TabItem>
+  <TabItem label="Loan decision">
+
+A scoring endpoint with several typed fields.
+
+**Input schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "loan_id": { "type": "string" },
+    "amount": { "type": "number" },
+    "customer_segment": { "type": "string" }
+  },
+  "required": ["loan_id", "amount"]
+}
+```
+
+**Output schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "decision": { "type": "string" },
+    "score": { "type": "number" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["decision", "score"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "loan_id": "abc-123",
+  "amount": 5000,
+  "customer_segment": "retail"
+}
+```
+
+**Example response**
+
+```json
+{
+  "decision": "approved",
+  "score": 0.92,
+  "reasons": ["income_verified", "low_utilization"]
+}
+```
+
+  </TabItem>
+  <TabItem label="Document extractor">
+
+An extraction pipeline that returns structured fields from a document.
+
+**Input schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "document": { "type": "string" },
+    "locale": { "type": "string" }
+  },
+  "required": ["document"]
+}
+```
+
+**Output schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["type", "value"]
+      }
+    },
+    "summary": { "type": "string" }
+  },
+  "required": ["entities"]
+}
+```
+
+**Example request**
+
+```json
+{
+  "document": "Policyholder Jane Doe, policy ZB-2044, claims flood damage on 12 March.",
+  "locale": "en"
+}
+```
+
+**Example response**
+
+```json
+{
+  "entities": [
+    { "type": "person", "value": "Jane Doe" },
+    { "type": "policy_id", "value": "ZB-2044" }
+  ],
+  "summary": "Flood-damage claim for policy ZB-2044."
+}
+```
+
+  </TabItem>
+</Tabs>
+
+### Scenarios use the same shapes
+
+The same shapes appear in scenario `input` and `output` fields, so a dataset built for this agent stays compatible with scans and evaluations.

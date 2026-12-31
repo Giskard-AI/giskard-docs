@@ -1,0 +1,99 @@
+---
+title: "Agent settings"
+description: "Every setting on the agent page in Giskard Hub: details, connection type, endpoint and headers, API format and interaction context."
+sidebar:
+  label: "Agent settings"
+  order: 2
+---
+
+These settings are on the page of every agent, whichever way it was created. With a manual setup, you fill them in yourself: open the Agents page, click **New Agent**, select **With a manual setup**, then click **Create agent**.
+
+## Agent details
+
+![Agent page with the agent details and connection settings](@assets/images/hub/setup-agent-detail.png)
+
+- `Name`: The name of the agent.
+- `Description`: Used to refine automatic evaluation and generation for better accuracy in your specific use case.
+- `Supported Languages`: Add the languages your agent can handle. This affects data generation.
+
+If your agent's description is missing or stale, **Generate description** lets the Hub generate one by observing how the agent behaves.
+
+## Connection settings
+
+`Connection type` is `HTTP` or `Websocket`.
+
+With `HTTP`:
+
+- `Agent API Endpoint`: The URL the Hub POSTs to during scans, evaluations, and playground calls.
+- `Headers`: [Authentication](/hub/agents/authentication-and-network) and other custom headers sent with every request.
+
+With `Websocket`, the agent has no URL or headers. See [WebSocket connection](/hub/agents/websocket).
+
+Both connection types have a `Test connection` button. With `HTTP`, it sends a sample payload that matches the current schemas.
+
+## Agent API format
+
+The format is `Chat` or `Structured`:
+
+- **Chat**: for conversational message lists.
+- **Structured**: for a custom JSON request and response.
+
+Switching it clears the current schema and all [request field mappings](#interaction-context). See [API format](/hub/agents/api-format).
+
+## Interaction context
+
+These settings apply to HTTP agents. A Websocket agent has no request field mappings: its adapter receives the trace of earlier turns with each request and manages the conversation history itself.
+
+**Interaction context** controls what the Hub adds to each request from previous turns. Configure it with **Request field mappings** under the schema editors.
+
+Chat agents default to one mapping that rebuilds the conversation. Structured agents start with none: each call receives only the current input.
+
+![Chat schemas and a Build history list mapping from $.response to messages](@assets/images/hub/setup-agent-interaction-context.png)
+
+| Mapping type               | What it does                                                      | Typical use                                                             |
+| -------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Build history list**     | Appends each turn to a running list in the next request           | Stateless chat endpoints that need the full `messages` array            |
+| **Copy previous response** | Copies one value from the previous response into the next request | Thread IDs, session IDs, or conversation tokens the agent stores itself |
+
+### Build history list
+
+Default Chat mapping: **From response** `$.response` → **To next request** `messages`.
+
+The second request becomes:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "First question" },
+    { "role": "assistant", "content": "First answer" },
+    { "role": "user", "content": "Second question" }
+  ]
+}
+```
+
+Use this when the endpoint is stateless and expects the caller to resend the interaction history.
+
+### Copy previous response
+
+Example: **From response** `$.metadata.thread_id` → **To next request** `metadata.thread_id`.
+
+Previous response:
+
+```json
+{ "metadata": { "thread_id": "abc-123" } }
+```
+
+Next request:
+
+```json
+{
+  "messages": [{ "role": "user", "content": "Next question" }],
+  "metadata": { "thread_id": "abc-123" }
+}
+```
+
+Use this when the agent maintains state itself with a thread ID, session ID, or conversation token. On the first turn the Hub does not send that field; the agent should create it and return it so later turns can copy it forward.
+
+:::note
+You can add several mappings, mix both types, and use JSON paths from your Structured schemas (for example copy `$.session_id` into the next request). Leave the list empty if every call is independent.
+:::

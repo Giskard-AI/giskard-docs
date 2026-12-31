@@ -1,15 +1,16 @@
 ---
-title: "Setup knowledge bases"
-description: "Create and manage knowledge bases in Giskard Hub. Upload domain documents to generate targeted scenarios for AI agent evaluation."
-sidebar:
-  order: 4
+title: "Knowledge bases"
+description: "Import your documents into a Giskard Hub knowledge base to generate grounded scenarios and run scans that target your own business content."
 ---
 
-To import a knowledge base, open Knowledge Bases and click "Add Knowledge Base".
+A **Knowledge Base** is a domain-specific collection of information. You can have several knowledge bases for different areas of your business. Use it to:
 
-:::tip
-A **Knowledge Base** is a domain-specific collection of information. You can have several knowledge bases for different areas of your business.
-:::
+- [generate scenarios](/hub/datasets/generate-from-knowledge-base) grounded in your documents;
+- [run scans](/hub/scans/launch) whose attacks are anchored to your content.
+
+## Import a knowledge base
+
+Open Knowledge Bases and click **Add Knowledge Base**.
 
 ![Knowledge base list with add knowledge base button](@assets/images/hub/import-kb-list.png)
 
@@ -44,10 +45,3 @@ Each object in your JSON or JSONL file should have the following structure:
 Once imported, the knowledge base shows its documents and topics. If no topics were uploaded, Giskard Hub identifies and generates them. In the example below, the knowledge base is ready with 206 documents and 5 topics.
 
 ![Imported knowledge base showing document count and topics](@assets/images/hub/import-kb-success.png)
-
-## Next steps
-
-- **Setup agents** - [Setup agents](/hub/ui/setup/agents)
-- **Manage users and groups** - [Manage users and groups](/hub/ui/user-management)
-- **Create scenarios and datasets** - [Create scenarios and datasets](/hub/ui/datasets)
-- **Launch vulnerability scans** - [Launch vulnerability scans](/hub/ui/scan)

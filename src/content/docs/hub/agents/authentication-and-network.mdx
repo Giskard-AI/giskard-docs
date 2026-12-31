@@ -1,9 +1,34 @@
 ---
 title: "Agent authentication and network"
-description: "Let Giskard Hub authenticate to your agent and reach it on your network."
+description: "How Giskard Hub authenticates to your agent with HTTP headers, and how custom certificate authorities and rate limits are configured."
 sidebar:
   label: "Authentication and network"
   order: 6
 ---
 
-Placeholder. Content comes with ENG-2401.
+import ToBeDetermined from "../../../../components/ToBeDetermined.astro";
+
+<ToBeDetermined />
+
+The Giskard Hub authenticates against your agent by sending HTTP headers with every request. Add any header your agent's authentication scheme requires under `Connection Settings` → `Headers`.
+
+Two common patterns:
+
+- **Bearer token** (for example, issued by your identity provider):
+  - Name: `Authorization`
+  - Value: `Bearer <your-token>`
+- **API key** (for example, for an internal gateway):
+  - Name: `X-API-Key`
+  - Value: `<your-token>`
+
+You can add multiple headers if your endpoint requires more than one (for example, a tenant identifier alongside the token).
+
+If you need help wiring up authentication for your agent, the Giskard team will configure it with you during onboarding.
+
+## SSL / custom CA
+
+If your agent is served behind a private or self-signed certificate authority (CA), the Hub can be configured to trust it. This is set up at Hub installation time and applies across all agents in the deployment, rather than being configurable per-agent on the form.
+
+## Rate limiting
+
+If your agent has rate limits (for example, a maximum number of requests per minute or a cap on concurrent connections), the Hub can be configured to respect them so evaluations and scans don't trigger throttling or back-pressure your infrastructure. These limits are configured at Hub installation time, not per-agent on the form.
