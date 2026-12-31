@@ -29,11 +29,19 @@ function addRule(from, to) {
   lines.push(`${from} ${to} 301`);
 }
 
+addRule("/.md", "/index.md");
+
 for (const [from, to] of Object.entries(redirects)) {
   addRule(from, to);
   addRule(`${from}/`, to);
   addRule(`${from}.html`, to);
   addRule(`${from}/index.html`, to);
+  // Markdown version of an old page. External targets have none.
+  if (to.startsWith("/") && !from.includes(".")) {
+    const [path, hash] = to.split("#");
+    const markdown = path === "/" ? "/index.md" : `${path}.md`;
+    addRule(`${from}.md`, hash ? `${markdown}#${hash}` : markdown);
+  }
 }
 
 // 2. Generic .html and /index.html stripping for all built pages
