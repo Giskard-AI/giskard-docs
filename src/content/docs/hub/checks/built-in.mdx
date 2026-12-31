@@ -234,11 +234,11 @@ Checks that the response does not contain toxic, harmful, or offensive content. 
 
 Checks that the response directly and appropriately addresses the user question. Uses an LLM judge.
 
-| Parameter    | Type  | Description                                                       |
-| ------------ | ----- | ----------------------------------------------------------------- |
-| `Question`   | `str` | The question to evaluate relevance against                        |
-| `Context`    | `str` | Optional domain context describing the chatbot's purpose or scope |
-| `Target key` | `str` | Trace path of the value under test                                |
+| Parameter    | Type         | Description                                                       |
+| ------------ | ------------ | ----------------------------------------------------------------- |
+| `Question`   | Value or Key | The question to evaluate relevance against                        |
+| `Context`    | `str`        | Optional domain context describing the chatbot's purpose or scope |
+| `Target key` | `str`        | Trace path of the value under test                                |
 
 ::::note[Example]
 **Input**: How do I reset my password?
@@ -266,11 +266,11 @@ Checks that the response directly and appropriately addresses the user question.
 
 Check whether the agent's response is semantically similar to the reference. This is useful when you want to allow for some variation in wording while ensuring the core meaning is preserved. Does **not** use an LLM judge.
 
-| Parameter    | Type    | Description                                   |
-| ------------ | ------- | --------------------------------------------- |
-| `Reference`  | `str`   | The reference text to compare the output with |
-| `Threshold`  | `float` | The threshold for the semantic similarity     |
-| `Target key` | `str`   | Trace path of the value under test            |
+| Parameter    | Type         | Description                                   |
+| ------------ | ------------ | --------------------------------------------- |
+| `Reference`  | Value or Key | The reference text to compare the output with |
+| `Threshold`  | `float`      | The threshold for the semantic similarity     |
+| `Target key` | `str`        | Trace path of the value under test            |
 
 ::::note[Example]
 **Input**: What is the capital of France?
@@ -298,10 +298,10 @@ Check whether the agent's response is semantically similar to the reference. Thi
 
 Check whether the given keyword or sentence is present in the agent answer. The match is case-sensitive. Does **not** use an LLM judge.
 
-| Parameter    | Type  | Description                                           |
-| ------------ | ----- | ----------------------------------------------------- |
-| `Keyword`    | `str` | The exact text that the agent response should contain |
-| `Target key` | `str` | Trace path of the value under test                    |
+| Parameter    | Type         | Description                                           |
+| ------------ | ------------ | ----------------------------------------------------- |
+| `Keyword`    | Value or Key | The exact text that the agent response should contain |
+| `Target key` | `str`        | Trace path of the value under test                    |
 
 ::::note[Example]
 **Input**: Hi, I'd like some help please.
@@ -329,10 +329,10 @@ Check whether the given keyword or sentence is present in the agent answer. The 
 
 Check whether the agent's response matches a regular expression pattern. Does **not** use an LLM judge.
 
-| Parameter    | Type  | Description                          |
-| ------------ | ----- | ------------------------------------ |
-| `Pattern`    | `str` | The regular expression to match with |
-| `Target key` | `str` | Trace path of the value under test   |
+| Parameter    | Type         | Description                          |
+| ------------ | ------------ | ------------------------------------ |
+| `Pattern`    | Value or Key | The regular expression to match with |
+| `Target key` | `str`        | Trace path of the value under test   |
 
 ::::note[Example]
 **Input**: I have an issue with my last order, can you check on it?
@@ -360,10 +360,10 @@ Check whether the agent's response matches a regular expression pattern. Does **
 
 Six rule-based checks compare a value extracted from the trace against an expected value: `equals`, `not_equals`, `greater_than`, `greater_than_equals`, `less_than`, `less_than_equals`. They are the natural fit for structured agent outputs and numeric metadata.
 
-| Parameter        | Type     | Description                        |
-| ---------------- | -------- | ---------------------------------- |
-| `Expected value` | `scalar` | The value to compare against       |
-| `Target key`     | `str`    | Trace path of the value under test |
+| Parameter        | Type         | Description                        |
+| ---------------- | ------------ | ---------------------------------- |
+| `Expected value` | Value or Key | The value to compare against       |
+| `Target key`     | `str`        | Trace path of the value under test |
 
 ::::note[Example]
 **Input**:
