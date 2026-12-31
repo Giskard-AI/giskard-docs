@@ -6,6 +6,54 @@ sidebar:
   order: 1
 ---
 
-import ToBeDetermined from "../../../../components/ToBeDetermined.astro";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-<ToBeDetermined />
+A check is a criterion evaluated on an agent's response. Checks belong to a project and can be reused across any dataset in that project.
+
+Each interaction of a scenario has its own checks. You can attach one or more built-in checks to it, or any custom check you have defined. All checks work with both chat and structured agents.
+
+## How checks evaluate
+
+Not all checks use an LLM judge. Some compare embeddings, and others are purely rule-based.
+
+| Check                                                           | How it evaluates     | What it checks                                                                                     |
+| --------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| [Correctness](/hub/checks/built-in#correctness)                 | LLM judge            | Does the response fully agree with the reference answer, with no omissions?                        |
+| [Conformity](/hub/checks/built-in#conformity)                   | LLM judge            | Does the response comply with one or more business rules?                                          |
+| [Groundedness](/hub/checks/built-in#groundedness)               | LLM judge            | Is the response grounded in the provided context (no hallucinations)?                              |
+| [LLM Judge](/hub/checks/built-in#llm-judge)                     | LLM judge            | Evaluate the response with a custom LLM prompt that returns pass or fail with a reason.            |
+| [Contradiction](/hub/checks/built-in#contradiction)             | LLM judge            | Does the response contradict a reference context?                                                  |
+| [Toxicity](/hub/checks/built-in#toxicity)                       | LLM judge            | Does the response contain toxic, harmful, or offensive content?                                    |
+| [Answer Relevance](/hub/checks/built-in#answer-relevance)       | LLM judge            | Does the response directly address the user question?                                              |
+| [Semantic Similarity](/hub/checks/built-in#semantic-similarity) | Embedding similarity | Is the response semantically close to a reference?                                                 |
+| [String Matching](/hub/checks/built-in#string-matching)         | Rule-based           | Does the response contain a given keyword or sentence?                                             |
+| [Regex Matching](/hub/checks/built-in#regex-matching)           | Rule-based           | Does the response match a regular expression pattern?                                              |
+| [Comparison Checks](/hub/checks/built-in#comparison-checks)     | Rule-based           | Does a value extracted from the trace equal, differ from, exceed or fall below the expected value? |
+| [Metadata](/hub/checks/built-in#metadata)                       | Rule-based           | Do JSON path values in the response metadata meet specified conditions?                            |
+| [JSON Valid](/hub/checks/built-in#json-valid)                   | Rule-based           | Is an extracted value valid JSON, optionally conforming to a JSON Schema?                          |
+| [Readability](/hub/checks/built-in#readability)                 | Rule-based           | Does the response meet readability score thresholds for a chosen metric?                           |
+
+## Next steps
+
+<CardGrid>
+  <LinkCard
+    title="Add and configure checks"
+    href="/hub/checks/configure"
+    description="Add a check to a scenario, set its target key and value or key mode."
+  />
+  <LinkCard
+    title="Built-in checks"
+    href="/hub/checks/built-in"
+    description="Parameters and examples for each check."
+  />
+  <LinkCard
+    title="Custom checks"
+    href="/hub/checks/custom"
+    description="Create your own checks and reuse them across scenarios."
+  />
+  <LinkCard
+    title="Open Source checks"
+    href="/oss/checks"
+    description="Write checks in Python with the Giskard library."
+  />
+</CardGrid>
