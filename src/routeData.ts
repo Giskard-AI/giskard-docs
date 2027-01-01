@@ -1,15 +1,5 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
-
-/**
- * Determines which section a pathname belongs to based on its prefix.
- * Returns the section name (e.g., 'oss', 'hub') or null if no match.
- */
-function getCurrentSection(pathname: string): string | null {
-	if (pathname === '/' || pathname.startsWith('/start')) return 'overview';
-	if (pathname.startsWith('/hub')) return 'hub';
-	if (pathname.startsWith('/oss')) return 'oss';
-	return null;
-}
+import { getSection } from './lib/sections';
 
 /**
  * Checks if a sidebar entry belongs to the given section.
@@ -53,7 +43,7 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 	route.siteTitle = 'Giskard Docs';
 
 	const pathname = context.url.pathname ?? '/';
-	const currentSection = getCurrentSection(pathname);
+	const currentSection = getSection(pathname);
 
 	if (!currentSection) {
 		// No sidebar for routes that don't belong to any section

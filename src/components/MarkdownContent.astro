@@ -1,10 +1,39 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
+import { getSection, sectionLabels } from '../lib/sections';
+
+type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+// Labels of the sidebar groups that hold the current page, outermost first
+function groupTrail(entries: SidebarEntry[]): string[] | undefined {
+    for (const entry of entries) {
+        if (entry.type === 'link') {
+            if (entry.isCurrent) return [];
+        } else {
+            const trail = groupTrail(entry.entries);
+            if (trail) return [entry.label, ...trail];
+        }
+    }
+}
+
+// What search shows and filters on: the section and the breadcrumb of the page
+const sectionKey = getSection(Astro.url.pathname);
+const section = sectionKey && sectionLabels[sectionKey];
+const trail = groupTrail(Astro.locals.starlightRoute.sidebar) ?? [];
+if (trail[0] === section) trail.shift();
+const crumb = [section, ...trail].join(' › ');
 ---
 
 <ImageZoom />
 <div class="content-wrapper">
+    {/* Filters, not metadata: Pagefind would search the words in metadata */}
+    {section && (
+        <>
+            <span hidden data-pagefind-filter="section[data-value]" data-value={section} />
+            <span hidden data-pagefind-filter="crumb[data-value]" data-value={crumb} />
+        </>
+    )}
     <Default {...Astro.props}>
         <slot />
     </Default>
