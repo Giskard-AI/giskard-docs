@@ -1,6 +1,6 @@
 ---
 import SiteTitle from './SiteTitle.astro';
-import Search from '@astrojs/starlight/components/Search.astro';
+import Search from './Search.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 ---
@@ -86,14 +86,14 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
         min-width: 0;
     }
 
-    .search-container :global(button):not(.pagefind-ui__search-clear) {
+    .search-container :global(button[data-open-modal]) {
         max-width: 320px !important;
         justify-content: flex-start !important;
     }
 
     /* Narrow desktop: keep the field, without the keyboard hint */
     @media (min-width: 50rem) and (max-width: 58rem) {
-        .search-container :global(button kbd) {
+        .search-container :global(button[data-open-modal] kbd) {
             display: none !important;
         }
     }
@@ -104,7 +104,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
             padding-inline-end: 0;
         }
 
-        .search-container :global(button):not(.pagefind-ui__search-clear) {
+        .search-container :global(button[data-open-modal]) {
             width: 2rem;
             padding: 0 !important;
             justify-content: center !important;
@@ -114,12 +114,12 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
             color: var(--giskard-control);
         }
 
-        .search-container :global(button kbd),
-        .search-container :global(button span) {
+        .search-container :global(button[data-open-modal] kbd),
+        .search-container :global(button[data-open-modal] span) {
             display: none !important;
         }
 
-        .search-container :global(button svg) {
+        .search-container :global(button[data-open-modal] svg) {
             margin: 0 !important;
             font-size: 1.375rem;
         }
